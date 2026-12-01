@@ -52,6 +52,20 @@ SPLIT = _argv[0] if _has_split else 'tension'
 splits.set_amb_mode(_argv[1:] if _has_split else _argv)
 OUT_DIR = splits.out_root(SPLIT)
 
+# --- 분할별 제외 단계 — **A 와 B 는 의도적으로 규칙이 다르다** (연구자 확인 2026-11-30) -------
+#   A 집계표 = **비교군 전용**  /  B 집계표 = **비교군 + 제안 방법**.
+#   의도된 설계이지 재생성을 빼먹은 결과가 아니다. 그래서 A 에서만 제안 방법 단계를 뺀다.
+#   (제외해도 A 결과가 지워지는 것은 아니다 — 단계 폴더와 방법별 CSV 는 그대로 있고,
+#    논문 표 (1)·(2)는 `code/04_proposed/06_final_v1_tables.py` 가 그 폴더에서 직접 읽는다.)
+#   이 분기가 없으면 glob 이 제안 방법까지 긇어와 A 집계표가 23행 -> 37행이 된다
+#   (worklog.md 2026-11-11 §5 가 경고해 둔 자리).
+#   ambiguous 포함 루트(05_)에는 제안 방법이 없으므로 이 목록은 그쪽에서 무효과다.
+EXCLUDE_STAGES = {
+    'tension': ('09_proposed_cost_order_normalized_seasonal (ablation)',
+                '12_proposed_cost_dual_trunk (ablation)',
+                '12_proposed_cost_dual_trunk (final v1)'),
+}
+
 # --- 방법 분류 (그림·표 묶음용). 새 방법을 추가하면 여기에 등록한다 ---
 CATEGORY = {
     'R-test': 'statistical', 'R-test-decimated': 'statistical',
@@ -62,11 +76,13 @@ CATEGORY = {
     'SoftCLT-ref': 'contrastive', 'CoST-W144': 'contrastive', 'CoST-W160': 'contrastive',
     'CoST-W256': 'contrastive', 'CoST-W306': 'contrastive', 'CoST-W512': 'contrastive',
     'TS-TCC': 'contrastive', 'SimMTM': 'generative', 'MOMENT': 'foundation',
+    'SimTS': 'contrastive',                           # 2026-11-30 추가 — CoST 직계 후속
     'CoST-W144-trend': 'ablation', 'CoST-W144-season': 'ablation', 'CoST-W144-noscaleshift': 'ablation',
 }
 # 본문 표 후보 — 방법별 대표 1종 (근거는 docs/baseline_cases.md §10)
 MAIN = {'CoST-W144', 'MovStd-Slope-fixed', 'SimMTM', 'R-test-decimated-calibrated',
-        'TS2Vec', 'TS-TCC', 'SoftCLT-fs-rule1b', 'MOMENT'}
+        'TS2Vec', 'TS-TCC', 'SoftCLT-fs-rule1b', 'MOMENT',
+        'SimTS'}                                      # 2026-11-30 추가 — 변형이 1종뿐이라 그것이 대표다
 
 
 def role_of(method):
@@ -80,9 +96,13 @@ def role_of(method):
 # Step 1. 방법별 fold_metrics 를 읽어 3단계로 집계
 # =============================================================================
 per_method, by_fold, by_fold_seed = [], [], []
+skipped = []
 for path in sorted(glob.glob(f'{OUT_DIR}/*/*_fold_metrics.csv')):
     method = os.path.basename(path).replace('_fold_metrics.csv', '')
     stage = os.path.basename(os.path.dirname(path))
+    if stage in EXCLUDE_STAGES.get(SPLIT, ()):      # 위 EXCLUDE_STAGES 참조
+        skipped.append(f'{stage}/{method}')
+        continue
     d = ev.derive_precision_recall(pd.read_csv(path))               # pooled_ 결측만 복원 (위 주의 참조)
     meta = {'stage': stage, 'category': CATEGORY.get(method, 'unregistered'),
             'table_role': role_of(method)}
@@ -136,6 +156,8 @@ pd.concat(by_fold_seed, ignore_index=True).to_csv(paths['fold_seed'], index=Fals
 unreg = sorted(t.loc[t.category == 'unregistered', 'method'])
 if unreg:
     print(f'[주의] CATEGORY 에 등록되지 않은 방법: {unreg}')
+if skipped:      # 조용히 빼지 않는다 — 무엇이 빠졌는지 로그에 남긴다
+    print(f'[제외] 분할 {SPLIT!r} 의 EXCLUDE_STAGES 로 {len(skipped)}종을 빼고 집계했다: {skipped}')
 for k, p in paths.items():
     s = pd.read_csv(p)
     print(f'[save] {p}  {s.shape[0]} 행 x {s.shape[1]} 컬럼')

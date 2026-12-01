@@ -23,7 +23,7 @@ Roll-to-Roll 웹 공정에서 **운전 조건이 바뀔 때** 필름 장력의 �
 | **`docs/proposed_final_v1_ablation_effect.md`** | **★ ablation 효과** — 구성 요소별 차이와 실험적 검증 결과 |
 | **`outputs/07_proposed_final_v1/README.md`** | **★ Proposed (final v1)** — 확정판의 정의·실행 명령·논문 표 2종·재실험 명령 |
 | `docs/research_experiments_plan.md` | 비교군 실험 설계, ablation 설계 |
-| **`docs/baseline_cases.md`** | **비교군 23종이 각각 무엇인가** — 무엇/왜/설정 출처/주의사항 |
+| **`docs/baseline_cases.md`** | **비교군 24종이 각각 무엇인가** — 무엇/왜/설정 출처/주의사항 |
 | `docs/outputs_guide.md` | 지표 정의, CSV 컬럼, 그림 읽는 법, 방법별 로직 |
 | `docs/periodic_disturbance.md` | 주기 외란의 출처와 창 길이 유도(규칙 1b) |
 | `docs/tstcc_config_choice.md` | TS-TCC config 를 Epilepsy 로 택한 근거 |
@@ -51,7 +51,7 @@ run 길이 1,275~1,300 샘플 (약 140 s, 9.174 Hz). 입력은 단일 채널
 
 | 실험 | 질문 | 분할 | 상태 |
 |---|---|---|---|
-| **A** | 새 **장력** 설정값에 일반화되는가 | 210 run, 장력 leave-one-level-out 5-fold x seed 5 | ✅ **완료** (비교군 8개 / 변형 23종) |
+| **A** | 새 **장력** 설정값에 일반화되는가 | 210 run, 장력 leave-one-level-out 5-fold x seed 5 | ✅ **완료** (비교군 9개 / 변형 **24종** — 2026-11-30 SimTS 추가) |
 | **B** | 새 **속도** 설정값에 일반화되는가 | 210 run, 속도 leave-one-level-out **7-fold** x seed 5 | ✅ **완료** (2026-11-11) — 비교군 23종 + 제안 방법 5종 |
 | **C** | **저속만 학습**해도 **미학습 고속**에 되는가 | 저속 50~125 학습+CV(7 fold) / 고속 150~200 **final test** | ✅ **완료** (같은 23종, 8 fold x seed 5) |
 
@@ -80,7 +80,8 @@ code/03_baselines/
   01_stat_ssd.py       R-test 4종 + 이동창 std/기울기 4종
   02_ts2vec.py  03_moment.py  04_cost.py  05_softclt.py  07_tstcc.py  08_simmtm.py
   06_cost_ablation.py  CoST 성분 분해 2종 + 증강 제거 1종
-  09_summary_tables.py 집계 표 4개 생성 (A 전용)
+  13_simts.py          SimTS (CoST 직계 후속, ICASSP 2024) — 2026-11-30 추가. **A 만 실행**
+  09_summary_tables.py 집계 표 4개 생성 (A·B). `EXCLUDE_STAGES` 로 **A 는 비교군만** 집계한다
   12_summary_tables_c.py  C 전용 집계 — 묶음을 가로질러 평균하지 않는다
   10_embeddings.py / 11_embedding_plots.py   임베딩 좌표 -> 그림
 ```
@@ -158,6 +159,15 @@ non-steady 비율이 0.081 에서 0.106 으로 올라간다. 진입 오차도 �
 **2차원 통계 기준선(이동창 std+기울기)** 으로 0.718±0.049 — 표현학습 7종 중 CoST·SimMTM 을 뺀
 나머지는 이 단순 기준선보다 못하다. Ablation 에서 **CoST 의 scaling/shift 증강을 제거하면
 전 종합 지표가 개선**된다(0.853±0.157).
+
+**2026-11-30 — CoST 직계 후속 `SimTS`(ICASSP 2024)를 더했고, 성능이 '방법' 이 아니라
+'문맥 길이' 로 설명된다.** SimTS 는 AUPRC(ns) **0.552±0.148** 로 24종 중 11위다. CoST-W144 에
+−0.281(0/25, p<.0001) 로 지고 2차원 통계 기준선에도 −0.166(0/25) 으로 진다. 그런데
+**`CoST-W256` 과 fold 단위로 거의 평행**하고(+0.019, 25/0), SimTS 의 유효 문맥이 **256**
+(수용 영역)이다. 그래서 효과가 분해된다 — **문맥 효과(144→256) −0.299 / 방법 효과(문맥 256
+고정) +0.019.** 즉 후속 연구가 이 과제에서 CoST 를 못 이긴 이유는 방법의 우열이 아니라
+**아키텍처가 고정한 수용 영역이 이 데이터에 너무 길다**는 것이다. 자세한 것은
+`docs/worklog.md` 2026-11-30 §4. **SimTS 는 A 만 실행했다** (B·C 보류).
 
 ### B 실험 (속도 축 내삽 CV) — **제안 방법의 이득이 재현된다**
 

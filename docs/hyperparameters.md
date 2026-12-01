@@ -189,6 +189,56 @@ F1 0.603 / 진입 bias +2.5 s 로 여전히 전 지표 우위다. 공정하게 �
 `tau_temp` 반경은 '두 시점을 같은 상태로 볼 시간 거리' 로 다른 양이다. '창의 절반' 은 본 연구의 규약이다.
 다만 위 민감도 측정으로 **이 규약 선택이 결과를 바꾸지 않음**이 확인됐다.
 
+## 8.5 SimTS (`13_simts.py`) — 2026-11-30 추가, **A 실험만**
+
+CoST 직계 후속 (Zheng et al., ICASSP 2024). 저장소 `xingyu617/SimTS_Representation_Learning`,
+커밋 `3e98448dd6434eadbe4c0abbc41543afb349d163`, Apache-2.0.
+
+| 값 | 설정 | 출처 |
+|---|---|---|
+| `K` (과거 구간 길이) | 201 | `[저장소]` train_simts.py --K |
+| `kernel_list` | `[1,2,4,8,16,32,64,128,256] x 2` (18종) | `[저장소]` --kernels |
+| `output_dims` | 320 | `[저장소]` --repr-dims |
+| `lr` | 0.001 | `[저장소]` --lr |
+| `batch_size` | 8 | `[저장소]` --batch-size |
+| **`max_train_length`** | **1300** | **`[데이터]`** — 아래 참조 |
+| `n_iters` | A: None(자동 규칙이 600) / B·C: 600 | `[저장소]` + CoST 와 같은 정책 |
+| 추론 창 | **없음** (run 전체) | `[구조]` — 아래 참조 |
+| 수용 영역 | **256 샘플** (27.9 s) | `[구조]` 최장 커널 (multi_cnn 은 병렬) |
+| `ENCODE_BATCH` | 16 | **`[임의]`** — GPU 메모리용, 결과 무영향 |
+
+**`max_train_length` 가 `[데이터]` 인 이유 — 저장소 기본값 3000 을 쓸 수 없다.**
+`timestep = max_train_length − K` 로 `LinearPred` 의 `nn.Linear(1, timestep)` 가 고정되고
+학습 루프가 주는 `x2 = x[:, K:max_train_length]` 의 길이와 **반드시 같아야** 한다. run 길이
+1300 에서 x2 는 1099 인데 timestep 이 2799 로 고정돼 차원 불일치 크래시가 난다(실측).
+**CoST 가 같은 이유로 3000 을 못 쓴 것과 같은 자리**다 (`external_versions.csv` CoST 행).
+1300 = 패딩 후 run 길이이고, 데이터가 허용하는 최대이며 crop 이 일어나지 않아 난수 오프셋도 없다.
+
+**학습량 교란이 없다 (CoST 와 다른 점).** 저장소가 만드는 조각 수가
+`index = [i*K for i in range(T // K)]` 로 **`K` 만으로** 정해져 `max_train_length` 와 무관하게
+항상 6조각이다 — 학습 instance 1008, **126 iter/epoch**, 통과 횟수 4.76. 즉 §11 문제 9
+("창 길이가 1 epoch 의 iteration 수를 바꾼다")가 SimTS 에는 적용되지 않는다.
+사전 계산이 예측한 126 이 실행에서 정확히 나왔다.
+
+**추론 창을 씌우지 않는다 (연구자 결정 2026-11-30).** `encode()` 는 창 마지막 시점만
+내놓지만(`_eval_with_pooling`), net 의 1번째 반환값 `trend_h` 가 (B,T,320) **시점별**이고
+**인과적**이다(원거리 교란 검사: 과거 0.988 / 미래 **0.0**). 그래서 TS2Vec·SoftCLT 와 같은
+'창 없이 run 전체' 규약을 쓴다. 창은 CoST 처럼 마지막 시점만 내놓는 방법에 **어쩔 수 없이**
+씌우는 것이다 (`research_experiments_plan.md` 3절).
+**규칙 1b(§12)와 충돌하지 않는다** — 1b 는 우리가 창을 **고를 때**의 규칙이고 여기서는 고르지
+않는다. 수용 영역 256 은 저장소 기본 커널이 정한 아키텍처 속성이다.
+처음 창 144 로 이동창을 돌렸다가 바꾼 경과(비용 938 s → 271 s)는 `worklog.md` 2026-11-30 §3.
+
+**열려 있는 문제 — baseline 과 유효 문맥이 다르다.** SimTS 256 vs `CoST-W144` 144.
+공정성 서술에 반드시 적어야 한다. 단 **이 데이터에서 긴 문맥은 불리**하므로(§12 창 민감도)
+SimTS 에 유리하게 작용한 것이 아니다. 결과가 이것으로 설명된다 —
+**문맥 효과 −0.299 / 방법 효과 +0.019** (`worklog.md` 2026-11-30 §4).
+
+**원본 수정 없음.** 런타임 shim 도 없다. 주의 2건 — `LinearPred.__init__` 이 `SimTS(device=)` 를
+무시하고 GPU 가 있으면 거기 올린다(원본 하드코딩, 그래서 `DEVICE='cuda'` 필수).
+`fit` 은 `(loss_log, best_net)` 튜플을 돌려주고 `best_net` 은 쓰지 않는다 — 저장소도 쓰지 않는다
+(`train_simts.py:138` 의 `model.net = best_net` 이 주석 처리돼 있다).
+
 ## 9. 그림 색·marker (`evaluation.py` `METHOD_STYLE`)
 
 OKLab 거리 + Machado-Oliveira-Fernandes(2009) 색각이상 시뮬레이션으로 계산 선정. Okabe-Ito 8색 기반 + 5색 탐색.

@@ -98,6 +98,7 @@ METHODS = [
     ('SoftCLT-fs-rule1b',   '05_softclt',  'softclt'),     # 320
     ('TS-TCC',              '07_tstcc',    'tstcc'),       # 2,560
     ('SimMTM',              '08_simmtm',   'simmtm'),      # 1,024
+    ('SimTS',               '13_simts',    'simts'),       # 320 — 2026-11-30 추가 (CoST 직계 후속)
     # ★ Proposed (final v1) — 2026-11-11 추가 (연구자 결정: 비교군 8종 + final v1 1종).
     #   체크포인트가 있는 분할에서만 그려진다 — 없으면 Step 2 의 try/except 가 FAILED 로 넘긴다.
     #   현재 있는 곳: B (`outputs/08_speed_loo_B/…`). A 는 2026-10-29 에 체크포인트를 지워
@@ -171,7 +172,8 @@ def encode_sliding(fwd, e, pos, window, batch, dtype=np.float32):
 # 한 프로세스에서 여러 개를 import 하면 먼저 올라온 것이 이긴다 (sys.path / sys.modules 오염).
 # 그래서 방법마다 외부 경로를 초기화하고 충돌 모듈을 내린다.
 _EXT_NAMES = ('models', 'config_files', 'utils', 'dataloader', 'trainer', 'experiments',
-              'ts2vec', 'soft_ts2vec', 'cost', 'model', 'loss', 'layers', 'momentfm')
+              'ts2vec', 'soft_ts2vec', 'cost', 'model', 'loss', 'layers', 'momentfm',
+              'simts')                                  # 2026-11-30 추가
 
 
 def isolate(*subpath):
@@ -254,6 +256,29 @@ def build(kind, method, stage):
                                sliding_length=1, sliding_padding=WINDOW - 1,
                                batch_size=ENCODE_BATCH)[:, -1, :])
         return np.concatenate(zs).astype(np.float32)
+
+    if kind == 'simts':                                     # run 전체를 한 번에 — 창 없음
+        # 위 'ts2vec'/'softclt' 분기와 **같은 규약**이다. `13_simts.py` 의 encode_full 과 같아야 한다.
+        # `encode()` 는 창 마지막 시점만 내놓으므로(simts.py:297) net 의 1번째 반환값을 쓴다.
+        # `save()` 는 `net.state_dict()` 만 담으므로 max_train_length 는 load 에 영향이 없지만,
+        # __init__ 이 timestep = max_train_length - K 로 LinearPred 를 만들므로 같은 값을 넘긴다.
+        isolate('SimTS')
+        from simts import SimTS
+        m = SimTS(input_dims=1, raw_length=1300, K=201,
+                  kernel_list=[1, 2, 4, 8, 16, 32, 64, 128, 256] * 2,
+                  max_train_length=1300, device=DEVICE, output_dims=320)
+        m.load(ck)
+        m.net.eval()
+        x = np.full((len(run_ids), lengths.max(), 1), np.nan)
+        for i, r in enumerate(run_ids):
+            x[i, :lengths[i], 0] = e_by_run[r]
+        zs = []
+        with torch.no_grad():                               # forward 가 입력을 제자리에서 고쳐 복사본을 넘긴다
+            for i in range(0, len(x), 16):                  # multi_cnn 이 커널 18개 출력을 동시에 쌓는다
+                xb = torch.tensor(x[i:i + 16], dtype=torch.float32, device=DEVICE)
+                zs.append(m.net(xb, x_f=None, mask=None, train=False)[0].cpu().numpy())
+        z = np.concatenate(zs, axis=0)
+        return np.concatenate([z[i, np.arange(0, lengths[i], STRIDE)] for i in range(len(run_ids))]).astype(np.float32)
 
     if kind == 'dual':                                      # 이원 trunk, 이동창, 창 마지막 시점만 출력
         # 역할 : `code/04_proposed/04_cost_dual_trunk.py` 의 **추론 경로만** 옮겨 온 것이다.
