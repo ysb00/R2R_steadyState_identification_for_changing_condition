@@ -1,0 +1,170 @@
+[Step 1] rows = 268933, runs = 210, 분할 e fold ['up_k1', 'up_k2', 'up_k3', 'up_k4', 'up_k5', 'up_k6', 'dn_k1', 'dn_k2', 'dn_k3', 'dn_k4', 'dn_k5', 'dn_k6'] (0.1 s)
+split  fold  n_train  n_val  n_unused
+    e up_k1       30    180         0
+    e up_k2       60    150         0
+    e up_k3       90    120         0
+    e up_k4      120     90         0
+    e up_k5      150     60         0
+    e up_k6      180     30         0
+    e dn_k1       30    180         0
+    e dn_k2       60    150         0
+    e dn_k3       90    120         0
+    e dn_k4      120     90         0
+    e dn_k5      150     60         0
+    e dn_k6      180     30         0
+[Step 2] 특징 계산 완료. 속도별 창 길이 = {50: 160, 75: 107, 100: 80, 125: 64, 150: 53, 175: 46, 200: 40} samples (0.6 s)
+[Step 2] 원 샘플링(9 Hz): lag1 자기상관 run평균 0.92, R 중앙값 3.77, steady 임계값(0.9) 미만 0.000, TS 임계값(2.5) 초과 0.881
+[Step 2] 1/10 다운샘플링: lag1 자기상관 run평균 0.54, R 중앙값 1.43, steady 임계값(0.9) 미만 0.026, TS 임계값(2.5) 초과 0.167
+[Step 3] R-test fold up_k1: steady 판정 비율 0.001, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold up_k2: steady 판정 비율 0.001, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold up_k3: steady 판정 비율 0.001, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold up_k4: steady 판정 비율 0.001, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold up_k5: steady 판정 비율 0.001, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold up_k6: steady 판정 비율 0.001, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold dn_k1: steady 판정 비율 0.000, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold dn_k2: steady 판정 비율 0.000, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold dn_k3: steady 판정 비율 0.000, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold dn_k4: steady 판정 비율 0.000, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold dn_k5: steady 판정 비율 0.000, 오염률 1.000, 보존률 0.000
+[Step 3] R-test fold dn_k6: steady 판정 비율 0.000, 오염률 nan, 보존률 0.000
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test_heatmap_retention_rate.png / .pdf
+[Step 3] R-test 완료 (19.9 s)
+[Step 3] R-test-decimated fold up_k1: steady 판정 비율 0.158, 오염률 0.019, 보존률 0.176
+[Step 3] R-test-decimated fold up_k2: steady 판정 비율 0.181, 오염률 0.017, 보존률 0.204
+[Step 3] R-test-decimated fold up_k3: steady 판정 비율 0.226, 오염률 0.015, 보존률 0.256
+[Step 3] R-test-decimated fold up_k4: steady 판정 비율 0.290, 오염률 0.011, 보존률 0.332
+[Step 3] R-test-decimated fold up_k5: steady 판정 비율 0.297, 오염률 0.010, 보존률 0.342
+[Step 3] R-test-decimated fold up_k6: steady 판정 비율 0.208, 오염률 0.014, 보존률 0.244
+[Step 3] R-test-decimated fold dn_k1: steady 판정 비율 0.148, 오염률 0.020, 보존률 0.164
+[Step 3] R-test-decimated fold dn_k2: steady 판정 비율 0.100, 오염률 0.031, 보존률 0.108
+[Step 3] R-test-decimated fold dn_k3: steady 판정 비율 0.056, 오염률 0.054, 보존률 0.056
+[Step 3] R-test-decimated fold dn_k4: steady 판정 비율 0.064, 오염률 0.039, 보존률 0.064
+[Step 3] R-test-decimated fold dn_k5: steady 판정 비율 0.095, 오염률 0.030, 보존률 0.099
+[Step 3] R-test-decimated fold dn_k6: steady 판정 비율 0.148, 오염률 0.016, 보존률 0.167
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated_heatmap_retention_rate.png / .pdf
+[Step 3] R-test-decimated 완료 (20.1 s)
+[Step 3b] R-test-calibrated fold up_k1: 군집별 e 평균 [-0.021 -0.027] -> steady = 군집 0, steady 판정 비율 0.912, 오염률 0.053, 보존률 0.942
+[Step 3b] R-test-calibrated fold up_k2: 군집별 e 평균 [-0.024 -0.016] -> steady = 군집 1, steady 판정 비율 0.886, 오염률 0.047, 보존률 0.921
+[Step 3b] R-test-calibrated fold up_k3: 군집별 e 평균 [-0.024 -0.013] -> steady = 군집 1, steady 판정 비율 0.860, 오염률 0.044, 보존률 0.900
+[Step 3b] R-test-calibrated fold up_k4: 군집별 e 평균 [-0.027 -0.01 ] -> steady = 군집 1, steady 판정 비율 0.834, 오염률 0.043, 보존률 0.876
+[Step 3b] R-test-calibrated fold up_k5: 군집별 e 평균 [-0.033 -0.009] -> steady = 군집 1, steady 판정 비율 0.845, 오염률 0.040, 보존률 0.900
+[Step 3b] R-test-calibrated fold up_k6: 군집별 e 평균 [-0.035 -0.008] -> steady = 군집 1, steady 판정 비율 0.805, 오염률 0.040, 보존률 0.872
+[Step 3b] R-test-calibrated fold dn_k1: 군집별 e 평균 [-0.004 -0.007] -> steady = 군집 0, steady 판정 비율 0.976, 오염률 0.067, 보존률 0.988
+[Step 3b] R-test-calibrated fold dn_k2: 군집별 e 평균 [-0.003 -0.039] -> steady = 군집 0, steady 판정 비율 0.968, 오염률 0.068, 보존률 0.978
+[Step 3b] R-test-calibrated fold dn_k3: 군집별 e 평균 [-0.062 -0.004] -> steady = 군집 1, steady 판정 비율 0.968, 오염률 0.071, 보존률 0.978
+[Step 3b] R-test-calibrated fold dn_k4: 군집별 e 평균 [-0.067 -0.004] -> steady = 군집 1, steady 판정 비율 0.957, 오염률 0.074, 보존률 0.967
+[Step 3b] R-test-calibrated fold dn_k5: 군집별 e 평균 [-0.065 -0.005] -> steady = 군집 1, steady 판정 비율 0.943, 오염률 0.081, 보존률 0.952
+[Step 3b] R-test-calibrated fold dn_k6: 군집별 e 평균 [-0.007 -0.061] -> steady = 군집 0, steady 판정 비율 0.922, 오염률 0.088, 보존률 0.927
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-calibrated_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-calibrated_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-calibrated_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-calibrated_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-calibrated_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-calibrated_heatmap_retention_rate.png / .pdf
+[Step 3b] R-test-calibrated 완료 (65.8 s)
+[Step 3b] R-test-decimated-calibrated fold up_k1: 군집별 e 평균 [-0.1   -0.016] -> steady = 군집 1, steady 판정 비율 0.814, 오염률 0.020, 보존률 0.903
+[Step 3b] R-test-decimated-calibrated fold up_k2: 군집별 e 평균 [-0.01 -0.07] -> steady = 군집 0, steady 판정 비율 0.811, 오염률 0.021, 보존률 0.902
+[Step 3b] R-test-decimated-calibrated fold up_k3: 군집별 e 평균 [-0.058 -0.008] -> steady = 군집 1, steady 판정 비율 0.817, 오염률 0.021, 보존률 0.913
+[Step 3b] R-test-decimated-calibrated fold up_k4: 군집별 e 평균 [-0.048 -0.006] -> steady = 군집 1, steady 판정 비율 0.820, 오염률 0.022, 보존률 0.918
+[Step 3b] R-test-decimated-calibrated fold up_k5: 군집별 e 평균 [-0.049 -0.005] -> steady = 군집 1, steady 판정 비율 0.800, 오염률 0.022, 보존률 0.903
+[Step 3b] R-test-decimated-calibrated fold up_k6: 군집별 e 평균 [-0.045 -0.004] -> steady = 군집 1, steady 판정 비율 0.754, 오염률 0.021, 보존률 0.873
+[Step 3b] R-test-decimated-calibrated fold dn_k1: 군집별 e 평균 [-0.    -0.012] -> steady = 군집 0, steady 판정 비율 0.461, 오염률 0.009, 보존률 0.525
+[Step 3b] R-test-decimated-calibrated fold dn_k2: 군집별 e 평균 [-0.    -0.015] -> steady = 군집 0, steady 판정 비율 0.401, 오염률 0.010, 보존률 0.457
+[Step 3b] R-test-decimated-calibrated fold dn_k3: 군집별 e 평균 [-0.021 -0.001] -> steady = 군집 1, steady 판정 비율 0.427, 오염률 0.012, 보존률 0.484
+[Step 3b] R-test-decimated-calibrated fold dn_k4: 군집별 e 평균 [-0.023 -0.001] -> steady = 군집 1, steady 판정 비율 0.683, 오염률 0.016, 보존률 0.761
+[Step 3b] R-test-decimated-calibrated fold dn_k5: 군집별 e 평균 [-0.028 -0.001] -> steady = 군집 1, steady 판정 비율 0.807, 오염률 0.021, 보존률 0.892
+[Step 3b] R-test-decimated-calibrated fold dn_k6: 군집별 e 평균 [-0.032 -0.002] -> steady = 군집 1, steady 판정 비율 0.875, 오염률 0.031, 보존률 0.957
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated-calibrated_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated-calibrated_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated-calibrated_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated-calibrated_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated-calibrated_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/R-test-decimated-calibrated_heatmap_retention_rate.png / .pdf
+[Step 3b] R-test-decimated-calibrated 완료 (60.2 s)
+[Step 4] MovStd-Slope-fixed fold up_k1: 군집별 e 평균 [-0.035 -0.02 ] -> steady = 군집 1, steady 판정 비율 0.698, 오염률 0.013, 보존률 0.777
+[Step 4] MovStd-Slope-fixed fold up_k2: 군집별 e 평균 [-0.069 -0.015] -> steady = 군집 1, steady 판정 비율 0.845, 오염률 0.014, 보존률 0.935
+[Step 4] MovStd-Slope-fixed fold up_k3: 군집별 e 평균 [-0.074 -0.012] -> steady = 군집 1, steady 판정 비율 0.823, 오염률 0.008, 보존률 0.922
+[Step 4] MovStd-Slope-fixed fold up_k4: 군집별 e 평균 [-0.074 -0.009] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.005, 보존률 0.887
+[Step 4] MovStd-Slope-fixed fold up_k5: 군집별 e 평균 [-0.063 -0.008] -> steady = 군집 1, steady 판정 비율 0.876, 오염률 0.010, 보존률 0.989
+[Step 4] MovStd-Slope-fixed fold up_k6: 군집별 e 평균 [-0.007 -0.057] -> steady = 군집 0, steady 판정 비율 0.852, 오염률 0.004, 보존률 0.989
+[Step 4] MovStd-Slope-fixed fold dn_k1: 군집별 e 평균 [-0.027 -0.   ] -> steady = 군집 1, steady 판정 비율 0.870, 오염률 0.029, 보존률 0.940
+[Step 4] MovStd-Slope-fixed fold dn_k2: 군집별 e 평균 [-0.    -0.033] -> steady = 군집 0, steady 판정 비율 0.869, 오염률 0.033, 보존률 0.933
+[Step 4] MovStd-Slope-fixed fold dn_k3: 군집별 e 평균 [-0.042 -0.001] -> steady = 군집 1, steady 판정 비율 0.899, 오염률 0.041, 보존률 0.956
+[Step 4] MovStd-Slope-fixed fold dn_k4: 군집별 e 평균 [-0.049 -0.001] -> steady = 군집 1, steady 판정 비율 0.925, 오염률 0.051, 보존률 0.972
+[Step 4] MovStd-Slope-fixed fold dn_k5: 군집별 e 평균 [-0.052 -0.002] -> steady = 군집 1, steady 판정 비율 0.957, 오염률 0.063, 보존률 0.995
+[Step 4] MovStd-Slope-fixed fold dn_k6: 군집별 e 평균 [-0.053 -0.003] -> steady = 군집 1, steady 판정 비율 0.981, 오염률 0.081, 보존률 0.997
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed_heatmap_retention_rate.png / .pdf
+[Step 4] MovStd-Slope-fixed 완료 (62.1 s)
+[Step 4] MovStd-Slope-speed fold up_k1: 군집별 e 평균 [-0.084 -0.012] -> steady = 군집 1, steady 판정 비율 0.395, 오염률 0.009, 보존률 0.440
+[Step 4] MovStd-Slope-speed fold up_k2: 군집별 e 평균 [-0.077 -0.01 ] -> steady = 군집 1, steady 판정 비율 0.495, 오염률 0.009, 보존률 0.552
+[Step 4] MovStd-Slope-speed fold up_k3: 군집별 e 평균 [-0.078 -0.008] -> steady = 군집 1, steady 판정 비율 0.554, 오염률 0.008, 보존률 0.623
+[Step 4] MovStd-Slope-speed fold up_k4: 군집별 e 평균 [-0.006 -0.077] -> steady = 군집 0, steady 판정 비율 0.578, 오염률 0.010, 보존률 0.650
+[Step 4] MovStd-Slope-speed fold up_k5: 군집별 e 평균 [-0.007 -0.048] -> steady = 군집 0, steady 판정 비율 0.726, 오염률 0.010, 보존률 0.820
+[Step 4] MovStd-Slope-speed fold up_k6: 군집별 e 평균 [-0.006 -0.049] -> steady = 군집 0, steady 판정 비율 0.780, 오염률 0.014, 보존률 0.891
+[Step 4] MovStd-Slope-speed fold dn_k1: 군집별 e 평균 [-0.037 -0.001] -> steady = 군집 1, steady 판정 비율 0.912, 오염률 0.036, 보존률 0.966
+[Step 4] MovStd-Slope-speed fold dn_k2: 군집별 e 평균 [-0.    -0.049] -> steady = 군집 0, steady 판정 비율 0.925, 오염률 0.044, 보존률 0.970
+[Step 4] MovStd-Slope-speed fold dn_k3: 군집별 e 평균 [-0.063 -0.001] -> steady = 군집 1, steady 판정 비율 0.972, 오염률 0.061, 보존률 0.997
+[Step 4] MovStd-Slope-speed fold dn_k4: 군집별 e 평균 [-0.061 -0.001] -> steady = 군집 1, steady 판정 비율 0.976, 오염률 0.067, 보존률 0.996
+[Step 4] MovStd-Slope-speed fold dn_k5: 군집별 e 평균 [-0.058 -0.002] -> steady = 군집 1, steady 판정 비율 0.981, 오염률 0.074, 보존률 0.998
+[Step 4] MovStd-Slope-speed fold dn_k6: 군집별 e 평균 [-0.003 -0.056] -> steady = 군집 0, steady 판정 비율 0.995, 오염률 0.088, 보존률 1.000
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed_heatmap_retention_rate.png / .pdf
+[Step 4] MovStd-Slope-speed 완료 (63.4 s)
+[Step 4] MovStd-Slope-fixed-rule1b fold up_k1: 군집별 e 평균 [-0.088 -0.014] -> steady = 군집 1, steady 판정 비율 0.757, 오염률 0.003, 보존률 0.862
+[Step 4] MovStd-Slope-fixed-rule1b fold up_k2: 군집별 e 평균 [-0.069 -0.009] -> steady = 군집 1, steady 판정 비율 0.727, 오염률 0.001, 보존률 0.833
+[Step 4] MovStd-Slope-fixed-rule1b fold up_k3: 군집별 e 평균 [-0.064 -0.006] -> steady = 군집 1, steady 판정 비율 0.699, 오염률 0.000, 보존률 0.808
+[Step 4] MovStd-Slope-fixed-rule1b fold up_k4: 군집별 e 평균 [-0.057 -0.005] -> steady = 군집 1, steady 판정 비율 0.662, 오염률 0.000, 보존률 0.768
+[Step 4] MovStd-Slope-fixed-rule1b fold up_k5: 군집별 e 평균 [-0.004 -0.045] -> steady = 군집 0, steady 판정 비율 0.794, 오염률 0.000, 보존률 0.926
+[Step 4] MovStd-Slope-fixed-rule1b fold up_k6: 군집별 e 평균 [-0.004 -0.043] -> steady = 군집 0, steady 판정 비율 0.780, 오염률 0.000, 보존률 0.930
+[Step 4] MovStd-Slope-fixed-rule1b fold dn_k1: 군집별 e 평균 [-0.019  0.   ] -> steady = 군집 1, steady 판정 비율 0.765, 오염률 0.007, 보존률 0.862
+[Step 4] MovStd-Slope-fixed-rule1b fold dn_k2: 군집별 e 평균 [ 0.    -0.024] -> steady = 군집 0, steady 판정 비율 0.756, 오염률 0.008, 보존률 0.851
+[Step 4] MovStd-Slope-fixed-rule1b fold dn_k3: 군집별 e 평균 [-0.031  0.   ] -> steady = 군집 1, steady 판정 비율 0.838, 오염률 0.024, 보존률 0.922
+[Step 4] MovStd-Slope-fixed-rule1b fold dn_k4: 군집별 e 평균 [-0.031  0.   ] -> steady = 군집 1, steady 판정 비율 0.820, 오염률 0.025, 보존률 0.901
+[Step 4] MovStd-Slope-fixed-rule1b fold dn_k5: 군집별 e 평균 [-0.    -0.034] -> steady = 군집 0, steady 판정 비율 0.843, 오염률 0.027, 보존률 0.928
+[Step 4] MovStd-Slope-fixed-rule1b fold dn_k6: 군집별 e 평균 [-0.001 -0.035] -> steady = 군집 0, steady 판정 비율 0.806, 오염률 0.022, 보존률 0.911
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed-rule1b_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed-rule1b_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed-rule1b_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed-rule1b_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed-rule1b_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-fixed-rule1b_heatmap_retention_rate.png / .pdf
+[Step 4] MovStd-Slope-fixed-rule1b 완료 (65.7 s)
+[Step 4] MovStd-Slope-speed-rule1b fold up_k1: 군집별 e 평균 [-0.088 -0.014] -> steady = 군집 1, steady 판정 비율 0.388, 오염률 0.016, 보존률 0.425
+[Step 4] MovStd-Slope-speed-rule1b fold up_k2: 군집별 e 평균 [-0.079 -0.011] -> steady = 군집 1, steady 판정 비율 0.512, 오염률 0.014, 보존률 0.564
+[Step 4] MovStd-Slope-speed-rule1b fold up_k3: 군집별 e 평균 [-0.08  -0.009] -> steady = 군집 1, steady 판정 비율 0.582, 오염률 0.012, 보존률 0.644
+[Step 4] MovStd-Slope-speed-rule1b fold up_k4: 군집별 e 평균 [-0.08  -0.007] -> steady = 군집 1, steady 판정 비율 0.601, 오염률 0.016, 보존률 0.664
+[Step 4] MovStd-Slope-speed-rule1b fold up_k5: 군집별 e 평균 [-0.007 -0.047] -> steady = 군집 0, steady 판정 비율 0.729, 오염률 0.016, 보존률 0.812
+[Step 4] MovStd-Slope-speed-rule1b fold up_k6: 군집별 e 평균 [-0.006 -0.049] -> steady = 군집 0, steady 판정 비율 0.791, 오염률 0.021, 보존률 0.891
+[Step 4] MovStd-Slope-speed-rule1b fold dn_k1: 군집별 e 평균 [-0.04  -0.001] -> steady = 군집 1, steady 판정 비율 0.924, 오염률 0.040, 보존률 0.972
+[Step 4] MovStd-Slope-speed-rule1b fold dn_k2: 군집별 e 평균 [-0.    -0.054] -> steady = 군집 0, steady 판정 비율 0.932, 오염률 0.046, 보존률 0.974
+[Step 4] MovStd-Slope-speed-rule1b fold dn_k3: 군집별 e 평균 [-0.069 -0.001] -> steady = 군집 1, steady 판정 비율 0.976, 오염률 0.063, 보존률 0.998
+[Step 4] MovStd-Slope-speed-rule1b fold dn_k4: 군집별 e 평균 [-0.066 -0.001] -> steady = 군집 1, steady 판정 비율 0.979, 오염률 0.068, 보존률 0.998
+[Step 4] MovStd-Slope-speed-rule1b fold dn_k5: 군집별 e 평균 [-0.061 -0.002] -> steady = 군집 1, steady 판정 비율 0.981, 오염률 0.073, 보존률 0.999
+[Step 4] MovStd-Slope-speed-rule1b fold dn_k6: 군집별 e 평균 [-0.058 -0.004] -> steady = 군집 1, steady 판정 비율 0.992, 오염률 0.085, 보존률 1.000
+[save] run     -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed-rule1b_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed-rule1b_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed-rule1b_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed-rule1b_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed-rule1b_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/01_stat_ssd/MovStd-Slope-speed-rule1b_heatmap_retention_rate.png / .pdf
+[Step 4] MovStd-Slope-speed-rule1b 완료 (65.3 s)
+[done] 통계 기준선 2종 (창 길이 2변형 포함) 평가 완료

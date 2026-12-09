@@ -1,0 +1,83 @@
+[Step 1] rows = 268933, runs = 210, 분할 e (E 실험 — 외삽 사다리. 끝 블록 연속 학습(k=1~6) x 방향(up/dn) 12 fold, 검증 = 블록 바깥 전 수준. 채점 시 테스트 속도별로 쪼개면 케이스 42개) fold ['up_k1', 'up_k2', 'up_k3', 'up_k4', 'up_k5', 'up_k6', 'dn_k1', 'dn_k2', 'dn_k3', 'dn_k4', 'dn_k5', 'dn_k6'] (0.1 s)
+split  fold  n_train  n_val  n_unused
+    e up_k1       30    180         0
+    e up_k2       60    150         0
+    e up_k3       90    120         0
+    e up_k4      120     90         0
+    e up_k5      150     60         0
+    e up_k6      180     30         0
+    e dn_k1       30    180         0
+    e dn_k2       60    150         0
+    e dn_k3       90    120         0
+    e dn_k4      120     90         0
+    e dn_k5      150     60         0
+    e dn_k6      180     30         0
+[Step 2] 입력 배열 (210, 1300, 1), run 길이 1275~1300, 패딩 비율 0.015 (0.0 s)
+[Step 3] fold up_k1 seed 0: 학습 26 s, 전체 35 s, epoch 200 손실 4.147 -> 1.065, 군집별 e 평균 [ 0.015 -0.054] -> steady = 군집 0, steady 판정 비율 0.690, 오염률 0.013, 보존률 0.762
+[Step 3] fold up_k1 seed 1: 학습 23 s, 전체 29 s, epoch 200 손실 4.491 -> 0.703, 군집별 e 평균 [ 0.    -0.069] -> steady = 군집 0, steady 판정 비율 0.822, 오염률 0.013, 보존률 0.914
+[Step 3] fold up_k1 seed 2: 학습 22 s, 전체 26 s, epoch 200 손실 4.020 -> 0.508, 군집별 e 평균 [-0.056  0.015] -> steady = 군집 1, steady 판정 비율 0.656, 오염률 0.015, 보존률 0.720
+[Step 3] fold up_k1 seed 3: 학습 22 s, 전체 26 s, epoch 200 손실 4.148 -> 0.585, 군집별 e 평균 [-0.06   0.012] -> steady = 군집 1, steady 판정 비율 0.702, 오염률 0.013, 보존률 0.777
+[Step 3] fold up_k1 seed 4: 학습 21 s, 전체 23 s, epoch 200 손실 4.243 -> 0.938, 군집별 e 평균 [ 0.015 -0.052] -> steady = 군집 0, steady 판정 비율 0.620, 오염률 0.013, 보존률 0.686
+[Step 3] fold up_k2 seed 0: 학습 21 s, 전체 24 s, epoch 85 손실 3.721 -> 1.000, 군집별 e 평균 [ 0.02  -0.053] -> steady = 군집 0, steady 판정 비율 0.571, 오염률 0.014, 보존률 0.632
+[Step 3] fold up_k2 seed 1: 학습 21 s, 전체 24 s, epoch 85 손실 3.778 -> 0.740, 군집별 e 평균 [-0.069  0.002] -> steady = 군집 1, steady 판정 비율 0.793, 오염률 0.007, 보존률 0.899
+[Step 3] fold up_k2 seed 2: 학습 21 s, 전체 24 s, epoch 85 손실 3.589 -> 0.667, 군집별 e 평균 [-0.054  0.021] -> steady = 군집 1, steady 판정 비율 0.602, 오염률 0.019, 보존률 0.653
+[Step 3] fold up_k2 seed 3: 학습 21 s, 전체 24 s, epoch 85 손실 3.749 -> 0.730, 군집별 e 평균 [-0.071  0.   ] -> steady = 군집 1, steady 판정 비율 0.810, 오염률 0.008, 보존률 0.915
+[Step 3] fold up_k2 seed 4: 학습 21 s, 전체 24 s, epoch 85 손실 3.682 -> 1.250, 군집별 e 평균 [-0.073  0.   ] -> steady = 군집 1, steady 판정 비율 0.789, 오염률 0.007, 보존률 0.899
+[Step 3] fold up_k3 seed 0: 학습 22 s, 전체 26 s, epoch 54 손실 3.450 -> 1.084, 군집별 e 평균 [-0.057  0.019] -> steady = 군집 1, steady 판정 비율 0.646, 오염률 0.019, 보존률 0.705
+[Step 3] fold up_k3 seed 1: 학습 22 s, 전체 26 s, epoch 54 손실 3.581 -> 0.895, 군집별 e 평균 [-0.055  0.019] -> steady = 군집 1, steady 판정 비율 0.604, 오염률 0.014, 보존률 0.674
+[Step 3] fold up_k3 seed 2: 학습 21 s, 전체 25 s, epoch 54 손실 3.498 -> 0.759, 군집별 e 평균 [-0.051  0.022] -> steady = 군집 1, steady 판정 비율 0.559, 오염률 0.034, 보존률 0.586
+[Step 3] fold up_k3 seed 3: 학습 21 s, 전체 25 s, epoch 54 손실 3.591 -> 0.887, 군집별 e 평균 [ 0.022 -0.053] -> steady = 군집 0, steady 판정 비율 0.587, 오염률 0.024, 보존률 0.633
+[Step 3] fold up_k3 seed 4: 학습 21 s, 전체 25 s, epoch 54 손실 3.576 -> 1.267, 군집별 e 평균 [-0.051  0.022] -> steady = 군집 1, steady 판정 비율 0.567, 오염률 0.030, 보존률 0.603
+[Step 3] fold up_k4 seed 0: 학습 22 s, 전체 26 s, epoch 40 손실 3.423 -> 1.411, 군집별 e 평균 [ 0.    -0.058] -> steady = 군집 0, steady 판정 비율 0.765, 오염률 0.000, 보존률 0.886
+[Step 3] fold up_k4 seed 1: 학습 23 s, 전체 27 s, epoch 40 손실 3.433 -> 0.881, 군집별 e 평균 [-0.052  0.021] -> steady = 군집 1, steady 판정 비율 0.633, 오염률 0.026, 보존률 0.693
+[Step 3] fold up_k4 seed 2: 학습 21 s, 전체 24 s, epoch 40 손실 3.389 -> 1.039, 군집별 e 평균 [ 0.024 -0.052] -> steady = 군집 0, steady 판정 비율 0.584, 오염률 0.036, 보존률 0.622
+[Step 3] fold up_k4 seed 3: 학습 22 s, 전체 25 s, epoch 40 손실 3.476 -> 1.293, 군집별 e 평균 [-0.059  0.   ] -> steady = 군집 1, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.897
+[Step 3] fold up_k4 seed 4: 학습 22 s, 전체 25 s, epoch 40 손실 3.464 -> 1.479, 군집별 e 평균 [ 0.023 -0.052] -> steady = 군집 0, steady 판정 비율 0.586, 오염률 0.028, 보존률 0.638
+[Step 3] fold up_k5 seed 0: 학습 23 s, 전체 26 s, epoch 33 손실 3.383 -> 1.594, 군집별 e 평균 [-0.054  0.003] -> steady = 군집 1, steady 판정 비율 0.753, 오염률 0.000, 보존률 0.877
+[Step 3] fold up_k5 seed 1: 학습 22 s, 전체 26 s, epoch 33 손실 3.409 -> 2.671, 군집별 e 평균 [-0.001 -0.054] -> steady = 군집 0, steady 판정 비율 0.784, 오염률 0.000, 보존률 0.913
+[Step 3] fold up_k5 seed 2: 학습 22 s, 전체 25 s, epoch 33 손실 3.376 -> 1.141, 군집별 e 평균 [-0.051  0.026] -> steady = 군집 1, steady 판정 비율 0.578, 오염률 0.045, 보존률 0.618
+[Step 3] fold up_k5 seed 3: 학습 22 s, 전체 25 s, epoch 33 손실 3.451 -> 1.400, 군집별 e 평균 [-0.001 -0.055] -> steady = 군집 0, steady 판정 비율 0.782, 오염률 0.000, 보존률 0.911
+[Step 3] fold up_k5 seed 4: 학습 22 s, 전체 25 s, epoch 33 손실 3.490 -> 2.533, 군집별 e 평균 [-0.054 -0.001] -> steady = 군집 1, steady 판정 비율 0.785, 오염률 0.001, 보존률 0.913
+[Step 3] fold up_k6 seed 0: 학습 22 s, 전체 26 s, epoch 27 손실 3.335 -> 1.460, 군집별 e 평균 [ 0.003 -0.051] -> steady = 군집 0, steady 판정 비율 0.758, 오염률 0.000, 보존률 0.902
+[Step 3] fold up_k6 seed 1: 학습 22 s, 전체 31 s, epoch 27 손실 3.392 -> 1.538, 군집별 e 평균 [-0.028 -0.   ] -> steady = 군집 1, steady 판정 비율 0.589, 오염률 0.000, 보존률 0.702
+[Step 3] fold up_k6 seed 2: 학습 22 s, 전체 26 s, epoch 27 손실 3.454 -> 1.532, 군집별 e 평균 [-0.    -0.051] -> steady = 군집 0, steady 판정 비율 0.780, 오염률 0.000, 보존률 0.928
+[Step 3] fold up_k6 seed 3: 학습 23 s, 전체 31 s, epoch 27 손실 3.577 -> 1.428, 군집별 e 평균 [ 0.004 -0.027] -> steady = 군집 0, steady 판정 비율 0.537, 오염률 0.000, 보존률 0.641
+[Step 3] fold up_k6 seed 4: 학습 22 s, 전체 25 s, epoch 27 손실 3.392 -> 2.440, 군집별 e 평균 [-0.05  -0.001] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.000, 보존률 0.931
+[Step 3] fold dn_k1 seed 0: 학습 23 s, 전체 25 s, epoch 200 손실 4.389 -> 2.748, 군집별 e 평균 [-0.   -0.02] -> steady = 군집 0, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.903
+[Step 3] fold dn_k1 seed 1: 학습 23 s, 전체 25 s, epoch 200 손실 6.652 -> 1.666, 군집별 e 평균 [ 0.   -0.02] -> steady = 군집 0, steady 판정 비율 0.780, 오염률 0.000, 보존률 0.900
+[Step 3] fold dn_k1 seed 2: 학습 23 s, 전체 25 s, epoch 200 손실 4.363 -> 2.183, 군집별 e 평균 [-0.   -0.02] -> steady = 군집 0, steady 판정 비율 0.783, 오염률 0.001, 보존률 0.902
+[Step 3] fold dn_k1 seed 3: 학습 23 s, 전체 25 s, epoch 200 손실 4.446 -> 3.266, 군집별 e 평균 [-0.009  0.015] -> steady = 군집 0, steady 판정 비율 0.800, 오염률 0.098, 보존률 0.768
+[Step 3] fold dn_k1 seed 4: 학습 24 s, 전체 26 s, epoch 200 손실 4.305 -> 2.741, 군집별 e 평균 [-0.02 -0.  ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.903
+[Step 3] fold dn_k2 seed 0: 학습 23 s, 전체 25 s, epoch 85 손실 3.754 -> 3.274, 군집별 e 평균 [ 0.008 -0.008] -> steady = 군집 0, steady 판정 비율 0.200, 오염률 0.000, 보존률 0.233
+[Step 3] fold dn_k2 seed 1: 학습 23 s, 전체 27 s, epoch 85 손실 3.786 -> 2.128, 군집별 e 평균 [-0.025  0.001] -> steady = 군집 1, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.899
+[Step 3] fold dn_k2 seed 2: 학습 23 s, 전체 26 s, epoch 85 손실 3.802 -> 3.342, 군집별 e 평균 [ 0.    -0.025] -> steady = 군집 0, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.905
+[Step 3] fold dn_k2 seed 3: 학습 23 s, 전체 25 s, epoch 85 손실 4.301 -> 3.236, 군집별 e 평균 [-0.024  0.   ] -> steady = 군집 1, steady 판정 비율 0.783, 오염률 0.001, 보존률 0.904
+[Step 3] fold dn_k2 seed 4: 학습 22 s, 전체 24 s, epoch 85 손실 3.765 -> 3.298, 군집별 e 평균 [-0.025  0.   ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.905
+[Step 3] fold dn_k3 seed 0: 학습 23 s, 전체 25 s, epoch 54 손실 3.645 -> 3.225, 군집별 e 평균 [ 0.    -0.031] -> steady = 군집 0, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.907
+[Step 3] fold dn_k3 seed 1: 학습 39 s, 전체 42 s, epoch 54 손실 3.827 -> 3.307, 군집별 e 평균 [ 0.    -0.031] -> steady = 군집 0, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.907
+[Step 3] fold dn_k3 seed 2: 학습 23 s, 전체 26 s, epoch 54 손실 3.727 -> 3.313, 군집별 e 평균 [-0.008  0.   ] -> steady = 군집 1, steady 판정 비율 0.200, 오염률 0.000, 보존률 0.233
+[Step 3] fold dn_k3 seed 3: 학습 22 s, 전체 25 s, epoch 54 손실 3.831 -> 3.179, 군집별 e 평균 [ 0.    -0.031] -> steady = 군집 0, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.907
+[Step 3] fold dn_k3 seed 4: 학습 22 s, 전체 25 s, epoch 54 손실 3.592 -> 2.375, 군집별 e 평균 [-0.031  0.   ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.907
+[Step 3] fold dn_k4 seed 0: 학습 23 s, 전체 27 s, epoch 40 손실 3.444 -> 3.070, 군집별 e 평균 [ 0.001 -0.018] -> steady = 군집 0, steady 판정 비율 0.599, 오염률 0.000, 보존률 0.704
+[Step 3] fold dn_k4 seed 1: 학습 22 s, 전체 25 s, epoch 40 손실 3.439 -> 3.231, 군집별 e 평균 [-0.033  0.   ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.000, 보존률 0.910
+[Step 3] fold dn_k4 seed 2: 학습 23 s, 전체 25 s, epoch 40 손실 3.399 -> 2.236, 군집별 e 평균 [-0.01   0.004] -> steady = 군집 1, steady 판정 비율 0.200, 오염률 0.000, 보존률 0.236
+[Step 3] fold dn_k4 seed 3: 학습 22 s, 전체 26 s, epoch 40 손실 3.619 -> 1.628, 군집별 e 평균 [-0.032  0.   ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.000, 보존률 0.910
+[Step 3] fold dn_k4 seed 4: 학습 22 s, 전체 25 s, epoch 40 손실 3.553 -> 3.175, 군집별 e 평균 [-0.033  0.   ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.000, 보존률 0.911
+[Step 3] fold dn_k5 seed 0: 학습 22 s, 전체 25 s, epoch 33 손실 3.471 -> 1.802, 군집별 e 평균 [-0.02  0.  ] -> steady = 군집 1, steady 판정 비율 0.600, 오염률 0.000, 보존률 0.720
+[Step 3] fold dn_k5 seed 1: 학습 22 s, 전체 26 s, epoch 33 손실 3.423 -> 2.838, 군집별 e 평균 [ 0.003 -0.014] -> steady = 군집 0, steady 판정 비율 0.386, 오염률 0.003, 보존률 0.462
+[Step 3] fold dn_k5 seed 2: 학습 23 s, 전체 26 s, epoch 33 손실 3.594 -> 3.228, 군집별 e 평균 [-0.012  0.   ] -> steady = 군집 1, steady 판정 비율 0.385, 오염률 0.000, 보존률 0.462
+[Step 3] fold dn_k5 seed 3: 학습 23 s, 전체 27 s, epoch 33 손실 3.583 -> 2.452, 군집별 e 평균 [ 0.001 -0.033] -> steady = 군집 0, steady 판정 비율 0.733, 오염률 0.042, 보존률 0.750
+[Step 3] fold dn_k5 seed 4: 학습 22 s, 전체 26 s, epoch 33 손실 3.397 -> 3.258, 군집별 e 평균 [-0.036  0.   ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.923
+[Step 3] fold dn_k6 seed 0: 학습 22 s, 전체 25 s, epoch 27 손실 3.456 -> 3.144, 군집별 e 평균 [ 0.   -0.04] -> steady = 군집 0, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.931
+[Step 3] fold dn_k6 seed 1: 학습 23 s, 전체 26 s, epoch 27 손실 3.386 -> 3.244, 군집별 e 평균 [-0.023  0.001] -> steady = 군집 1, steady 판정 비율 0.600, 오염률 0.000, 보존률 0.741
+[Step 3] fold dn_k6 seed 2: 학습 22 s, 전체 26 s, epoch 27 손실 3.548 -> 3.189, 군집별 e 평균 [-0.011  0.003] -> steady = 군집 1, steady 판정 비율 0.200, 오염률 0.000, 보존률 0.247
+[Step 3] fold dn_k6 seed 3: 학습 23 s, 전체 27 s, epoch 27 손실 3.383 -> 1.476, 군집별 e 평균 [-0.041  0.001] -> steady = 군집 1, steady 판정 비율 0.766, 오염률 0.000, 보존률 0.920
+[Step 3] fold dn_k6 seed 4: 학습 22 s, 전체 25 s, epoch 27 손실 3.401 -> 3.285, 군집별 e 평균 [-0.04  0.  ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.001, 보존률 0.931
+[save] loss curve -> outputs/10_speed_extrap_ladder/02_ts2vec/TS2Vec_loss.png / .pdf
+[save] run     -> outputs/10_speed_extrap_ladder/02_ts2vec/TS2Vec_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/02_ts2vec/TS2Vec_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/02_ts2vec/TS2Vec_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/02_ts2vec/TS2Vec_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/02_ts2vec/TS2Vec_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/02_ts2vec/TS2Vec_heatmap_retention_rate.png / .pdf
+[done] TS2Vec 평가 완료

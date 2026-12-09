@@ -20,9 +20,18 @@
 #               CoST 원본 규칙(200 if size<=100000 else 600)에서 실효 600 이었다.
 #   'c'       : C 실험. outputs/04_speed_extrap/folds_c.csv 의 역할 컬럼 8개를 그대로 읽는다.
 #               생성은 00_folds.py 가 한다 (정의의 단일 출처).
+#   'e'       : E 실험 — **외삽 사다리** (2026-12-09 추가, hyperparameters.md §13.11).
+#               outputs/10_speed_extrap_ladder/folds_ladder.csv 의 역할 컬럼 12개를 읽는다.
+#               해석은 'c' 와 같은 explicit_role 이고, 생성은 `00_folds.py ladder` 가 한다.
+#               **unused 가 없다** — 모든 fold 에서 학습 + 검증 = 210 run 이다. 학습은
+#               한쪽 끝에서 시작하는 연속 블록(k=1~6수준)이고 검증은 블록 바깥 전 수준이라,
+#               한 번의 추론으로 외삽 거리 1~6단계를 함께 채점한다. 채점 결과를 테스트
+#               속도별로 쪼개면 케이스 42개(up 21 + dn 21)가 된다.
+#               어댑터는 고치지 않는다 — 'b' 를 더할 때와 같이 분할만 추가하면 된다.
 #
-# 결과 저장 위치가 분할마다 다르다 — A 는 outputs/03_baselines/, C 는 outputs/04_speed_extrap/.
-# 연구자 지시: C 결과가 A 결과와 섞이지 않게 별도 폴더에 둔다.
+# 결과 저장 위치가 분할마다 다르다 — A 는 outputs/03_baselines/, C 는 outputs/04_speed_extrap/,
+# E 는 outputs/10_speed_extrap_ladder/. 연구자 지시: 실험 결과가 서로 섞이지 않게 루트를 분리한다.
+# ('09_' 를 쓰지 않는 이유 — 아래 AMB_OUT_DIR['b'] 가 이미 예약하고 있다)
 #
 # ambiguous 포함 모드 ('amb') — 2026-10-28 연구자 결정. **기존 동작에 덧붙인 것이고 바꾸지 않는다**
 #   기본 채점은 `Trigger 4 == 2` (ambiguous) 를 뺀다. 이 모드를 켜면 ambiguous 를 시간상
@@ -63,6 +72,12 @@ SPEC = {
                 'kind': 'explicit_role',          # 역할 컬럼 n개, 값 = train/val/unused
                 'col': None,
                 'desc': 'C 실험 — 저속(50~125) 학습+CV / 고속(150~200) 최종 test'},
+    'e':       {'path': 'outputs/10_speed_extrap_ladder/folds_ladder.csv',
+                'out_dir': 'outputs/10_speed_extrap_ladder',
+                'kind': 'explicit_role',          # C 와 같은 해석. 단 E 는 unused 가 없다
+                'col': None,
+                'desc': 'E 실험 — 외삽 사다리. 끝 블록 연속 학습(k=1~6) x 방향(up/dn) 12 fold, '
+                        '검증 = 블록 바깥 전 수준. 채점 시 테스트 속도별로 쪼개면 케이스 42개'},
 }
 
 ROLE_PREFIX = 'role__'            # folds_c.csv 의 역할 컬럼 접두사 (fold 컬럼과 구분한다)

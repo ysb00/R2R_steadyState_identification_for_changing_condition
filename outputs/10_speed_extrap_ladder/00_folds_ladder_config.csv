@@ -1,0 +1,9 @@
+name,value
+SPEED_LEVELS,"[50, 75, 100, 125, 150, 175, 200]"
+directions,"['up', 'dn']"
+k_range,1~6
+n_folds,12
+n_cases,42
+n_iters_policy,"n_iters=600 고정 (안 A, §13.11) — data_passes 가 k 에 반비례한다"
+runs_per_level,30
+IN_PATH,outputs/merged_data.csv

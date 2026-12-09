@@ -1,0 +1,75 @@
+W1209 18:21:12.552000 29996 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\KIMM\research\informs-paper\code\03_baselines\external\moment\momentfm\models\moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+  warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+[Step 1] rows = 268933, runs = 210, run ±æÀÌ 1275~1300 (0.1 s)
+[Step 2] AutonLab/MOMENT-1-small ·Îµå: ÀÔ·Â ±æÀÌ 512, patch ±æÀÌ 8, d_model 512
+[Step 2] Ã¢ 630°³ (run´ç 3.0°³), ÆÐµù ºñÀ² 0.166
+[Step 2] Ç¥Çö (268933, 512) (1.9 s)
+[Step 3] fold up_k1 seed 0: 7 s, ±ºÁýº° e Æò±Õ [ 0.002 -0.053] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.584, ¿À¿°·ü 0.030, º¸Á¸·ü 0.610
+[Step 3] fold up_k1 seed 1: 2 s, ±ºÁýº° e Æò±Õ [ 0.002 -0.053] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.584, ¿À¿°·ü 0.030, º¸Á¸·ü 0.610
+[Step 3] fold up_k1 seed 2: 2 s, ±ºÁýº° e Æò±Õ [-0.053  0.002] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.584, ¿À¿°·ü 0.030, º¸Á¸·ü 0.611
+[Step 3] fold up_k1 seed 3: 2 s, ±ºÁýº° e Æò±Õ [-0.053  0.002] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.584, ¿À¿°·ü 0.030, º¸Á¸·ü 0.610
+[Step 3] fold up_k1 seed 4: 2 s, ±ºÁýº° e Æò±Õ [ 0.002 -0.053] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.584, ¿À¿°·ü 0.030, º¸Á¸·ü 0.611
+[Step 3] fold up_k2 seed 0: 3 s, ±ºÁýº° e Æò±Õ [ 0.008 -0.051] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.033, º¸Á¸·ü 0.609
+[Step 3] fold up_k2 seed 1: 4 s, ±ºÁýº° e Æò±Õ [-0.051  0.008] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.033, º¸Á¸·ü 0.609
+[Step 3] fold up_k2 seed 2: 3 s, ±ºÁýº° e Æò±Õ [-0.051  0.008] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.033, º¸Á¸·ü 0.608
+[Step 3] fold up_k2 seed 3: 3 s, ±ºÁýº° e Æò±Õ [-0.051  0.008] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.033, º¸Á¸·ü 0.609
+[Step 3] fold up_k2 seed 4: 3 s, ±ºÁýº° e Æò±Õ [-0.051  0.008] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.588, ¿À¿°·ü 0.033, º¸Á¸·ü 0.608
+[Step 3] fold up_k3 seed 0: 4 s, ±ºÁýº° e Æò±Õ [-0.052  0.01 ] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.042, º¸Á¸·ü 0.601
+[Step 3] fold up_k3 seed 1: 4 s, ±ºÁýº° e Æò±Õ [-0.052  0.01 ] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.042, º¸Á¸·ü 0.601
+[Step 3] fold up_k3 seed 2: 5 s, ±ºÁýº° e Æò±Õ [ 0.01  -0.052] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.042, º¸Á¸·ü 0.601
+[Step 3] fold up_k3 seed 3: 4 s, ±ºÁýº° e Æò±Õ [ 0.01  -0.052] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.042, º¸Á¸·ü 0.601
+[Step 3] fold up_k3 seed 4: 4 s, ±ºÁýº° e Æò±Õ [-0.052  0.01 ] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.042, º¸Á¸·ü 0.601
+[Step 3] fold up_k4 seed 0: 5 s, ±ºÁýº° e Æò±Õ [-0.051  0.012] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.583, ¿À¿°·ü 0.053, º¸Á¸·ü 0.588
+[Step 3] fold up_k4 seed 1: 5 s, ±ºÁýº° e Æò±Õ [-0.051  0.012] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.583, ¿À¿°·ü 0.053, º¸Á¸·ü 0.588
+[Step 3] fold up_k4 seed 2: 5 s, ±ºÁýº° e Æò±Õ [ 0.012 -0.051] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.583, ¿À¿°·ü 0.053, º¸Á¸·ü 0.588
+[Step 3] fold up_k4 seed 3: 5 s, ±ºÁýº° e Æò±Õ [ 0.012 -0.051] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.583, ¿À¿°·ü 0.053, º¸Á¸·ü 0.588
+[Step 3] fold up_k4 seed 4: 5 s, ±ºÁýº° e Æò±Õ [-0.051  0.012] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.583, ¿À¿°·ü 0.053, º¸Á¸·ü 0.588
+[Step 3] fold up_k5 seed 0: 6 s, ±ºÁýº° e Æò±Õ [ 0.014 -0.052] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.588, ¿À¿°·ü 0.068, º¸Á¸·ü 0.590
+[Step 3] fold up_k5 seed 1: 6 s, ±ºÁýº° e Æò±Õ [ 0.014 -0.052] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.588, ¿À¿°·ü 0.068, º¸Á¸·ü 0.590
+[Step 3] fold up_k5 seed 2: 6 s, ±ºÁýº° e Æò±Õ [ 0.014 -0.052] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.588, ¿À¿°·ü 0.068, º¸Á¸·ü 0.590
+[Step 3] fold up_k5 seed 3: 6 s, ±ºÁýº° e Æò±Õ [-0.052  0.014] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.588, ¿À¿°·ü 0.068, º¸Á¸·ü 0.590
+[Step 3] fold up_k5 seed 4: 6 s, ±ºÁýº° e Æò±Õ [-0.052  0.014] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.588, ¿À¿°·ü 0.068, º¸Á¸·ü 0.590
+[Step 3] fold up_k6 seed 0: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.015] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.092, º¸Á¸·ü 0.585
+[Step 3] fold up_k6 seed 1: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.015] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.092, º¸Á¸·ü 0.585
+[Step 3] fold up_k6 seed 2: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.015] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.092, º¸Á¸·ü 0.585
+[Step 3] fold up_k6 seed 3: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.015] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.092, º¸Á¸·ü 0.585
+[Step 3] fold up_k6 seed 4: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.015] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.589, ¿À¿°·ü 0.092, º¸Á¸·ü 0.585
+[Step 3] fold dn_k1 seed 0: 3 s, ±ºÁýº° e Æò±Õ [-0.05   0.028] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.604, ¿À¿°·ü 0.022, º¸Á¸·ü 0.634
+[Step 3] fold dn_k1 seed 1: 5 s, ±ºÁýº° e Æò±Õ [ 0.028 -0.05 ] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.604, ¿À¿°·ü 0.022, º¸Á¸·ü 0.634
+[Step 3] fold dn_k1 seed 2: 3 s, ±ºÁýº° e Æò±Õ [-0.05   0.028] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.604, ¿À¿°·ü 0.022, º¸Á¸·ü 0.634
+[Step 3] fold dn_k1 seed 3: 3 s, ±ºÁýº° e Æò±Õ [-0.05   0.028] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.604, ¿À¿°·ü 0.022, º¸Á¸·ü 0.634
+[Step 3] fold dn_k1 seed 4: 3 s, ±ºÁýº° e Æò±Õ [-0.05   0.028] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.604, ¿À¿°·ü 0.022, º¸Á¸·ü 0.634
+[Step 3] fold dn_k2 seed 0: 3 s, ±ºÁýº° e Æò±Õ [-0.048  0.023] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.619, ¿À¿°·ü 0.018, º¸Á¸·ü 0.653
+[Step 3] fold dn_k2 seed 1: 3 s, ±ºÁýº° e Æò±Õ [-0.229  0.004] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.907, ¿À¿°·ü 0.027, º¸Á¸·ü 0.959
+[Step 3] fold dn_k2 seed 2: 4 s, ±ºÁýº° e Æò±Õ [-0.048  0.023] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.619, ¿À¿°·ü 0.018, º¸Á¸·ü 0.653
+[Step 3] fold dn_k2 seed 3: 3 s, ±ºÁýº° e Æò±Õ [-0.229  0.004] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.907, ¿À¿°·ü 0.027, º¸Á¸·ü 0.959
+[Step 3] fold dn_k2 seed 4: 4 s, ±ºÁýº° e Æò±Õ [-0.048  0.023] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.619, ¿À¿°·ü 0.018, º¸Á¸·ü 0.653
+[Step 3] fold dn_k3 seed 0: 5 s, ±ºÁýº° e Æò±Õ [ 0.024 -0.05 ] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.613, ¿À¿°·ü 0.015, º¸Á¸·ü 0.654
+[Step 3] fold dn_k3 seed 1: 4 s, ±ºÁýº° e Æò±Õ [ 0.024 -0.05 ] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.613, ¿À¿°·ü 0.015, º¸Á¸·ü 0.654
+[Step 3] fold dn_k3 seed 2: 4 s, ±ºÁýº° e Æò±Õ [-0.05   0.024] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.613, ¿À¿°·ü 0.015, º¸Á¸·ü 0.654
+[Step 3] fold dn_k3 seed 3: 4 s, ±ºÁýº° e Æò±Õ [-0.05   0.024] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.613, ¿À¿°·ü 0.015, º¸Á¸·ü 0.654
+[Step 3] fold dn_k3 seed 4: 4 s, ±ºÁýº° e Æò±Õ [-0.05   0.024] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.613, ¿À¿°·ü 0.015, º¸Á¸·ü 0.654
+[Step 3] fold dn_k4 seed 0: 5 s, ±ºÁýº° e Æò±Õ [ 0.022 -0.05 ] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.606, ¿À¿°·ü 0.015, º¸Á¸·ü 0.653
+[Step 3] fold dn_k4 seed 1: 5 s, ±ºÁýº° e Æò±Õ [-0.05   0.022] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.606, ¿À¿°·ü 0.015, º¸Á¸·ü 0.653
+[Step 3] fold dn_k4 seed 2: 5 s, ±ºÁýº° e Æò±Õ [ 0.022 -0.05 ] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.606, ¿À¿°·ü 0.015, º¸Á¸·ü 0.653
+[Step 3] fold dn_k4 seed 3: 5 s, ±ºÁýº° e Æò±Õ [ 0.022 -0.05 ] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.606, ¿À¿°·ü 0.015, º¸Á¸·ü 0.653
+[Step 3] fold dn_k4 seed 4: 5 s, ±ºÁýº° e Æò±Õ [-0.05   0.022] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.606, ¿À¿°·ü 0.015, º¸Á¸·ü 0.653
+[Step 3] fold dn_k5 seed 0: 5 s, ±ºÁýº° e Æò±Õ [-0.051  0.02 ] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.020, º¸Á¸·ü 0.634
+[Step 3] fold dn_k5 seed 1: 5 s, ±ºÁýº° e Æò±Õ [-0.051  0.02 ] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.020, º¸Á¸·ü 0.634
+[Step 3] fold dn_k5 seed 2: 5 s, ±ºÁýº° e Æò±Õ [ 0.02  -0.051] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.020, º¸Á¸·ü 0.634
+[Step 3] fold dn_k5 seed 3: 5 s, ±ºÁýº° e Æò±Õ [-0.051  0.02 ] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.020, º¸Á¸·ü 0.634
+[Step 3] fold dn_k5 seed 4: 5 s, ±ºÁýº° e Æò±Õ [-0.051  0.02 ] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.590, ¿À¿°·ü 0.020, º¸Á¸·ü 0.634
+[Step 3] fold dn_k6 seed 0: 6 s, ±ºÁýº° e Æò±Õ [ 0.019 -0.051] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.564, ¿À¿°·ü 0.020, º¸Á¸·ü 0.601
+[Step 3] fold dn_k6 seed 1: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.019] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.564, ¿À¿°·ü 0.020, º¸Á¸·ü 0.601
+[Step 3] fold dn_k6 seed 2: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.019] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.564, ¿À¿°·ü 0.020, º¸Á¸·ü 0.601
+[Step 3] fold dn_k6 seed 3: 6 s, ±ºÁýº° e Æò±Õ [ 0.019 -0.051] -> steady = ±ºÁý 0, steady ÆÇÁ¤ ºñÀ² 0.564, ¿À¿°·ü 0.020, º¸Á¸·ü 0.601
+[Step 3] fold dn_k6 seed 4: 6 s, ±ºÁýº° e Æò±Õ [-0.051  0.019] -> steady = ±ºÁý 1, steady ÆÇÁ¤ ºñÀ² 0.564, ¿À¿°·ü 0.020, º¸Á¸·ü 0.601
+[save] run     -> outputs/10_speed_extrap_ladder/03_moment/MOMENT_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/03_moment/MOMENT_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/03_moment/MOMENT_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/03_moment/MOMENT_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/03_moment/MOMENT_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/03_moment/MOMENT_heatmap_retention_rate.png / .pdf
+[done] MOMENT Æò°¡ ¿Ï·á

@@ -20,14 +20,25 @@
 #   여기서는 "학습 = 나머지" 가 성립하지 않는다 — CV fold 에서 고속 run 은 학습도 검증도 아니다.
 #   그래서 fold 마다 run 의 역할을 train / val / unused 로 **명시**해 저장한다 (role__* 컬럼).
 #
+# [E 실험] 조건 축 = 속도. **외삽 사다리** (2026-12-09 추가, hyperparameters.md §13.11)
+#   한쪽 끝에서 시작하는 연속 블록으로 학습하고 블록 **바깥 전 수준**을 검증으로 둔다.
+#   fold 12개 = 방향 2(up/dn) x 블록 크기 k 1~6. 채점 단계에서 테스트 속도별로 쪼개면
+#   케이스 42개(up 21 + dn 21)가 된다 — 학습은 (방향, k) 로만 정해지고 외삽 거리와 무관하다.
+#   미사용 run 이 없다 (학습 + 검증 = 210). **기존 A·C 배정은 건드리지 않는다.**
+#
 # 난수 없음 (설정값 수준으로 결정되는 결정론적 배정) -> 랜덤 시드 불필요
-# 실행 : python code/03_baselines/00_folds.py   (repo 루트에서)
+# 실행 : python code/03_baselines/00_folds.py          (기존 동작: A + C 배정)
+#        python code/03_baselines/00_folds.py ladder   (위 + E 실험 배정 추가 생성)
 # =============================================================================
-import os, time
+import os, sys, time
 import numpy as np
 import pandas as pd
 
 t0 = time.time()
+
+# 인자가 'ladder' 면 E 실험 배정을 **추가로** 만든다. 인자가 없으면 기존 동작 그대로다.
+MODE = sys.argv[1] if len(sys.argv) > 1 else ''
+assert MODE in ('', 'ladder'), f'알 수 없는 인자 {MODE!r}. 쓸 수 있는 것: ladder'
 
 # --- hyperparameter : fold 순서를 정하는 설정값 수준 목록 (데이터에 존재하는 수준 전체) ---
 TENSION_LEVELS = [3, 4, 5, 6, 7]                       # 주 실험 fold 1~5 에 대응하는 Film Tension 설정값 (kg)
@@ -133,4 +144,81 @@ pd.DataFrame({'name': ['LOW_SPEEDS', 'HIGH_SPEEDS', 'TENSION_LEVELS', 'SPEEDEXT_
              ).to_csv(f'{OUT_DIR_C}/00_folds_c_config.csv', index=False)
 print(f'[Step 8] saved {OUT_DIR_C}/folds_c.csv {c.shape}, fold {len(role_cols)}개 '
       f'(방법당 {len(role_cols)} fold x seed)')
+
+# =============================================================================
+# Step 9. E 실험 (외삽 사다리) — 인자 'ladder' 일 때만 생성한다.
+#         B 실험(속도 leave-one-level-out)은 7 fold 중 5개가 **내삽**이다. 외란 주기가
+#         속도에 단조(≈ 7200/V 샘플)이므로 속도가 양쪽에서 끼이면 외란 주파수도 끼인다.
+#         그래서 "새 속도 조건에 일반화" 를 묻지 못한다 (§13.11).
+#
+#         설계 : 학습 = 한쪽 **끝에서 시작하는 연속 블록** (크기 k = 1~6수준)
+#                검증 = 블록 **바깥 전 수준** (한 번의 추론으로 여러 외삽 거리를 함께 채점한다)
+#                방향 = up (저속 학습 -> 고속 검증) / dn (고속 학습 -> 저속 검증)
+#         학습이 (방향, k) 로만 정해지므로 fold 12개로 케이스 42개를 덮는다.
+#         **같은 k 안에서 외삽 거리를 비교하면 학습이 완전히 동일한 모델 하나를 쓰므로
+#         학습량 교란이 원리적으로 없다** — 결론은 여기서 낸다 (§13.11 학습량 정책 안 A).
+# =============================================================================
+if MODE == 'ladder':
+    OUT_DIR_E = 'outputs/10_speed_extrap_ladder'       # 기존 7개 출력 루트와 겹치지 않는 새 루트
+    os.makedirs(OUT_DIR_E, exist_ok=True)              # ('09_' 는 splits.AMB_OUT_DIR['b'] 가 예약)
+
+    e = runs[['run_id', TS, RS, VS]].copy()
+    ev = e[VS].to_numpy()
+    e_summary, e_cases = [], []
+
+    for direc in ('up', 'dn'):
+        for k in range(1, len(SPEED_LEVELS)):          # k = 1~6 (7수준 전부를 학습으로 두면 검증이 없다)
+            block = SPEED_LEVELS[:k] if direc == 'up' else SPEED_LEVELS[-k:]
+            col = f'{ROLE_PREFIX}{direc}_k{k}'
+            e[col] = np.where(np.isin(ev, block), 'train', 'val')
+
+            # 블록 바깥 수준을 블록 경계에서 가까운 순으로 늘어놓으면 그것이 외삽 거리 1,2,3,... 이다
+            outside = [s for s in SPEED_LEVELS if s not in block]
+            if direc == 'dn':
+                outside = outside[::-1]                # 고속 블록이면 경계가 아래쪽이라 내려가며 멀어진다
+            for dist, spd in enumerate(outside, start=1):
+                e_cases.append({'fold': f'{direc}_k{k}', 'direction': direc, 'k': k,
+                                'train_speeds': str(block), 'n_train': 30 * k,
+                                'test_speed': spd, 'extrap_steps': dist, 'n_test': 30})
+
+            e_summary.append({'fold': f'{direc}_k{k}', 'direction': direc, 'k': k,
+                              'n_train': int((e[col] == 'train').sum()),
+                              'n_val': int((e[col] == 'val').sum()),
+                              'n_unused': int((e[col] != 'train').sum() - (e[col] == 'val').sum()),
+                              'train_speeds': str(block), 'val_speeds': str(outside),
+                              'max_extrap_steps': len(outside)})
+
+    # --- Step 10. 검증 : 역할 값·속도 누출·run 수·케이스 수 ---
+    e_role_cols = [k for k in e.columns if k.startswith(ROLE_PREFIX)]
+    assert len(e_role_cols) == 12, f'fold 수 오류 {len(e_role_cols)}'
+    assert e[e_role_cols].isin(['train', 'val']).all().all(), '역할 값 오류 (E 는 unused 가 없다)'
+    for col in e_role_cols:
+        tr_v, va_v = set(e.loc[e[col] == 'train', VS]), set(e.loc[e[col] == 'val', VS])
+        assert not (tr_v & va_v), f'{col}: 속도 수준 누출 {tr_v & va_v}'
+        assert len(tr_v) + len(va_v) == len(SPEED_LEVELS), f'{col}: 수준 누락'
+    for r in e_summary:
+        assert r['n_train'] == 30 * r['k'] and r['n_val'] == 30 * (len(SPEED_LEVELS) - r['k']), \
+            f'{r["fold"]}: run 수 오류'
+        assert r['n_unused'] == 0, f'{r["fold"]}: 미사용 run 이 있다'
+    assert len(e_cases) == 42, f'케이스 수 오류 {len(e_cases)} (기대 42 = up 21 + dn 21)'
+
+    e_sum = pd.DataFrame(e_summary)
+    e_cas = pd.DataFrame(e_cases)
+    print('[Step 9] E 실험 fold 12개:\n' + e_sum.to_string(index=False))
+    print(f'[Step 10] 케이스 {len(e_cas)}개 (1단계 {(e_cas.extrap_steps == 1).sum()} / '
+          f'2단계 이상 {(e_cas.extrap_steps >= 2).sum()})')
+
+    # --- Step 11. E 실험 분할 저장 ---
+    e.to_csv(f'{OUT_DIR_E}/folds_ladder.csv', index=False)
+    e_sum.to_csv(f'{OUT_DIR_E}/00_folds_ladder_summary.csv', index=False)
+    e_cas.to_csv(f'{OUT_DIR_E}/00_folds_ladder_cases.csv', index=False)
+    pd.DataFrame({'name': ['SPEED_LEVELS', 'directions', 'k_range', 'n_folds', 'n_cases',
+                           'n_iters_policy', 'runs_per_level', 'IN_PATH'],
+                  'value': [str(SPEED_LEVELS), "['up', 'dn']", '1~6', len(e_role_cols), len(e_cas),
+                            'n_iters=600 고정 (안 A, §13.11) — data_passes 가 k 에 반비례한다',
+                            30, IN_PATH]}
+                 ).to_csv(f'{OUT_DIR_E}/00_folds_ladder_config.csv', index=False)
+    print(f'[Step 11] saved {OUT_DIR_E}/folds_ladder.csv {e.shape} '
+          f'(방법당 {len(e_role_cols)} fold x seed)')
+
 print(f'[done] elapsed = {time.time() - t0:.1f} s')
