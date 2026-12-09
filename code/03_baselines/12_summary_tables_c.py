@@ -53,6 +53,19 @@ CURVE_METRICS = [('pooled_contamination_rate', 'Contamination rate'),
                  ('pooled_retention_rate', 'Retention rate'),
                  ('runmean_auprc', 'AUPRC (non-steady), run mean')]
 
+# --- 제외 단계 — **C 집계표는 비교군 전용**이다 (연구자 결정 2026-12-09) ----------------
+#   `09_summary_tables.py` 의 `EXCLUDE_STAGES['tension']` 과 같은 규칙이고 같은 이유다.
+#   C 집계표는 2026-10-27 생성본이라 **제안 방법의 C 실행(2026-10-29)보다 앞선다.** 그래서
+#   그때는 glob 에 걸릴 것이 없었고 제외 장치도 필요하지 않았다. 2026-12-09 에 SimTS 를
+#   더하려고 재생성하자 10-29 이후 집계되지 않고 있던 제안 방법이 함께 들어와 23 -> 25행이
+#   됐다. §13.10 과 README 가 "C 집계표 = 비교군 / C 에는 제안 방법이 없다" 로 서술하고
+#   논문 표 (1) 의 C 판은 `04_proposed/06_final_v1_tables.py` 가 그 폴더에서 직접 읽으므로,
+#   **A 와 같은 규칙으로 되돌린다** (제외해도 단계 폴더와 방법별 CSV 는 그대로 남는다).
+#   ambiguous 포함 루트(06_)에는 제안 방법이 없으므로 이 목록은 그쪽에서 무효과다.
+EXCLUDE_STAGES = ('12_proposed_cost_dual_trunk (final v1)',
+                  '12_proposed_cost_dual_trunk (ablation)',
+                  '09_proposed_cost_order_normalized_seasonal (ablation)')
+
 # --- 방법 분류를 A 집계 결과에서 읽는다 (같은 23종이므로 정의를 중복해 두지 않는다) ---
 a_tbl = pd.read_csv(A_TABLE, usecols=['method', 'category', 'table_role'])
 CATEGORY = dict(zip(a_tbl.method, a_tbl.category))
@@ -108,9 +121,13 @@ def style_of(method):
 # Step 1. fold_metrics 를 읽어 ① fold x seed  ② fold  ③ 묶음 으로 집계
 # =============================================================================
 by_fold_seed, by_fold, by_group = [], [], []
+skipped = []
 for path in sorted(glob.glob(f'{OUT_DIR}/*/*_fold_metrics.csv')):
     method = os.path.basename(path).replace('_fold_metrics.csv', '')
     stage = os.path.basename(os.path.dirname(path))
+    if stage in EXCLUDE_STAGES:                     # 위 EXCLUDE_STAGES 참조 — C 집계표는 비교군 전용
+        skipped.append(f'{stage}/{method}')
+        continue
     d = pd.read_csv(path)
     d['group'] = [splits.fold_group(f) for f in d.fold]
     meta = {'stage': stage, 'category': CATEGORY.get(method, 'unregistered'),
@@ -166,6 +183,8 @@ RUNMEAN_COLS = ['auroc', 'auprc', 'auprc_steady', 'entry_err_s']
 by_speed, recon_err = [], []
 for path in sorted(glob.glob(f'{OUT_DIR}/*/*_run_metrics.csv')):
     method = os.path.basename(path).replace('_run_metrics.csv', '')
+    if os.path.basename(os.path.dirname(path)) in EXCLUDE_STAGES:   # Step 1 과 같은 규칙으로 뺀다
+        continue
     r = pd.read_csv(path)
     r = r[r.fold == 'final_test']
     if not len(r):
@@ -260,6 +279,8 @@ fold_tbl.to_csv(paths['fold'], index=False)
 group_tbl.to_csv(paths['group'], index=False)
 paper.to_csv(paths['paper'], index=False)
 speed_tbl.to_csv(paths['speed'], index=False)
+if skipped:
+    print(f'[제외] EXCLUDE_STAGES 로 {len(skipped)}종을 빼고 집계했다 (C 집계표는 비교군 전용): {skipped}')
 for k, p in paths.items():
     s = pd.read_csv(p)
     print(f'[save] {p}  {s.shape[0]} 행 x {s.shape[1]} 컬럼')
