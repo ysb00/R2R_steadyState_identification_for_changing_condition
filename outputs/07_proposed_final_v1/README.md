@@ -160,12 +160,14 @@ $$\widehat{N_{st}} = TP_{st}/\text{precision}_{st},\quad TP_{ns} = P_{ns}-(\wide
 | SimMTM (2023) | `SimMTM` | `08_simmtm` |
 | SoftCLT (2024) | `SoftCLT-ref` | `05_softclt` |
 | MOMENT (2024) | `MOMENT` | `03_moment` |
+| SimTS (2024) | `SimTS` | `13_simts` |
 | **Proposed method** | **`CoST-dual-T144-S144-frz`** | `12_proposed_cost_dual_trunk (final v1)` |
 
 > **변형 선택을 적어둔다 (바꾸려면 `06_final_v1_tables.py` 의 `TABLE1` 한 줄)**
 > `01_stat_ssd` 에는 통계 기준선이 8종, `05_softclt` 에는 3종이 있다. 각 계열에서
 > **F1(ns) 가 가장 높은 것**을 골랐다 — 비교군을 가장 강하게 두는 보수적 선택이다.
 > `MovStd-Slope-fixed` (F1 .6598, 8종 중 1위) / `SoftCLT-ref` (F1 .4014, 3종 중 1위).
+> `SimTS (2024)` 는 **변형이 1종뿐**이라 선택의 여지가 없다 (2026-12-09 추가).
 > `CoST (2022)` 는 연구자 지정대로 **원 논문 설정** `CoST-W144` 이고
 > baseline `CoST-W144-noscaleshift` 가 아니다.
 

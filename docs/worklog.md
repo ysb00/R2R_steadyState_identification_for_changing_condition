@@ -118,7 +118,40 @@ B fold 7 (속도 200) 에서 SimTS 는 `PC1+2` 분산 62.4%, 유효 PC 2/5/10개
 이전 판으로 남았다. 연구자 승인 후 이전 파일을 비켜두고 다시 그렸다 — 곡선이 8종 → **9종**
 (SimTS 가 `table_role == 'main'`). 제안 방법은 `main` 이 아니라 이 그림에 들어가지 않는다.
 
-### 7. 남은 것
+### 7. SimTS 등록 누락 7군데 — 전부 보정 (연구자 지시)
+
+2026-11-30 에 SimTS 를 추가할 때 **코드 5곳과 전용 문서 2곳만 등록하고, 방법을 열거하는
+나머지 문서·코드는 빠뜨렸다.** 전수 점검해서 고쳤다 (점검 방법: SimMTM 을 언급하는 파일 중
+SimTS 가 없는 파일을 찾는 것 — 둘 다 뒤늦게 추가된 비교군이라 짝이 맞아야 한다).
+
+**등록돼 있던 곳 (11-30 작업분)**: `09_summary_tables.py` 의 `CATEGORY`·`MAIN`,
+`10_embeddings.py` 의 `METHODS`, `11_embedding_plots.py` 의 `STAGE_OF`,
+`evaluation.py` 의 `METHOD_STYLE`, `external_versions.csv`, `baseline_cases.md` §8.5,
+`hyperparameters.md` §8.5.
+
+**빠져 있어 고친 곳**
+
+| # | 위치 | 고친 내용 |
+|---|---|---|
+| 1 | `04_proposed/06_final_v1_tables.py` 의 `TABLE1` | `('SimTS (2024)', '13_simts', 'SimTS')` 를 `MOMENT (2024)` 뒤에 추가 (**행 위치는 연구자 지정** — 연도별 묶음 유지). 이 상수는 glob 이 아니라 **손으로 적은 고정 목록**이라 재실행만으로는 들어오지 않았다 |
+| 2 | `table1_model_comparison_final_v1.csv` / `..._C_final_v1.csv` | 1번 반영해 재생성 — **8행 → 9행** |
+| 3 | `07_proposed_final_v1/README.md` | 표 (1) 행 목록에 SimTS 행 + "변형이 1종뿐이라 선택의 여지가 없다" 주석 |
+| 4 | `research_experiments_plan.md` 2절 | 계열별 비교군·저장소 표에 SimTS 행 (Zheng et al., ICASSP 2024) |
+| 5 | `research_experiments_plan.md` 3절 | **창 규약 누락 보정** — "시점 단위 표현 방법(TS2Vec, SoftCLT, **SimTS**)" + 창을 씌우지 않는 근거와 수용 영역 256 명시. 11-30 §3 의 결정이 정본 문서에 반영돼 있지 않았다 |
+| 6 | `outputs_guide.md` | 단계 폴더 매핑에 `13_simts/` 행, 분산 분해 표의 "fold 지배" 집단에 SimTS 추가 (`__foldstd` 0.162 / `__seedstd` 0.004 — `CoST-W144` 와 같은 부류) |
+| 7 | `split_description.md` 4절 | 창 길이 규약에 SimTS(창 없음, 수용 영역 256) |
+
+추가로 사실 열거 표인 `research_plan.md` 4곳(목적함수 표·차원/AUPRC 표·§9.1·§9.2)과
+`tstcc_config_choice.md` 의 통과 횟수 비교에도 SimTS 를 넣었다. 단 `research_plan.md` §9 는
+**2026-10-26 snapshot** 이라 전체가 뒤처져 있으므로, SimTS 행만 더하고 **"현재 상태는
+README·worklog 가 정본"** 이라는 경고를 절 머리에 달았다 — 이 절 전체를 갱신하는 것은 별건이다.
+
+표 재생성 부수 효과 — `06_final_v1_tables.py` 는 매 실행마다 사본 폴더를 비우고 다시 채운다.
+그래서 `07_proposed_final_v1/code/` 의 `evaluation.py`·`splits.py`·`06_final_v1_tables.py` 사본과
+`baselines_A_ablations/` 의 PDF 2개가 정본과 동기화됐고(md5 일치 확인),
+`baselines_C/` 에는 오늘 생성한 final v1 의 C 임베딩 그림 4개가 들어왔다.
+
+### 8. 남은 것
 
 | 항목 | 상태 |
 |---|---|

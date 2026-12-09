@@ -30,6 +30,7 @@
 | 대조학습 | SoftCLT | Lee et al., ICLR 2024 | https://arxiv.org/pdf/2312.16424 | https://github.com/seunghan96/softclt |
 | 대조학습 | TS-TCC | Eldele et al., IJCAI 2021 | https://arxiv.org/pdf/2106.14112 | https://github.com/emadeldeen24/TS-TCC |
 | 대조학습 | CoST | Woo et al., ICLR 2022 | https://arxiv.org/pdf/2202.01575 | https://github.com/salesforce/CoST |
+| 대조학습 | SimTS (**CoST 직계 후속**) | Zheng et al., ICASSP 2024 | https://arxiv.org/pdf/2303.18205 | https://github.com/xingyu617/SimTS_Representation_Learning |
 | 생성/복원 | SimMTM | Dong et al., NeurIPS 2023 | https://arxiv.org/pdf/2302.00861 | https://github.com/thuml/SimMTM |
 | 파운데이션 모델 | MOMENT (small 또는 base) | Goswami et al., ICML 2024 | https://arxiv.org/pdf/2402.03885 | https://github.com/moment-timeseries-foundation-model/moment (+ Hugging Face 가중치) |
 
@@ -93,7 +94,7 @@ MovStd-Slope 의 2차원(std, |기울기|)보다도 적다. 결과가 나쁠 것
 | 항목 | 설정 |
 |---|---|
 | 입력 | 단일 채널 e = `Film Tension #1 (kg)` − `Film-Tension Setting Value (kg)` |
-| 표현 → 시점별 판정 | 시점 단위 표현 방법(TS2Vec, SoftCLT)은 그대로; 나머지는 방법별로 변환 — MOMENT 는 patch(8 샘플) 표현을 해당 시점에 복제, CoST 는 마지막 시점만 내놓으므로 이동창(`sliding_length=1`, causal), TS-TCC·SimMTM 은 이동창 |
+| 표현 → 시점별 판정 | 시점 단위 표현 방법(TS2Vec, SoftCLT, **SimTS**)은 그대로; 나머지는 방법별로 변환 — MOMENT 는 patch(8 샘플) 표현을 해당 시점에 복제, CoST 는 마지막 시점만 내놓으므로 이동창(`sliding_length=1`, causal), TS-TCC·SimMTM 은 이동창. **SimTS 는 창을 씌우지 않는다** (연구자 결정 2026-11-30) — `encode()` 는 창 마지막 1시점만 내놓지만 net 의 1번째 반환값 `trend_h` 가 (B,T,320) 시점별이므로 TS2Vec·SoftCLT 와 같은 부류다. 대가로 **유효 문맥이 baseline 과 다르다** (SimTS 는 수용 영역 256 / `CoST-W144` 는 창 144) — 논문에 반드시 적는다. 근거·비용 실측은 `worklog.md` 2026-11-30 §3 |
 | 평가 방식 | **트랙 A만 사용 (라벨 없음)**: 표현 → 2-군집 GMM → 정의 규칙(e 평균 ≈ 0, 기울기 ≈ 0)으로 steady 군집 지정 → 판정 |
 | 채점 | `Trigger 4` (0 = non-steady, 1 = steady); ambiguous(2)는 채점에서 제외. **보조로** ambiguous 를 가장 가까운 라벨로 흡수한 2클래스 채점도 병행한다 (재학습 없음 — `hyperparameters.md` §13.9) |
 | 하이퍼파라미터 | 각 저장소 기본값 (라벨로 조정하지 않음) |

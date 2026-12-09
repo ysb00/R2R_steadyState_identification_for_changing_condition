@@ -340,6 +340,7 @@ C 의 fold 는 `cv_T1`~`cv_T5`(저속 안 장력 LOO), `cv_S1`·`cv_S2`(속도 �
 | **`06_cost_ablation/`** | **`CoST-W144-trend`**, **`CoST-W144-season`**, **`CoST-W144-noscaleshift`** (+ 비교 그림·표) |
 | **`07_tstcc/`** | **`TS-TCC`** |
 | **`08_simmtm/`** | **`SimMTM`** |
+| **`13_simts/`** | **`SimTS`** (2026-11-30 추가. **창을 씌우지 않는다** — 수용 영역 256) |
 
 **단계 폴더에 속하지 않는 집계 표 4개**가 `outputs/03_baselines/` 바로 아래에 있다
 (생성: `code/03_baselines/09_summary_tables.py`). 아래 §16 참조.
@@ -931,10 +932,12 @@ run 단위 원자료는 묶지 않았다 — 방법당 22컬럼 × 1,050행이�
 
 | 지배 요인 | 방법 | `__foldstd` | `__seedstd` |
 |---|---|---|---|
-| **fold (조건 난이도)** | CoST 5창, MovStd 4종, R-test 4종, MOMENT | 0.027~0.187 | **0.000~0.014** |
+| **fold (조건 난이도)** | CoST 5창, MovStd 4종, R-test 4종, MOMENT, **SimTS** | 0.027~0.187 | **0.000~0.014** |
 | **seed (학습 운)** | SoftCLT 3종, TS-TCC, SimMTM, TS2Vec | 0.049~0.090 | **0.092~0.173** |
 
-CoST-W144 의 `__seedstd` 는 0.002, TS2Vec 은 0.144 로 **70배** 차이다. 앞쪽 집단은 같은 fold 에서
+CoST-W144 의 `__seedstd` 는 0.002, TS2Vec 은 0.144 로 **70배** 차이다.
+SimTS 는 `__foldstd` 0.162 / `__seedstd` 0.004 로 **CoST-W144**(0.161 / 0.002)와 같은 부류다
+— fold 난이도 구조가 거의 동일하고 학습 운이 지배하지 않는다 (`worklog.md` 2026-11-30 §4). 앞쪽 집단은 같은 fold 에서
 seed 를 바꿔도 결과가 거의 같아 재현성이 높고, 뒤쪽은 학습 운이 결과를 지배한다.
 단 CoST 는 데이터 통과 횟수가 3.17회로 가장 적어 **"학습이 거의 안 돼서 seed 가 영향을 못 준 것"**
 일 수 있다 (`hyperparameters.md` §11 문제 9 와 같은 교란).

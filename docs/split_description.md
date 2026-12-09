@@ -148,6 +148,8 @@ final_test 와 방향이 같아 CV 가 test 를 예측하는 근거가 된다.
 
 > **채점 단위는 window 가 아니라 시점(timepoint) 이다.** window 는 인코더 내부에서만 쓰이고
 > (CoST·TS-TCC·SimMTM 144, MOMENT 512), 표현은 시점마다 1개씩 나와 시점 단위로 채점한다.
+> **SimTS 에는 창을 씌우지 않는다** (연구자 결정 2026-11-30) — 시점별 표현을 내놓아
+> TS2Vec·SoftCLT 와 같은 부류다. 유효 문맥은 아키텍처가 고정한 **수용 영역 256** 이다.
 
 라벨 모드가 2종이다 (`hyperparameters.md` §13.9):
 

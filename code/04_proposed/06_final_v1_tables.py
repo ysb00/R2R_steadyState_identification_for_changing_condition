@@ -61,6 +61,7 @@ TABLE1 = [
     ('SimMTM (2023)', '08_simmtm', 'SimMTM'),
     ('SoftCLT (2024)', '05_softclt', 'SoftCLT-ref'),
     ('MOMENT (2024)', '03_moment', 'MOMENT'),
+    ('SimTS (2024)', '13_simts', 'SimTS'),                       # 2026-12-09 추가 (연구자 지정 위치)
     ('Proposed method', *FINAL_V1),
 ]
 
