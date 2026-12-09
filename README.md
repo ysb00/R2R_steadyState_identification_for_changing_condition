@@ -52,17 +52,18 @@ run 길이 1,275~1,300 샘플 (약 140 s, 9.174 Hz). 입력은 단일 채널
 | 실험 | 질문 | 분할 | 상태 |
 |---|---|---|---|
 | **A** | 새 **장력** 설정값에 일반화되는가 | 210 run, 장력 leave-one-level-out 5-fold x seed 5 | ✅ **완료** (비교군 9개 / 변형 **24종** — 2026-11-30 SimTS 추가) |
-| **B** | 새 **속도** 설정값에 일반화되는가 | 210 run, 속도 leave-one-level-out **7-fold** x seed 5 | ✅ **완료** (2026-11-11) — 비교군 23종 + 제안 방법 5종 |
-| **C** | **저속만 학습**해도 **미학습 고속**에 되는가 | 저속 50~125 학습+CV(7 fold) / 고속 150~200 **final test** | ✅ **완료** (같은 23종, 8 fold x seed 5) |
+| **B** | 새 **속도** 설정값에 일반화되는가 | 210 run, 속도 leave-one-level-out **7-fold** x seed 5 | ✅ **완료** (2026-11-11) — 비교군 **24종** + 제안 방법 5종 (2026-12-01 SimTS 추가) |
+| **C** | **저속만 학습**해도 **미학습 고속**에 되는가 | 저속 50~125 학습+CV(7 fold) / 고속 150~200 **final test** | ✅ **완료** (같은 **24종**, 8 fold x seed 5. 2026-12-01 SimTS 추가) |
 
 **B 실험** (2026-11-09 시작) — 모델 자체 검증을 위한 **속도 축 leave-one-level-out**이다. A 와 같은
 내삽 CV 이고 unseen 축만 장력 -> 속도로 바꾼 것이라, `splits.py` 에 `'b'` 분할을 더한 것 외에
 어댑터는 고치지 않았다 (`folds.csv` 의 `fold_speed` 컬럼을 읽는다. 학습 180 / 검증 30 / 미사용 0).
-범위는 **비교군 23종 + 제안 방법·ablation 5종 = 28종**, ambiguous **제외** 채점만 한다
+범위는 **비교군 24종 + 제안 방법·ablation 5종 = 29종**, ambiguous **제외** 채점만 한다
 (포함 재채점은 보류 — 체크포인트가 남아 있어 재학습 없이 가능하다).
-**28종 전부 완료**(2026-11-11)이고 집계표는 29행이다 — 28종 + `CoST-W144-noscaleshift` 재현
-검증 사본 1 (`01_cost_order.py` 가 한 호출로 2종을 돌리기 때문. 두 어댑터 값 차이는 F1 0.0035 이내).
-경과는 `docs/worklog.md` 2026-11-09·11-10·11-11 참조.
+**29종 전부 완료**(2026-11-11 에 28종, 2026-12-01 에 SimTS)이고 집계표는 30행이다 — 29종 +
+`CoST-W144-noscaleshift` 재현 검증 사본 1 (`01_cost_order.py` 가 한 호출로 2종을 돌리기 때문.
+두 어댑터 값 차이는 F1 0.0035 이내).
+경과는 `docs/worklog.md` 2026-11-09·11-10·11-11·12-09 참조.
 
 **보조 평가 — ambiguous 포함** (2026-10-28). 위 두 실험은 `Trigger 4 == 2` (ambiguous, 6.6%)를
 채점에서 뺀다. 같은 체크포인트로 **채점만 다시 해서** ambiguous 를 포함한 2클래스 결과도 둔다 —
@@ -80,9 +81,10 @@ code/03_baselines/
   01_stat_ssd.py       R-test 4종 + 이동창 std/기울기 4종
   02_ts2vec.py  03_moment.py  04_cost.py  05_softclt.py  07_tstcc.py  08_simmtm.py
   06_cost_ablation.py  CoST 성분 분해 2종 + 증강 제거 1종
-  13_simts.py          SimTS (CoST 직계 후속, ICASSP 2024) — 2026-11-30 추가. **A 만 실행**
+  13_simts.py          SimTS (CoST 직계 후속, ICASSP 2024) — 2026-11-30 추가. **A·B·C 전부 실행**
   09_summary_tables.py 집계 표 4개 생성 (A·B). `EXCLUDE_STAGES` 로 **A 는 비교군만** 집계한다
-  12_summary_tables_c.py  C 전용 집계 — 묶음을 가로질러 평균하지 않는다
+  12_summary_tables_c.py  C 전용 집계 — 묶음을 가로질러 평균하지 않는다.
+                       `EXCLUDE_STAGES` 로 **C 도 비교군만** 집계한다 (2026-12-09 추가)
   10_embeddings.py / 11_embedding_plots.py   임베딩 좌표 -> 그림
 ```
 
@@ -122,15 +124,17 @@ outputs/03_baselines/<단계>/<방법>_*.csv|png|pdf   방법별 run/fold/summar
 outputs/04_speed_extrap/_paper_table_c.csv         C 논문 표 — 지표마다 cv_T / cv_S1 / cv_S2 / final_test 4열
 outputs/04_speed_extrap/_all_methods_by_group.csv  방법 x 묶음 (묶음 안에서만 평균)
 outputs/04_speed_extrap/_final_test_by_speed.csv   최종 test 를 속도 150/175/200 으로 쪼갠 표
-outputs/04_speed_extrap/_final_test_by_speed.png   같은 것의 성능 곡선
+outputs/04_speed_extrap/_final_test_by_speed.png   같은 것의 성능 곡선 (`table_role == 'main'` 9종)
 outputs/04_speed_extrap/<단계>/<방법>_embedding_*.png  seen/unseen + 테스트 속도별 임베딩
 
 outputs/05_ambiguous_included_A/   A 를 ambiguous 포함으로 재채점 (구조는 03_baselines 와 동일)
 outputs/06_ambiguous_included_C/   C 를 ambiguous 포함으로 재채점 (구조는 04_speed_extrap 과 동일)
 
 outputs/08_speed_loo_B/            B 실험 (속도 leave-one-level-out 7-fold). 구조는 03_baselines 와 동일
-  _paper_table.csv 외 집계 4종      29행 = 비교군 23 + 제안 5 + 재현 검증 사본 1
-  _embeddings_fold7_seed0.npz      임베딩 좌표 — fold 7 (속도 200) seed 0, 9종 (비교군 8 + final v1)
+  _paper_table.csv 외 집계 4종      30행 = 비교군 24 + 제안 5 + 재현 검증 사본 1
+  _embeddings_fold7_seed0.npz      임베딩 좌표 — fold 7 (속도 200) seed 0, 10종 (비교군 9 + final v1)
+                                   C 쪽 `_embeddings_foldfinal_test_seed0.npz` 도 같은 10종
+                                   (2026-12-09 재생성 — SimTS + final v1 추가)
 
 ★ outputs/07_proposed_final_v1/                    **Proposed (final v1) 모아둔 곳**
   README.md                                        final v1 정의·실행 명령·표 설명·재실험 명령
@@ -167,11 +171,28 @@ non-steady 비율이 0.081 에서 0.106 으로 올라간다. 진입 오차도 �
 (수용 영역)이다. 그래서 효과가 분해된다 — **문맥 효과(144→256) −0.299 / 방법 효과(문맥 256
 고정) +0.019.** 즉 후속 연구가 이 과제에서 CoST 를 못 이긴 이유는 방법의 우열이 아니라
 **아키텍처가 고정한 수용 영역이 이 데이터에 너무 길다**는 것이다. 자세한 것은
-`docs/worklog.md` 2026-11-30 §4. **SimTS 는 A 만 실행했다** (B·C 보류).
+`docs/worklog.md` 2026-11-30 §4.
+
+**2026-12-01 — SimTS 를 B·C 에서도 실행했고(연구자 지시로 보류를 해제), 위 분해가 두 축에서
+그대로 재현된다.** 집계표 반영은 2026-12-09 (`docs/worklog.md` 2026-12-09).
+
+| | A (5 fold) | **B (7 fold)** | **C `final_test`** |
+|---|---|---|---|
+| SimTS AUPRC(ns) | 0.552±0.148 | **0.558±0.090** (29종 중 17위) | **0.563±0.004** (24종 중 12위) |
+| vs `CoST-W256` | **+0.019** (25/0) | **+0.019** (34/1, p<.0001) | **+0.012** |
+| vs `CoST-W144` | −0.281 (0/25) | −0.296 (5/30, p<.0001) | −0.344 |
+| vs `CoST-W144-noscaleshift` | −0.301 (0/25) | −0.321 (0/35, p<.0001) | — |
+| vs `MovStd-Slope-fixed` | −0.166 (0/25) | −0.149 (10/25, p=.0018) | −0.283 |
+
+B 의 짝지은 Wilcoxon 은 n=35 다. **fold 단위 평행성이 더 선명해진다** — B 7 fold 에서
+SimTS 와 `CoST-W256` 의 상관이 **0.996** 인데 `CoST-W144` 와는 **−0.209** 다. 즉 SimTS 는
+창 144 의 CoST 가 아니라 **창 256 의 CoST 와 같은 fold 난이도 구조**를 갖고, 이는 수용 영역
+256 이 성능을 지배한다는 A 의 해석을 **조건 축을 바꿔도 지지**한다.
 
 ### B 실험 (속도 축 내삽 CV) — **제안 방법의 이득이 재현된다**
 
-28종 전부 끝났고(2026-11-11), **A 에서 baseline 을 넘은 변형 3종이 B 에서도 넘는다.**
+29종 전부 끝났고(2026-11-11 에 28종, 2026-12-01 에 SimTS), **A 에서 baseline 을 넘은 변형
+3종이 B 에서도 넘는다.**
 baseline 은 `CoST-W144-noscaleshift`, 짝지은 Wilcoxon n=35 이다.
 
 | 방법 | B F1(ns) | ΔF1 | 승/패 | p | A 의 ΔF1 (p) |
@@ -182,7 +203,8 @@ baseline 은 `CoST-W144-noscaleshift`, 짝지은 Wilcoxon n=35 이다.
 | `CoST-dual-T144-S144-noord` | .9371 | +.0033 | 18/17 | .5223 | +.0018 (.1336) |
 | `CoST-dual-T144-S144-noord-frz` | .9327 | −.0010 | 17/18 | .2726 | +.0001 (1.000) |
 
-final v1 이 29종 전체에서도 AUPRC(ns) **0.907±0.053** 로 1위다 (baseline 0.878). 그리고
+final v1 이 29종(집계표 30행) 전체에서도 AUPRC(ns) **0.907±0.053** 로 1위다 (baseline 0.878).
+SimTS 를 더한 뒤에도 순위는 그대로다. 그리고
 **"차수가 있을 때만 trunk 분리가 유효하다" 가 재현된다** — 차수를 뺀 두 변형은 B 에서도
 baseline 과 구분되지 않는다.
 
@@ -198,7 +220,8 @@ B 에서는 셋이 사실상 같다 (+.0148 / +.0147 / +.0155). **B 에서는 �
 
 예상과 달랐던 것 2가지:
 
-- **미학습 고속이 저속 CV 보다 오히려 쉽다** (23종 중 18종, 평균 +0.079). 미안정 구간 처짐이
+- **미학습 고속이 저속 CV 보다 오히려 쉽다** (24종 중 19종, 평균 +0.078 — SimTS 를 더한 뒤
+  재집계한 값이다. SimTS 도 같은 방향으로 +0.043). 미안정 구간 처짐이
   속도에 비례해 커져 non-steady 가 뚜렷해지는 것으로 보인다. 단 학습량도 96 -> 120 run 으로 달라
   교란이 섞여 있다.
 - **어려운 조건은 속도 150 이었다.** `MovStd-Slope-fixed` 보존률이 150 에서 0.710, 175·200 에서
@@ -210,7 +233,8 @@ B 에서는 셋이 사실상 같다 (+.0148 / +.0147 / +.0155). **B 에서는 �
 ambiguous 6.6% 를 빼고 채점한 것이 결과를 만든 것 아닌가 — 이 물음에 답하기 위해 같은
 체크포인트로 ambiguous 를 포함해 다시 채점했다(2026-10-28, `hyperparameters.md` §13.9).
 
-**23종 AUPRC 순위 상관이 A 0.989 / C final_test 0.981 로 순위 구조가 그대로다.**
+**23종 AUPRC 순위 상관이 A 0.989 / C final_test 0.981 로 순위 구조가 그대로다**
+(SimTS 는 ambiguous 포함 재채점을 돌리지 않아 이 23종에 들어가지 않는다).
 CoST 계열이 상위, 2차원 통계 기준선이 그 뒤라는 관찰도 유지된다. 절대값은 채점 대상이
 6.6% 늘면서 전반적으로 조금 낮아진다 — 예: `CoST-W144` final_test 오염률 0.001 → 0.007,
 보존률 0.992 → 0.980, AUROC 0.989 → 0.964.
