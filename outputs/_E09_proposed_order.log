@@ -1,0 +1,140 @@
+[Step 1] runs = 210, 입력 (210, 1300, 1) / (210, 1300, 2) (0.2 s)
+[Step 2] 창 288 samples (31.4 s) = V50 의 2 회전 | 차수영역 길이 72 = V200 의 2 회전 | 차수 해상도 0.50 차수/bin
+[Step 2] 속도별 seasonal 창: V50:288, V75:192, V100:144, V125:116, V150:96, V175:83, V200:72
+[Step 3] CoST-W288-noscaleshift fold up_k1 seed 0: 55 s, 손실 0.045 -> 3.954, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-W288-noscaleshift fold up_k1 seed 1: 44 s, 손실 0.058 -> 3.870, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.894
+[Step 3] CoST-W288-noscaleshift fold up_k1 seed 2: 47 s, 손실 0.051 -> 3.998, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-W288-noscaleshift fold up_k1 seed 3: 44 s, 손실 0.071 -> 3.635, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-W288-noscaleshift fold up_k1 seed 4: 40 s, 손실 0.066 -> 3.650, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-W288-noscaleshift fold up_k2 seed 0: 36 s, 손실 0.047 -> 3.956, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.893
+[Step 3] CoST-W288-noscaleshift fold up_k2 seed 1: 35 s, 손실 0.058 -> 3.871, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.892
+[Step 3] CoST-W288-noscaleshift fold up_k2 seed 2: 35 s, 손실 0.050 -> 3.985, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.893
+[Step 3] CoST-W288-noscaleshift fold up_k2 seed 3: 36 s, 손실 0.071 -> 3.569, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.893
+[Step 3] CoST-W288-noscaleshift fold up_k2 seed 4: 35 s, 손실 0.066 -> 3.657, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.892
+[Step 3] CoST-W288-noscaleshift fold up_k3 seed 0: 35 s, 손실 0.048 -> 3.943, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.896
+[Step 3] CoST-W288-noscaleshift fold up_k3 seed 1: 34 s, 손실 0.058 -> 3.871, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.896
+[Step 3] CoST-W288-noscaleshift fold up_k3 seed 2: 36 s, 손실 0.051 -> 3.994, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.896
+[Step 3] CoST-W288-noscaleshift fold up_k3 seed 3: 35 s, 손실 0.071 -> 3.626, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.896
+[Step 3] CoST-W288-noscaleshift fold up_k3 seed 4: 36 s, 손실 0.066 -> 3.627, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.896
+[Step 3] CoST-W288-noscaleshift fold up_k4 seed 0: 36 s, 손실 0.045 -> 3.919, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.898
+[Step 3] CoST-W288-noscaleshift fold up_k4 seed 1: 39 s, 손실 0.058 -> 3.887, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.898
+[Step 3] CoST-W288-noscaleshift fold up_k4 seed 2: 34 s, 손실 0.051 -> 4.036, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.898
+[Step 3] CoST-W288-noscaleshift fold up_k4 seed 3: 34 s, 손실 0.071 -> 3.634, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.897
+[Step 3] CoST-W288-noscaleshift fold up_k4 seed 4: 35 s, 손실 0.067 -> 3.656, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.898
+[Step 3] CoST-W288-noscaleshift fold up_k5 seed 0: 36 s, 손실 0.047 -> 3.980, steady 판정 비율 0.776, 오염률 0.000, 보존률 0.904
+[Step 3] CoST-W288-noscaleshift fold up_k5 seed 1: 36 s, 손실 0.061 -> 3.884, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-W288-noscaleshift fold up_k5 seed 2: 35 s, 손실 0.050 -> 3.973, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-W288-noscaleshift fold up_k5 seed 3: 37 s, 손실 0.071 -> 3.624, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-W288-noscaleshift fold up_k5 seed 4: 38 s, 손실 0.068 -> 3.597, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-W288-noscaleshift fold up_k6 seed 0: 36 s, 손실 0.049 -> 3.948, steady 판정 비율 0.772, 오염률 0.000, 보존률 0.918
+[Step 3] CoST-W288-noscaleshift fold up_k6 seed 1: 37 s, 손실 0.058 -> 3.886, steady 판정 비율 0.772, 오염률 0.000, 보존률 0.918
+[Step 3] CoST-W288-noscaleshift fold up_k6 seed 2: 37 s, 손실 0.051 -> 4.011, steady 판정 비율 0.771, 오염률 0.000, 보존률 0.917
+[Step 3] CoST-W288-noscaleshift fold up_k6 seed 3: 38 s, 손실 0.071 -> 3.654, steady 판정 비율 0.770, 오염률 0.000, 보존률 0.916
+[Step 3] CoST-W288-noscaleshift fold up_k6 seed 4: 37 s, 손실 0.067 -> 3.606, steady 판정 비율 0.772, 오염률 0.000, 보존률 0.918
+[Step 3] CoST-W288-noscaleshift fold dn_k1 seed 0: 33 s, 손실 0.045 -> 3.930, steady 판정 비율 0.771, 오염률 0.000, 보존률 0.893
+[Step 3] CoST-W288-noscaleshift fold dn_k1 seed 1: 33 s, 손실 0.059 -> 3.876, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.895
+[Step 3] CoST-W288-noscaleshift fold dn_k1 seed 2: 33 s, 손실 0.051 -> 3.949, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.895
+[Step 3] CoST-W288-noscaleshift fold dn_k1 seed 3: 36 s, 손실 0.072 -> 3.648, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.895
+[Step 3] CoST-W288-noscaleshift fold dn_k1 seed 4: 34 s, 손실 0.066 -> 3.626, steady 판정 비율 0.776, 오염률 0.000, 보존률 0.896
+[Step 3] CoST-W288-noscaleshift fold dn_k2 seed 0: 34 s, 손실 0.050 -> 3.936, steady 판정 비율 0.773, 오염률 0.000, 보존률 0.896
+[Step 3] CoST-W288-noscaleshift fold dn_k2 seed 1: 36 s, 손실 0.058 -> 3.878, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.898
+[Step 3] CoST-W288-noscaleshift fold dn_k2 seed 2: 37 s, 손실 0.050 -> 4.004, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.897
+[Step 3] CoST-W288-noscaleshift fold dn_k2 seed 3: 35 s, 손실 0.072 -> 3.593, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.897
+[Step 3] CoST-W288-noscaleshift fold dn_k2 seed 4: 35 s, 손실 0.067 -> 3.625, steady 판정 비율 0.777, 오염률 0.000, 보존률 0.898
+[Step 3] CoST-W288-noscaleshift fold dn_k3 seed 0: 36 s, 손실 0.048 -> 3.928, steady 판정 비율 0.774, 오염률 0.001, 보존률 0.899
+[Step 3] CoST-W288-noscaleshift fold dn_k3 seed 1: 36 s, 손실 0.058 -> 3.870, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.900
+[Step 3] CoST-W288-noscaleshift fold dn_k3 seed 2: 36 s, 손실 0.051 -> 3.928, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.900
+[Step 3] CoST-W288-noscaleshift fold dn_k3 seed 3: 38 s, 손실 0.072 -> 3.641, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.901
+[Step 3] CoST-W288-noscaleshift fold dn_k3 seed 4: 33 s, 손실 0.066 -> 3.619, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.901
+[Step 3] CoST-W288-noscaleshift fold dn_k4 seed 0: 34 s, 손실 0.045 -> 3.922, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-W288-noscaleshift fold dn_k4 seed 1: 35 s, 손실 0.058 -> 3.890, steady 판정 비율 0.777, 오염률 0.000, 보존률 0.904
+[Step 3] CoST-W288-noscaleshift fold dn_k4 seed 2: 36 s, 손실 0.051 -> 4.023, steady 판정 비율 0.777, 오염률 0.000, 보존률 0.904
+[Step 3] CoST-W288-noscaleshift fold dn_k4 seed 3: 36 s, 손실 0.072 -> 3.626, steady 판정 비율 0.777, 오염률 0.000, 보존률 0.904
+[Step 3] CoST-W288-noscaleshift fold dn_k4 seed 4: 37 s, 손실 0.067 -> 3.646, steady 판정 비율 0.778, 오염률 0.000, 보존률 0.904
+[Step 3] CoST-W288-noscaleshift fold dn_k5 seed 0: 36 s, 손실 0.046 -> 3.974, steady 판정 비율 0.773, 오염률 0.001, 보존률 0.915
+[Step 3] CoST-W288-noscaleshift fold dn_k5 seed 1: 38 s, 손실 0.058 -> 3.878, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.916
+[Step 3] CoST-W288-noscaleshift fold dn_k5 seed 2: 38 s, 손실 0.051 -> 3.971, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.916
+[Step 3] CoST-W288-noscaleshift fold dn_k5 seed 3: 40 s, 손실 0.071 -> 3.632, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.916
+[Step 3] CoST-W288-noscaleshift fold dn_k5 seed 4: 46 s, 손실 0.068 -> 3.612, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.917
+[Step 3] CoST-W288-noscaleshift fold dn_k6 seed 0: 44 s, 손실 0.045 -> 3.951, steady 판정 비율 0.772, 오염률 0.001, 보존률 0.926
+[Step 3] CoST-W288-noscaleshift fold dn_k6 seed 1: 48 s, 손실 0.058 -> 3.861, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.927
+[Step 3] CoST-W288-noscaleshift fold dn_k6 seed 2: 47 s, 손실 0.050 -> 4.004, steady 판정 비율 0.772, 오염률 0.001, 보존률 0.926
+[Step 3] CoST-W288-noscaleshift fold dn_k6 seed 3: 49 s, 손실 0.072 -> 3.655, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.927
+[Step 3] CoST-W288-noscaleshift fold dn_k6 seed 4: 46 s, 손실 0.067 -> 3.624, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.927
+[save] loss curve -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift_loss.png / .pdf
+[save] run     -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift_heatmap_retention_rate.png / .pdf
+[done] CoST-W288-noscaleshift
+[Step 3] CoST-W288-order fold up_k1 seed 0: 67 s, 손실 0.031 -> 3.886, steady 판정 비율 0.233, 오염률 0.000, 보존률 0.269
+[Step 3] CoST-W288-order fold up_k1 seed 1: 52 s, 손실 0.041 -> 3.800, steady 판정 비율 0.031, 오염률 0.000, 보존률 0.036
+[Step 3] CoST-W288-order fold up_k1 seed 2: 52 s, 손실 0.029 -> 4.015, steady 판정 비율 0.872, 오염률 0.001, 보존률 0.989
+[Step 3] CoST-W288-order fold up_k1 seed 3: 52 s, 손실 0.033 -> 3.270, steady 판정 비율 0.000, 오염률 nan, 보존률 0.000
+[Step 3] CoST-W288-order fold up_k1 seed 4: 52 s, 손실 0.038 -> 3.719, steady 판정 비율 0.017, 오염률 0.000, 보존률 0.020
+[Step 3] CoST-W288-order fold up_k2 seed 0: 54 s, 손실 0.029 -> 3.879, steady 판정 비율 0.834, 오염률 0.001, 보존률 0.956
+[Step 3] CoST-W288-order fold up_k2 seed 1: 55 s, 손실 0.037 -> 3.766, steady 판정 비율 0.461, 오염률 0.000, 보존률 0.530
+[Step 3] CoST-W288-order fold up_k2 seed 2: 53 s, 손실 0.028 -> 4.027, steady 판정 비율 0.882, 오염률 0.002, 보존률 0.991
+[Step 3] CoST-W288-order fold up_k2 seed 3: 54 s, 손실 0.033 -> 3.280, steady 판정 비율 0.157, 오염률 0.000, 보존률 0.181
+[Step 3] CoST-W288-order fold up_k2 seed 4: 58 s, 손실 0.038 -> 3.717, steady 판정 비율 0.841, 오염률 0.001, 보존률 0.963
+[Step 3] CoST-W288-order fold up_k3 seed 0: 56 s, 손실 0.026 -> 3.895, steady 판정 비율 0.842, 오염률 0.001, 보존률 0.967
+[Step 3] CoST-W288-order fold up_k3 seed 1: 57 s, 손실 0.040 -> 3.796, steady 판정 비율 0.853, 오염률 0.001, 보존률 0.975
+[Step 3] CoST-W288-order fold up_k3 seed 2: 56 s, 손실 0.025 -> 4.049, steady 판정 비율 0.887, 오염률 0.003, 보존률 0.993
+[Step 3] CoST-W288-order fold up_k3 seed 3: 65 s, 손실 0.032 -> 3.273, steady 판정 비율 0.793, 오염률 0.001, 보존률 0.915
+[Step 3] CoST-W288-order fold up_k3 seed 4: 70 s, 손실 0.038 -> 3.739, steady 판정 비율 0.847, 오염률 0.001, 보존률 0.971
+[Step 3] CoST-W288-order fold up_k4 seed 0: 73 s, 손실 0.030 -> 3.905, steady 판정 비율 0.846, 오염률 0.000, 보존률 0.973
+[Step 3] CoST-W288-order fold up_k4 seed 1: 71 s, 손실 0.038 -> 3.786, steady 판정 비율 0.857, 오염률 0.000, 보존률 0.981
+[Step 3] CoST-W288-order fold up_k4 seed 2: 72 s, 손실 0.028 -> 4.016, steady 판정 비율 0.886, 오염률 0.003, 보존률 0.994
+[Step 3] CoST-W288-order fold up_k4 seed 3: 73 s, 손실 0.031 -> 3.334, steady 판정 비율 0.795, 오염률 0.000, 보존률 0.920
+[Step 3] CoST-W288-order fold up_k4 seed 4: 69 s, 손실 0.040 -> 3.708, steady 판정 비율 0.849, 오염률 0.000, 보존률 0.974
+[Step 3] CoST-W288-order fold up_k5 seed 0: 69 s, 손실 0.026 -> 3.873, steady 판정 비율 0.850, 오염률 0.000, 보존률 0.981
+[Step 3] CoST-W288-order fold up_k5 seed 1: 75 s, 손실 0.039 -> 3.784, steady 판정 비율 0.859, 오염률 0.001, 보존률 0.986
+[Step 3] CoST-W288-order fold up_k5 seed 2: 69 s, 손실 0.028 -> 4.022, steady 판정 비율 0.886, 오염률 0.004, 보존률 0.996
+[Step 3] CoST-W288-order fold up_k5 seed 3: 74 s, 손실 0.031 -> 3.309, steady 판정 비율 0.795, 오염률 0.000, 보존률 0.926
+[Step 3] CoST-W288-order fold up_k5 seed 4: 69 s, 손실 0.036 -> 3.705, steady 판정 비율 0.852, 오염률 0.001, 보존률 0.981
+[Step 3] CoST-W288-order fold up_k6 seed 0: 60 s, 손실 0.029 -> 3.884, steady 판정 비율 0.844, 오염률 0.001, 보존률 0.988
+[Step 3] CoST-W288-order fold up_k6 seed 1: 59 s, 손실 0.037 -> 3.808, steady 판정 비율 0.853, 오염률 0.001, 보존률 0.992
+[Step 3] CoST-W288-order fold up_k6 seed 2: 57 s, 손실 0.030 -> 4.033, steady 판정 비율 0.881, 오염률 0.007, 보존률 0.998
+[Step 3] CoST-W288-order fold up_k6 seed 3: 58 s, 손실 0.029 -> 3.275, steady 판정 비율 0.795, 오염률 0.000, 보존률 0.943
+[Step 3] CoST-W288-order fold up_k6 seed 4: 58 s, 손실 0.037 -> 3.724, steady 판정 비율 0.848, 오염률 0.001, 보존률 0.989
+[Step 3] CoST-W288-order fold dn_k1 seed 0: 50 s, 손실 0.033 -> 3.864, steady 판정 비율 0.539, 오염률 0.000, 보존률 0.625
+[Step 3] CoST-W288-order fold dn_k1 seed 1: 50 s, 손실 0.045 -> 3.748, steady 판정 비율 0.482, 오염률 0.000, 보존률 0.558
+[Step 3] CoST-W288-order fold dn_k1 seed 2: 52 s, 손실 0.030 -> 3.977, steady 판정 비율 0.829, 오염률 0.000, 보존률 0.956
+[Step 3] CoST-W288-order fold dn_k1 seed 3: 53 s, 손실 0.037 -> 3.251, steady 판정 비율 0.209, 오염률 0.000, 보존률 0.243
+[Step 3] CoST-W288-order fold dn_k1 seed 4: 51 s, 손실 0.040 -> 3.669, steady 판정 비율 0.544, 오염률 0.000, 보존률 0.631
+[Step 3] CoST-W288-order fold dn_k2 seed 0: 55 s, 손실 0.034 -> 3.891, steady 판정 비율 0.648, 오염률 0.000, 보존률 0.753
+[Step 3] CoST-W288-order fold dn_k2 seed 1: 54 s, 손실 0.043 -> 3.752, steady 판정 비율 0.496, 오염률 0.000, 보존률 0.575
+[Step 3] CoST-W288-order fold dn_k2 seed 2: 54 s, 손실 0.030 -> 4.017, steady 판정 비율 0.840, 오염률 0.001, 보존률 0.967
+[Step 3] CoST-W288-order fold dn_k2 seed 3: 55 s, 손실 0.034 -> 3.241, steady 판정 비율 0.335, 오염률 0.000, 보존률 0.390
+[Step 3] CoST-W288-order fold dn_k2 seed 4: 55 s, 손실 0.041 -> 3.726, steady 판정 비율 0.593, 오염률 0.000, 보존률 0.688
+[Step 3] CoST-W288-order fold dn_k3 seed 0: 67 s, 손실 0.029 -> 3.872, steady 판정 비율 0.652, 오염률 0.000, 보존률 0.762
+[Step 3] CoST-W288-order fold dn_k3 seed 1: 65 s, 손실 0.041 -> 3.778, steady 판정 비율 0.418, 오염률 0.001, 보존률 0.487
+[Step 3] CoST-W288-order fold dn_k3 seed 2: 69 s, 손실 0.027 -> 4.019, steady 판정 비율 0.841, 오염률 0.001, 보존률 0.969
+[Step 3] CoST-W288-order fold dn_k3 seed 3: 57 s, 손실 0.034 -> 3.308, steady 판정 비율 0.394, 오염률 0.000, 보존률 0.460
+[Step 3] CoST-W288-order fold dn_k3 seed 4: 57 s, 손실 0.040 -> 3.730, steady 판정 비율 0.616, 오염률 0.001, 보존률 0.719
+[Step 3] CoST-W288-order fold dn_k4 seed 0: 57 s, 손실 0.031 -> 3.880, steady 판정 비율 0.787, 오염률 0.000, 보존률 0.923
+[Step 3] CoST-W288-order fold dn_k4 seed 1: 58 s, 손실 0.041 -> 3.776, steady 판정 비율 0.277, 오염률 0.000, 보존률 0.325
+[Step 3] CoST-W288-order fold dn_k4 seed 2: 120 s, 손실 0.031 -> 4.007, steady 판정 비율 0.828, 오염률 0.000, 보존률 0.962
+[Step 3] CoST-W288-order fold dn_k4 seed 3: 71 s, 손실 0.032 -> 3.293, steady 판정 비율 0.263, 오염률 0.000, 보존률 0.310
+[Step 3] CoST-W288-order fold dn_k4 seed 4: 70 s, 손실 0.041 -> 3.698, steady 판정 비율 0.550, 오염률 0.000, 보존률 0.647
+[Step 3] CoST-W288-order fold dn_k5 seed 0: 61 s, 손실 0.028 -> 3.851, steady 판정 비율 0.786, 오염률 0.000, 보존률 0.932
+[Step 3] CoST-W288-order fold dn_k5 seed 1: 74 s, 손실 0.039 -> 3.785, steady 판정 비율 0.406, 오염률 0.000, 보존률 0.487
+[Step 3] CoST-W288-order fold dn_k5 seed 2: 72 s, 손실 0.029 -> 4.009, steady 판정 비율 0.811, 오염률 0.001, 보존률 0.954
+[Step 3] CoST-W288-order fold dn_k5 seed 3: 65 s, 손실 0.033 -> 3.266, steady 판정 비율 0.389, 오염률 0.000, 보존률 0.466
+[Step 3] CoST-W288-order fold dn_k5 seed 4: 60 s, 손실 0.035 -> 3.685, steady 판정 비율 0.773, 오염률 0.000, 보존률 0.924
+[Step 3] CoST-W288-order fold dn_k6 seed 0: 69 s, 손실 0.031 -> 3.883, steady 판정 비율 0.773, 오염률 0.001, 보존률 0.926
+[Step 3] CoST-W288-order fold dn_k6 seed 1: 60 s, 손실 0.040 -> 3.782, steady 판정 비율 0.771, 오염률 0.000, 보존률 0.926
+[Step 3] CoST-W288-order fold dn_k6 seed 2: 60 s, 손실 0.030 -> 4.023, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.926
+[Step 3] CoST-W288-order fold dn_k6 seed 3: 61 s, 손실 0.031 -> 3.298, steady 판정 비율 0.631, 오염률 0.000, 보존률 0.779
+[Step 3] CoST-W288-order fold dn_k6 seed 4: 62 s, 손실 0.039 -> 3.706, steady 판정 비율 0.771, 오염률 0.001, 보존률 0.925
+[save] loss curve -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order_loss.png / .pdf
+[save] run     -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order_heatmap_retention_rate.png / .pdf
+[done] CoST-W288-order
+[done] 제안 아이디어 01 완료 -> outputs/10_speed_extrap_ladder/09_proposed_cost_order_normalized_seasonal (ablation)

@@ -1,0 +1,75 @@
+[Step 1] runs = 210, 입력 (210, 1300, 2) (0.2 s)
+[Step 2] trend 창 144 (15.7 s, baseline 과 동일) | seasonal 창 288 (31.4 s) = V50 의 2 회전 | 차수영역 길이 72 | 차수 해상도 0.50 차수/bin
+[Step 2] 속도별 seasonal 창: V50:288, V75:192, V100:144, V125:116, V150:96, V175:83, V200:72
+[Step 2] seasonal trunk: 원본 BandedFourierLayer (차수 재색인 없음), **초기값 동결**
+[Step 2] 학습량 맞춤: 조각 9(창 144) vs 4(창 288) -> n_iters 600 -> 267  [baseline 통과 횟수에 맞춘 유도값]
+[Step 2] 데이터 통과 비례량: baseline 66.67 vs 제안 66.75 (오차 0.12%)
+[Step 2] baseline 변형 검사, trend 입력이 창 144 단독과 동일: True
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k1 seed 0: 41 s, 손실 0.051 -> 4.400, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k1 seed 1: 33 s, 손실 0.054 -> 4.048, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.894
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k1 seed 2: 33 s, 손실 0.041 -> 4.085, steady 판정 비율 0.773, 오염률 0.001, 보존률 0.892
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k1 seed 3: 33 s, 손실 0.057 -> 3.897, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.894
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k1 seed 4: 34 s, 손실 0.066 -> 3.964, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.893
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k2 seed 0: 37 s, 손실 0.052 -> 4.355, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.893
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k2 seed 1: 43 s, 손실 0.054 -> 4.036, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.891
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k2 seed 2: 34 s, 손실 0.041 -> 4.032, steady 판정 비율 0.774, 오염률 0.001, 보존률 0.890
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k2 seed 3: 33 s, 손실 0.058 -> 3.839, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.891
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k2 seed 4: 33 s, 손실 0.066 -> 3.950, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.892
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k3 seed 0: 34 s, 손실 0.051 -> 4.368, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.896
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k3 seed 1: 33 s, 손실 0.054 -> 4.031, steady 판정 비율 0.774, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k3 seed 2: 34 s, 손실 0.041 -> 4.061, steady 판정 비율 0.773, 오염률 0.001, 보존률 0.894
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k3 seed 3: 34 s, 손실 0.057 -> 3.875, steady 판정 비율 0.774, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k3 seed 4: 34 s, 손실 0.067 -> 3.911, steady 판정 비율 0.774, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k4 seed 0: 35 s, 손실 0.051 -> 4.361, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.898
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k4 seed 1: 34 s, 손실 0.054 -> 4.042, steady 판정 비율 0.773, 오염률 0.000, 보존률 0.896
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k4 seed 2: 35 s, 손실 0.041 -> 4.033, steady 판정 비율 0.772, 오염률 0.000, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k4 seed 3: 35 s, 손실 0.058 -> 3.887, steady 판정 비율 0.773, 오염률 0.000, 보존률 0.897
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k4 seed 4: 36 s, 손실 0.066 -> 3.929, steady 판정 비율 0.773, 오염률 0.000, 보존률 0.896
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k5 seed 0: 35 s, 손실 0.052 -> 4.371, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k5 seed 1: 35 s, 손실 0.054 -> 4.034, steady 판정 비율 0.773, 오염률 0.000, 보존률 0.901
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k5 seed 2: 35 s, 손실 0.040 -> 4.059, steady 판정 비율 0.772, 오염률 0.000, 보존률 0.900
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k5 seed 3: 37 s, 손실 0.057 -> 3.858, steady 판정 비율 0.774, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k5 seed 4: 35 s, 손실 0.066 -> 3.955, steady 판정 비율 0.773, 오염률 0.000, 보존률 0.901
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k6 seed 0: 38 s, 손실 0.051 -> 4.377, steady 판정 비율 0.769, 오염률 0.000, 보존률 0.916
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k6 seed 1: 36 s, 손실 0.055 -> 4.038, steady 판정 비율 0.767, 오염률 0.000, 보존률 0.914
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k6 seed 2: 36 s, 손실 0.041 -> 4.070, steady 판정 비율 0.767, 오염률 0.000, 보존률 0.913
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k6 seed 3: 36 s, 손실 0.058 -> 3.876, steady 판정 비율 0.769, 오염률 0.000, 보존률 0.916
+[Step 3] CoST-dual-T144-S288-noord-frz fold up_k6 seed 4: 37 s, 손실 0.067 -> 3.944, steady 판정 비율 0.768, 오염률 0.000, 보존률 0.915
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k1 seed 0: 33 s, 손실 0.051 -> 4.384, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k1 seed 1: 33 s, 손실 0.054 -> 4.057, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k1 seed 2: 33 s, 손실 0.041 -> 4.085, steady 판정 비율 0.774, 오염률 0.001, 보존률 0.894
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k1 seed 3: 32 s, 손실 0.059 -> 3.903, steady 판정 비율 0.775, 오염률 0.000, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k1 seed 4: 32 s, 손실 0.066 -> 3.952, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.895
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k2 seed 0: 33 s, 손실 0.051 -> 4.350, steady 판정 비율 0.776, 오염률 0.000, 보존률 0.898
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k2 seed 1: 33 s, 손실 0.054 -> 4.044, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.897
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k2 seed 2: 33 s, 손실 0.041 -> 4.038, steady 판정 비율 0.775, 오염률 0.001, 보존률 0.896
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k2 seed 3: 33 s, 손실 0.058 -> 3.852, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.898
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k2 seed 4: 34 s, 손실 0.066 -> 3.959, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.897
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k3 seed 0: 35 s, 손실 0.051 -> 4.366, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.902
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k3 seed 1: 34 s, 손실 0.055 -> 4.027, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.900
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k3 seed 2: 35 s, 손실 0.041 -> 4.069, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.899
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k3 seed 3: 34 s, 손실 0.058 -> 3.855, steady 판정 비율 0.779, 오염률 0.001, 보존률 0.902
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k3 seed 4: 34 s, 손실 0.068 -> 3.927, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.901
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k4 seed 0: 36 s, 손실 0.056 -> 4.356, steady 판정 비율 0.778, 오염률 0.000, 보존률 0.905
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k4 seed 1: 35 s, 손실 0.054 -> 4.044, steady 판정 비율 0.777, 오염률 0.000, 보존률 0.904
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k4 seed 2: 39 s, 손실 0.042 -> 4.032, steady 판정 비율 0.776, 오염률 0.000, 보존률 0.903
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k4 seed 3: 40 s, 손실 0.057 -> 3.899, steady 판정 비율 0.779, 오염률 0.000, 보존률 0.906
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k4 seed 4: 38 s, 손실 0.067 -> 3.930, steady 판정 비율 0.778, 오염률 0.000, 보존률 0.904
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k5 seed 0: 40 s, 손실 0.051 -> 4.361, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.917
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k5 seed 1: 40 s, 손실 0.055 -> 4.034, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.916
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k5 seed 2: 40 s, 손실 0.041 -> 4.060, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.915
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k5 seed 3: 39 s, 손실 0.057 -> 3.835, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.918
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k5 seed 4: 40 s, 손실 0.067 -> 3.960, steady 판정 비율 0.777, 오염률 0.001, 보존률 0.917
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k6 seed 0: 33 s, 손실 0.051 -> 4.374, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.928
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k6 seed 1: 37 s, 손실 0.054 -> 4.042, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.927
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k6 seed 2: 41 s, 손실 0.041 -> 4.065, steady 판정 비율 0.776, 오염률 0.001, 보존률 0.927
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k6 seed 3: 38 s, 손실 0.057 -> 3.874, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.928
+[Step 3] CoST-dual-T144-S288-noord-frz fold dn_k6 seed 4: 39 s, 손실 0.067 -> 3.939, steady 판정 비율 0.778, 오염률 0.001, 보존률 0.928
+[save] loss curve -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz_loss.png / .pdf
+[save] run     -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz_heatmap_retention_rate.png / .pdf
+[done] CoST-dual-T144-S288-noord-frz -> outputs/10_speed_extrap_ladder/12_proposed_cost_dual_trunk (ablation)

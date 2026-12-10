@@ -4,6 +4,128 @@
 
 ---
 
+## 2026-12-10 — **E5b 1차 배치 (순서 1~4번): 1·2·3·4a 완료, 4b 는 중단**
+
+§13.11 순서표의 **1~4번을 덤 포함으로 돌렸다** (연구자 지시). 1·2·3·4a 가 끝났고
+**4b(`CoST-W144-order`)는 8/60 에서 중단했다 — 연구자가 추후 재시작한다.**
+
+### 1. ⚠ 3·4번이 창 288 로 돌았다 — `nrot=1` 누락
+
+1차 호출을 `04_cost_dual_trunk.py e noorder freeze` / `01_cost_order.py e` 로 했는데,
+두 스크립트의 **`N_ROT` 기본값이 2** 라 창이 `ceil(2 × 783.5 / 50 / DT)` = **288** 로 유도됐다
+(`01_cost_order.py:106`, `04_cost_dual_trunk.py:124`). 목표였던 창 144 판은 **`nrot=1`** 이 필요하다.
+
+| 목표 (순서표) | 1차에 나온 것 |
+|---|---|
+| `CoST-dual-T144-**S144**-noord-frz` (3번) | `CoST-dual-T144-**S288**-noord-frz` |
+| `CoST-**W144**-order` (4번) | `CoST-**W288**-order` + `CoST-W288-noscaleshift` |
+
+창 144 여야 하는 이유 3가지 — ① 표 (2) 의 행이 `06_final_v1_tables.py` 의 **손으로 적은
+고정 목록**이라 W288 은 들어갈 자리가 없다 ② §13.11a **A5 재현성 대조**가 깨진다 (B 에
+`CoST-W144-order` 만 있고 W288 은 없다) ③ `T144-S288` 은 **"trunk 분리" 와 "seasonal 창 2배"
+가 동시에** 바뀌어 §8.4 "한 번에 하나만 바꾼다" 를 위반한다. 창 288 이 trend 를 크게 해치는
+것은 A 에서 이미 확인됐다 (F1(ns) 0.913 → 0.622).
+
+**기존 결과는 손상되지 않았다** — 방법 이름이 달라 다른 파일로 들어갔고 덮어쓴 것이 없다.
+`nrot=1` 로 3·4번을 다시 돌렸다.
+
+### 2. W288 3종은 **남기되 집계에서 뺀다** (연구자 결정: 안 b)
+
+`14_summary_tables_ladder.py` 에 **`EXCLUDE_METHODS`** 를 더했다 (`CoST-W288-order`,
+`CoST-W288-noscaleshift`, `CoST-dual-T144-S288-noord-frz`). `09_summary_tables.py` 의
+`EXCLUDE_STAGES` 와 같은 규약이되 **단계가 아니라 방법 단위**다 — `CoST-W144-order` 와
+`CoST-W288-order` 가 같은 단계 폴더에 있어 폴더로는 가를 수 없다. 빠진 종은 로그에 출력한다.
+**산출물은 지우지 않았다** (CSV·heatmap·체크포인트 그대로).
+
+성격이 둘로 갈린다 — `CoST-W288-order`·`-noscaleshift` 는 **A 에 같은 쌍이 있는 창 대조군**이고,
+`CoST-dual-T144-S288-noord-frz` 는 **어느 분할에도 대응이 없는 신규 조합**이다 (A 에는
+`CoST-dual-T144-S288` 만 있다).
+
+### 3. 실측 — 1차 배치 6시간 03분 (추정 6시간 02분)
+
+`fold_metrics.csv` 의 `total_sec` 기준 회당이고, 60회(12 fold × 5 seed)다.
+
+| 호출 | 방법 | 회당 | 60회 | 비고 |
+|---|---|---|---|---|
+| `04_cost.py e` | `CoST-W144` | **26.1 s** | 26분 | 추정 27.2 s |
+| | `CoST-W160` / `W256` / `W306` / `W512` | 27.9 / 33.6 / 47.6 / 50.0 s | 2.6 h | **덤** |
+| `06_cost_ablation.py e` | `CoST-W144-noscaleshift` | **22.4 s** | 22분 | 추정 25.6 s |
+| | `-season` / `-trend` | 11.3 / 9.5 s | 21분 | **덤** (재학습 없는 슬라이스) |
+| `04_cost_dual_trunk.py e noorder freeze` | `CoST-dual-T144-S288-noord-frz` | 35.6 s | 36분 | **덤** (창 오류) |
+| `01_cost_order.py e` | `CoST-W288-noscaleshift` / `-order` | 33.6 / 57.8 s | 1.5 h | **덤** (창 오류) |
+| `… e noorder freeze nrot=1` | **`CoST-dual-T144-S144-noord-frz`** | **41.5 s** | 42분 | 추정 47.7 s |
+| `01_cost_order.py e nrot=1` | **`CoST-W144-noscaleshift`** (사본) | **32.3 s** | 32분 | 추정 25.6 s |
+| | **`CoST-W144-order`** | 42.8 s (8회) | **중단** | |
+
+**B 실적 기반 추정이 전반적으로 맞았다.** 어긋난 것은 `01_cost_order.py` 의 사본
+(25.6 → 32.3 s)인데, 같은 방법이 `06_cost_ablation.py` 에서는 22.4 s 다 — **어댑터 차이**이고
+(사본 쪽은 속도 채널을 실어 보낸 뒤 trunk 진입 전에 떼어 낸다) 2026-11-11 §2 가 기록한 그 구조다.
+
+**`total_sec` 과 벽시계의 차이도 다시 확인됐다** — W288 쌍은 `total_sec` 합 91.4분인데 벽시계는
+100.5분(15:42:58 → 17:23:28)으로 **1.10배**다. `total_sec` 이 채점·그림보다 먼저 끊기기 때문이고
+2026-11-11 §4 와 같은 현상이다.
+
+### 4. 지금까지 찬 것 — 표 (2) 는 7행 중 **3행**, 표 (1) 은 9행 중 **4행**
+
+| 순서 | 방법 | 상태 |
+|---|---|---|
+| 1 | `CoST-W144-noscaleshift` | **완료** 60회 |
+| 2 | `CoST-W144` | **완료** 60회 |
+| 3 | `CoST-dual-T144-S144-noord-frz` | **완료** 60회 |
+| 4a | `CoST-W144-noscaleshift` (사본) | **완료** 60회 |
+| **4b** | **`CoST-W144-order`** | **중단 8/60** (`up_k1`·`up_k2`) |
+
+표 (1) 은 E5a 3종(`MovStd-Slope-fixed`·`TS2Vec`·`MOMENT`) + `CoST-W144` = 4행이다.
+
+### 5. ⚠ 4b 재시작 시 주의 — `_progress_*` 가 **append** 다
+
+중단 시점에 아래 3개가 부분 상태로 남아 있다 (8회분).
+
+```
+09_proposed_… (ablation)/CoST-W144-order_loss.csv
+                        CoST-W144-order_progress_fold.csv
+                        CoST-W144-order_progress_run.csv
+```
+
+`evaluation.append_progress` 가 `mode='a'` 라 **그대로 재시작하면 8회분이 중복된다.**
+단 정본인 `_fold_metrics.csv`·`_run_metrics.csv` 는 방법이 끝날 때 메모리에서 새로 쓰므로
+**지표에는 영향이 없다** (그리고 `_fold_metrics.csv` 가 아직 없으므로 건너뛰기 로직에도
+걸리지 않아 **60회를 처음부터 다시 돈다**). 재시작 전에 이 3개를 비켜둘지는 연구자 결정 사항이다.
+체크포인트 8개는 남아 있다 (`.gitignore` 대상).
+
+### 6. 남은 것
+
+| # | 항목 |
+|---|---|
+| 4b | **`CoST-W144-order` 재시작** (60회, 약 36~56분). 위 §5 의 `_progress_*` 처리 먼저 |
+| 6·7·8 | **dual 3종** — `-noord`(58분) / **`-frz` ★제안**(1시간 02분) / 무플래그(1시간 10분). 합 **3.19 h**. 이 셋이 끝나면 표 (2) 7행이 완성된다 |
+| 5·9·10·11 | `SimMTM`(52분) / `SoftCLT-ref`(1시간 59분) / `TS-TCC`(2시간 56분) / `SimTS`(4시간 27분) |
+| E6 재집계 | 14종이 찬 뒤 `14_summary_tables_ladder.py` 재실행. **Step 6 에 덮어쓰기 금지 assert** 가 있어 `_ladder_curve_up/dn.png|pdf` 는 이전 판을 비켜둬야 한다 (2026-12-09 §6 과 같은 상황) |
+| **E8** | **`_ladder_curve_*` 를 전 비교군으로 확장** (연구자 요구 2026-12-10). 아래 §7 |
+| E7 | 결과 분석 — 요구사항은 §13.11a |
+
+### 7. E8 — 외삽 거리 곡선을 전 비교군으로 (연구자 요구 2026-12-10)
+
+현재 곡선에 **4종만** 그려진다. 원인은 Step 6 의 `cs[cs.table_role == 'main']` 필터이고,
+`table_role` 은 **A 집계표에서 읽어온다**. A 의 24종이 main 9 / sensitivity 12 / ablation 3 이고
+**E5a 10종 중 `main` 이 4종**이다 (`MovStd-Slope-fixed`, `R-test-decimated-calibrated`,
+`MOMENT`, `TS2Vec`). 나머지 6종은 MovStd·R-test 의 변형이라 `sensitivity` 다.
+
+확장할 때 걸리는 것 3건을 미리 확인해 둔다.
+
+| # | 내용 |
+|---|---|
+| 1 | **`SoftCLT-ref` 가 A 에서 `main` 이 아니다.** A 의 main 은 `SoftCLT-fs-rule1b` 이고 그것은 E 범위(14종) 밖이다. 즉 `main` 필터를 유지하면 SoftCLT 가 곡선에서 빠진다 |
+| 2 | **제안 방법은 `table_role` 이 `unregistered` 다.** A 집계표가 `EXCLUDE_STAGES` 로 제안 방법을 빼기 때문이다 (§13.10a). 곡선에 넣으려면 역할을 A 집계표 밖에서 정해야 한다 |
+| 3 | `style_of()` 가 `METHOD_STYLE` 미등록 방법에 **assert** 로 죽는다. 14종 전부 등록돼 있는지 확인이 필요하다 |
+
+**제안 — 필터를 `table_role == 'main'` 에서 표 (1) 9행 기준으로 바꾼다** (`06_final_v1_tables.py`
+의 `TABLE1` 을 단일 출처로 읽는다). 그러면 논문 본문 비교군 8종 + 제안 방법이 그려지고
+1·2번이 함께 해소된다. 다만 **곡선 9개 × 패널 3개**의 가독성 문제가 남으므로 범례·패널 구성은
+구현 시점에 연구자와 정한다. **기존 동작은 플래그로 남긴다** (삭제 금지 규약).
+
+---
+
 ## 2026-12-09 — **SimTS B·C 집계표 반영 + 임베딩 그림 (A·B·C 전부 마감)**
 
 2026-12-01 에 SimTS 의 **B·C 실행이 끝나 있었는데**(보류 해제, 커밋 `798b256`·`ffef750`)

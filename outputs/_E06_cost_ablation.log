@@ -1,0 +1,154 @@
+[Step 1] runs = 210, 입력 (210, 1300, 1) (0.2 s)
+[Step 3] fold up_k1 seed 0: encode 18 s, trend 보존률 0.995, season 보존률 0.991
+[Step 3] fold up_k1 seed 1: encode 12 s, trend 보존률 0.996, season 보존률 0.990
+[Step 3] fold up_k1 seed 2: encode 12 s, trend 보존률 0.996, season 보존률 0.991
+[Step 3] fold up_k1 seed 3: encode 12 s, trend 보존률 0.996, season 보존률 0.990
+[Step 3] fold up_k1 seed 4: encode 12 s, trend 보존률 0.996, season 보존률 0.990
+[Step 3] fold up_k2 seed 0: encode 12 s, trend 보존률 0.995, season 보존률 0.991
+[Step 3] fold up_k2 seed 1: encode 12 s, trend 보존률 0.996, season 보존률 0.989
+[Step 3] fold up_k2 seed 2: encode 12 s, trend 보존률 0.996, season 보존률 0.989
+[Step 3] fold up_k2 seed 3: encode 12 s, trend 보존률 0.996, season 보존률 0.989
+[Step 3] fold up_k2 seed 4: encode 12 s, trend 보존률 0.996, season 보존률 0.990
+[Step 3] fold up_k3 seed 0: encode 12 s, trend 보존률 0.995, season 보존률 0.990
+[Step 3] fold up_k3 seed 1: encode 13 s, trend 보존률 0.995, season 보존률 0.989
+[Step 3] fold up_k3 seed 2: encode 13 s, trend 보존률 0.995, season 보존률 0.989
+[Step 3] fold up_k3 seed 3: encode 13 s, trend 보존률 0.995, season 보존률 0.988
+[Step 3] fold up_k3 seed 4: encode 13 s, trend 보존률 0.995, season 보존률 0.989
+[Step 3] fold up_k4 seed 0: encode 13 s, trend 보존률 0.995, season 보존률 0.990
+[Step 3] fold up_k4 seed 1: encode 13 s, trend 보존률 0.995, season 보존률 0.989
+[Step 3] fold up_k4 seed 2: encode 13 s, trend 보존률 0.995, season 보존률 0.989
+[Step 3] fold up_k4 seed 3: encode 13 s, trend 보존률 0.995, season 보존률 0.988
+[Step 3] fold up_k4 seed 4: encode 13 s, trend 보존률 0.995, season 보존률 0.989
+[Step 3] fold up_k5 seed 0: encode 13 s, trend 보존률 0.996, season 보존률 0.992
+[Step 3] fold up_k5 seed 1: encode 13 s, trend 보존률 0.997, season 보존률 0.991
+[Step 3] fold up_k5 seed 2: encode 13 s, trend 보존률 0.997, season 보존률 0.992
+[Step 3] fold up_k5 seed 3: encode 14 s, trend 보존률 0.997, season 보존률 0.991
+[Step 3] fold up_k5 seed 4: encode 13 s, trend 보존률 0.997, season 보존률 0.991
+[Step 3] fold up_k6 seed 0: encode 14 s, trend 보존률 0.998, season 보존률 0.995
+[Step 3] fold up_k6 seed 1: encode 14 s, trend 보존률 1.000, season 보존률 0.994
+[Step 3] fold up_k6 seed 2: encode 13 s, trend 보존률 0.999, season 보존률 0.995
+[Step 3] fold up_k6 seed 3: encode 14 s, trend 보존률 0.999, season 보존률 0.993
+[Step 3] fold up_k6 seed 4: encode 14 s, trend 보존률 1.000, season 보존률 0.994
+[Step 3] fold dn_k1 seed 0: encode 12 s, trend 보존률 0.987, season 보존률 0.987
+[Step 3] fold dn_k1 seed 1: encode 12 s, trend 보존률 0.991, season 보존률 0.988
+[Step 3] fold dn_k1 seed 2: encode 12 s, trend 보존률 0.990, season 보존률 0.988
+[Step 3] fold dn_k1 seed 3: encode 12 s, trend 보존률 0.989, season 보존률 0.987
+[Step 3] fold dn_k1 seed 4: encode 12 s, trend 보존률 0.991, season 보존률 0.988
+[Step 3] fold dn_k2 seed 0: encode 13 s, trend 보존률 0.990, season 보존률 0.988
+[Step 3] fold dn_k2 seed 1: encode 13 s, trend 보존률 0.992, season 보존률 0.988
+[Step 3] fold dn_k2 seed 2: encode 13 s, trend 보존률 0.990, season 보존률 0.988
+[Step 3] fold dn_k2 seed 3: encode 13 s, trend 보존률 0.990, season 보존률 0.988
+[Step 3] fold dn_k2 seed 4: encode 13 s, trend 보존률 0.992, season 보존률 0.988
+[Step 3] fold dn_k3 seed 0: encode 13 s, trend 보존률 0.988, season 보존률 0.989
+[Step 3] fold dn_k3 seed 1: encode 13 s, trend 보존률 0.992, season 보존률 0.989
+[Step 3] fold dn_k3 seed 2: encode 13 s, trend 보존률 0.992, season 보존률 0.989
+[Step 3] fold dn_k3 seed 3: encode 13 s, trend 보존률 0.991, season 보존률 0.989
+[Step 3] fold dn_k3 seed 4: encode 13 s, trend 보존률 0.992, season 보존률 0.989
+[Step 3] fold dn_k4 seed 0: encode 13 s, trend 보존률 0.990, season 보존률 0.989
+[Step 3] fold dn_k4 seed 1: encode 13 s, trend 보존률 0.992, season 보존률 0.989
+[Step 3] fold dn_k4 seed 2: encode 13 s, trend 보존률 0.991, season 보존률 0.989
+[Step 3] fold dn_k4 seed 3: encode 14 s, trend 보존률 0.991, season 보존률 0.989
+[Step 3] fold dn_k4 seed 4: encode 13 s, trend 보존률 0.992, season 보존률 0.989
+[Step 3] fold dn_k5 seed 0: encode 13 s, trend 보존률 0.988, season 보존률 0.987
+[Step 3] fold dn_k5 seed 1: encode 13 s, trend 보존률 0.988, season 보존률 0.987
+[Step 3] fold dn_k5 seed 2: encode 13 s, trend 보존률 0.988, season 보존률 0.987
+[Step 3] fold dn_k5 seed 3: encode 13 s, trend 보존률 0.988, season 보존률 0.987
+[Step 3] fold dn_k5 seed 4: encode 13 s, trend 보존률 0.988, season 보존률 0.987
+[Step 3] fold dn_k6 seed 0: encode 14 s, trend 보존률 0.980, season 보존률 0.978
+[Step 3] fold dn_k6 seed 1: encode 13 s, trend 보존률 0.980, season 보존률 0.978
+[Step 3] fold dn_k6 seed 2: encode 14 s, trend 보존률 0.980, season 보존률 0.978
+[Step 3] fold dn_k6 seed 3: encode 14 s, trend 보존률 0.980, season 보존률 0.978
+[Step 3] fold dn_k6 seed 4: encode 13 s, trend 보존률 0.980, season 보존률 0.978
+[save] run     -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-trend_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-trend_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-trend_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-trend_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-trend_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-trend_heatmap_retention_rate.png / .pdf
+[done] CoST-W144-trend
+[save] run     -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-season_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-season_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-season_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-season_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-season_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-season_heatmap_retention_rate.png / .pdf
+[done] CoST-W144-season
+[Step 4] shim 적용: PretrainDataset.transform = jitter only (scale·shift 제거)
+[Step 4] fold up_k1 seed 0: 학습 17 s, 손실 0.036 -> 3.191, 오염률 0.002, 보존률 0.992
+[Step 4] fold up_k1 seed 1: 학습 13 s, 손실 0.047 -> 3.560, 오염률 0.003, 보존률 0.993
+[Step 4] fold up_k1 seed 2: 학습 13 s, 손실 0.038 -> 3.209, 오염률 0.003, 보존률 0.993
+[Step 4] fold up_k1 seed 3: 학습 12 s, 손실 0.053 -> 2.996, 오염률 0.002, 보존률 0.993
+[Step 4] fold up_k1 seed 4: 학습 13 s, 손실 0.054 -> 3.214, 오염률 0.003, 보존률 0.993
+[Step 4] fold up_k2 seed 0: 학습 13 s, 손실 0.037 -> 3.154, 오염률 0.002, 보존률 0.991
+[Step 4] fold up_k2 seed 1: 학습 13 s, 손실 0.047 -> 3.532, 오염률 0.002, 보존률 0.992
+[Step 4] fold up_k2 seed 2: 학습 12 s, 손실 0.039 -> 3.164, 오염률 0.002, 보존률 0.992
+[Step 4] fold up_k2 seed 3: 학습 13 s, 손실 0.053 -> 3.008, 오염률 0.001, 보존률 0.992
+[Step 4] fold up_k2 seed 4: 학습 12 s, 손실 0.056 -> 3.153, 오염률 0.002, 보존률 0.992
+[Step 4] fold up_k3 seed 0: 학습 13 s, 손실 0.036 -> 3.187, 오염률 0.002, 보존률 0.990
+[Step 4] fold up_k3 seed 1: 학습 13 s, 손실 0.048 -> 3.576, 오염률 0.002, 보존률 0.991
+[Step 4] fold up_k3 seed 2: 학습 13 s, 손실 0.038 -> 3.204, 오염률 0.002, 보존률 0.991
+[Step 4] fold up_k3 seed 3: 학습 13 s, 손실 0.054 -> 3.001, 오염률 0.002, 보존률 0.991
+[Step 4] fold up_k3 seed 4: 학습 13 s, 손실 0.055 -> 3.154, 오염률 0.002, 보존률 0.992
+[Step 4] fold up_k4 seed 0: 학습 13 s, 손실 0.039 -> 3.186, 오염률 0.001, 보존률 0.991
+[Step 4] fold up_k4 seed 1: 학습 13 s, 손실 0.050 -> 3.512, 오염률 0.002, 보존률 0.992
+[Step 4] fold up_k4 seed 2: 학습 12 s, 손실 0.041 -> 3.207, 오염률 0.001, 보존률 0.992
+[Step 4] fold up_k4 seed 3: 학습 13 s, 손실 0.053 -> 3.004, 오염률 0.001, 보존률 0.992
+[Step 4] fold up_k4 seed 4: 학습 14 s, 손실 0.055 -> 3.183, 오염률 0.002, 보존률 0.992
+[Step 4] fold up_k5 seed 0: 학습 13 s, 손실 0.038 -> 3.205, 오염률 0.001, 보존률 0.993
+[Step 4] fold up_k5 seed 1: 학습 13 s, 손실 0.048 -> 3.495, 오염률 0.003, 보존률 0.995
+[Step 4] fold up_k5 seed 2: 학습 14 s, 손실 0.039 -> 3.172, 오염률 0.002, 보존률 0.994
+[Step 4] fold up_k5 seed 3: 학습 13 s, 손실 0.055 -> 2.989, 오염률 0.001, 보존률 0.994
+[Step 4] fold up_k5 seed 4: 학습 12 s, 손실 0.056 -> 3.190, 오염률 0.003, 보존률 0.995
+[Step 4] fold up_k6 seed 0: 학습 12 s, 손실 0.035 -> 3.218, 오염률 0.003, 보존률 0.995
+[Step 4] fold up_k6 seed 1: 학습 13 s, 손실 0.047 -> 3.538, 오염률 0.005, 보존률 0.997
+[Step 4] fold up_k6 seed 2: 학습 13 s, 손실 0.039 -> 3.188, 오염률 0.004, 보존률 0.996
+[Step 4] fold up_k6 seed 3: 학습 13 s, 손실 0.053 -> 3.042, 오염률 0.003, 보존률 0.995
+[Step 4] fold up_k6 seed 4: 학습 13 s, 손실 0.054 -> 3.153, 오염률 0.006, 보존률 0.997
+[Step 4] fold dn_k1 seed 0: 학습 13 s, 손실 0.037 -> 3.184, 오염률 0.000, 보존률 0.982
+[Step 4] fold dn_k1 seed 1: 학습 14 s, 손실 0.047 -> 3.559, 오염률 0.000, 보존률 0.986
+[Step 4] fold dn_k1 seed 2: 학습 13 s, 손실 0.039 -> 3.193, 오염률 0.000, 보존률 0.984
+[Step 4] fold dn_k1 seed 3: 학습 14 s, 손실 0.053 -> 2.954, 오염률 0.000, 보존률 0.985
+[Step 4] fold dn_k1 seed 4: 학습 12 s, 손실 0.054 -> 3.164, 오염률 0.000, 보존률 0.987
+[Step 4] fold dn_k2 seed 0: 학습 13 s, 손실 0.037 -> 3.158, 오염률 0.001, 보존률 0.982
+[Step 4] fold dn_k2 seed 1: 학습 13 s, 손실 0.048 -> 3.523, 오염률 0.001, 보존률 0.988
+[Step 4] fold dn_k2 seed 2: 학습 12 s, 손실 0.041 -> 3.160, 오염률 0.001, 보존률 0.986
+[Step 4] fold dn_k2 seed 3: 학습 12 s, 손실 0.053 -> 2.977, 오염률 0.000, 보존률 0.987
+[Step 4] fold dn_k2 seed 4: 학습 12 s, 손실 0.055 -> 3.159, 오염률 0.002, 보존률 0.988
+[Step 4] fold dn_k3 seed 0: 학습 12 s, 손실 0.037 -> 3.173, 오염률 0.001, 보존률 0.983
+[Step 4] fold dn_k3 seed 1: 학습 12 s, 손실 0.048 -> 3.542, 오염률 0.002, 보존률 0.989
+[Step 4] fold dn_k3 seed 2: 학습 12 s, 손실 0.038 -> 3.196, 오염률 0.001, 보존률 0.988
+[Step 4] fold dn_k3 seed 3: 학습 15 s, 손실 0.055 -> 2.973, 오염률 0.001, 보존률 0.986
+[Step 4] fold dn_k3 seed 4: 학습 13 s, 손실 0.055 -> 3.146, 오염률 0.003, 보존률 0.989
+[Step 4] fold dn_k4 seed 0: 학습 13 s, 손실 0.039 -> 3.183, 오염률 0.000, 보존률 0.984
+[Step 4] fold dn_k4 seed 1: 학습 13 s, 손실 0.049 -> 3.507, 오염률 0.001, 보존률 0.989
+[Step 4] fold dn_k4 seed 2: 학습 13 s, 손실 0.041 -> 3.223, 오염률 0.001, 보존률 0.988
+[Step 4] fold dn_k4 seed 3: 학습 13 s, 손실 0.053 -> 2.979, 오염률 0.000, 보존률 0.987
+[Step 4] fold dn_k4 seed 4: 학습 13 s, 손실 0.055 -> 3.189, 오염률 0.004, 보존률 0.989
+[Step 4] fold dn_k5 seed 0: 학습 13 s, 손실 0.037 -> 3.183, 오염률 0.001, 보존률 0.986
+[Step 4] fold dn_k5 seed 1: 학습 13 s, 손실 0.048 -> 3.480, 오염률 0.001, 보존률 0.986
+[Step 4] fold dn_k5 seed 2: 학습 13 s, 손실 0.039 -> 3.159, 오염률 0.001, 보존률 0.986
+[Step 4] fold dn_k5 seed 3: 학습 13 s, 손실 0.053 -> 2.991, 오염률 0.000, 보존률 0.985
+[Step 4] fold dn_k5 seed 4: 학습 15 s, 손실 0.056 -> 3.169, 오염률 0.007, 보존률 0.987
+[Step 4] fold dn_k6 seed 0: 학습 13 s, 손실 0.036 -> 3.227, 오염률 0.002, 보존률 0.978
+[Step 4] fold dn_k6 seed 1: 학습 15 s, 손실 0.048 -> 3.531, 오염률 0.007, 보존률 0.978
+[Step 4] fold dn_k6 seed 2: 학습 13 s, 손실 0.038 -> 3.188, 오염률 0.002, 보존률 0.978
+[Step 4] fold dn_k6 seed 3: 학습 15 s, 손실 0.052 -> 3.040, 오염률 0.001, 보존률 0.978
+[Step 4] fold dn_k6 seed 4: 학습 14 s, 손실 0.055 -> 3.147, 오염률 0.019, 보존률 0.978
+[save] loss curve -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-noscaleshift_loss.png / .pdf
+[save] run     -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-noscaleshift_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-noscaleshift_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-noscaleshift_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-noscaleshift_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-noscaleshift_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/CoST-W144-noscaleshift_heatmap_retention_rate.png / .pdf
+[done] CoST-W144-noscaleshift
+[save] outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/ablation_metrics.png / .pdf
+[save] outputs/10_speed_extrap_ladder/06_cost_ablation (ablation)/ablation_entry_error.png / .pdf
+
+                                    method  Precision (st)  Recall (st)  F1 (st)  Precision (ns)  Recall (ns)  F1 (ns)  AUROC  AUPRC (ns)  contamination  entry_bias  entry_mae
+label                                                                                                                                                                          
+Full (baseline)                  CoST-W144           0.993        0.990    0.992           0.893        0.930    0.911  0.960       0.840          0.007      -3.601      6.428
+Trend only                 CoST-W144-trend           0.993        0.992    0.993           0.918        0.927    0.922  0.961       0.861          0.007      -4.627      6.832
+Season only               CoST-W144-season           0.993        0.989    0.991           0.880        0.924    0.901  0.956       0.824          0.007      -3.249      6.396
+No scale/shift aug  CoST-W144-noscaleshift           0.998        0.989    0.993           0.891        0.978    0.932  0.984       0.875          0.002      -2.310      5.413
+[done] CoST ablation 완료

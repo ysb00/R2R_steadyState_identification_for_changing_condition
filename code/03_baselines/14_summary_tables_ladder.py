@@ -53,6 +53,16 @@ CURVE_METRICS = [('pooled_contamination_rate', 'Contamination rate'),
                  ('pooled_retention_rate', 'Retention rate'),
                  ('runmean_auprc', 'AUPRC (non-steady), run mean')]
 
+# --- 집계에서 빼는 방법 — **E 실험의 범위는 14종이고 아래 3종은 그 밖이다** (연구자 결정 2026-12-10)
+#   2026-12-10 실행에서 `nrot=1` 을 빼고 호출해 N_ROT 기본값 2 (창 288) 로 돌아간 산출물이다.
+#   목표였던 창 144 판은 다시 돌렸고(`CoST-W144-order` / `CoST-dual-T144-S144-noord-frz`),
+#   이 3종은 **지우지 않고 남기되 집계에만 넣지 않는다.**
+#   `09_summary_tables.py` 의 `EXCLUDE_STAGES` 와 같은 규약이되 **단계가 아니라 방법 단위**다 —
+#   `CoST-W144-order` 와 `CoST-W288-order` 가 같은 단계 폴더에 있어 폴더로는 가를 수 없다.
+#   (제외해도 산출물은 지워지지 않는다 — 방법별 CSV·heatmap·체크포인트는 그대로 있다.)
+EXCLUDE_METHODS = ('CoST-W288-order', 'CoST-W288-noscaleshift',
+                   'CoST-dual-T144-S288-noord-frz')
+
 # --- 방법 분류를 A 집계 결과에서 읽는다 (정의를 중복해 두지 않는다. C 집계와 같은 방식) ---
 a_tbl = pd.read_csv(A_TABLE, usecols=['method', 'category', 'table_role'])
 CATEGORY = dict(zip(a_tbl.method, a_tbl.category))
@@ -126,10 +136,13 @@ print(f'[Step 1] 케이스 {len(cases)}개 — 1단계 {(cases.extrap_steps == 1
 # Step 2. run_metrics 를 (fold, 테스트 속도, seed) 로 쪼개 집계한다
 #         검증 : 속도로 쪼개지 않고 fold 전체로 합산한 값이 저장된 pooled_ 와 같은가
 # =============================================================================
-rows, recon_err, missing = [], [], []
+rows, recon_err, missing, skipped = [], [], [], []
 for path in sorted(glob.glob(f'{OUT_DIR}/*/*_run_metrics.csv')):
     method = os.path.basename(path).replace('_run_metrics.csv', '')
     stage = os.path.basename(os.path.dirname(path))
+    if method in EXCLUDE_METHODS:                   # 위 EXCLUDE_METHODS 참조
+        skipped.append(f'{stage}/{method}')
+        continue
     r = pd.read_csv(path)
     r = pd.concat([r, confusion(r)], axis=1)
     stored = pd.read_csv(path.replace('_run_metrics.csv', '_fold_metrics.csv'))
@@ -166,6 +179,8 @@ for path in sorted(glob.glob(f'{OUT_DIR}/*/*_run_metrics.csv')):
 
 cs = pd.DataFrame(rows)
 assert len(cs), f'{OUT_DIR} 아래에 run_metrics 가 없다'
+if skipped:      # 조용히 빼지 않는다 — 무엇이 빠졌는지 로그에 남긴다 (09_summary_tables.py 와 같은 규약)
+    print(f'[제외] EXCLUDE_METHODS 로 {len(skipped)}종을 빼고 집계했다: {skipped}')
 if missing:
     print(f'[주의] 케이스 정의에 없는 (fold, 속도) {len(missing)}건: {sorted(set(missing))[:5]}')
 print(f'[Step 2] 혼동행렬 복원 오차 (pooled 재합산 vs 저장값): 최대 {max(recon_err):.2e}, '
