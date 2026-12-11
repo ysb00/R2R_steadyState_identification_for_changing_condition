@@ -72,7 +72,13 @@ from utils_distance_matrix import densify                               # 외부
 
 
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else 'tension'   # 'tension' (A) | 'c' (C)
-INFER = splits.set_amb_mode(sys.argv[2:])   # 2번째 인자 'amb' -> ambiguous 포함 채점 + 재학습 없이 추론만
+# 'only=<변형이름>' 으로 VARIANTS 중 일부만 돌릴 수 있다 (쉼표로 여러 개). 주지 않으면 **전부** 돌린다
+# — 기존 호출(`... 05_softclt.py tension` / `c` / `c amb`)은 동작이 바뀌지 않는다.
+# 쓰는 이유 : E 실험 범위는 표 (1) 의 'SoftCLT-ref' 한 종인데 한 호출이 3종을 만들면 덤 2종에
+#             약 4시간이 더 든다 (연구자 결정 2026-12-11). 변형 목록 자체는 건드리지 않는다.
+_only = [n for t in sys.argv[2:] if t.startswith('only=') for n in t.split('=', 1)[1].split(',')]
+INFER = splits.set_amb_mode([t for t in sys.argv[2:] if not t.startswith('only=')])
+# 2번째 인자 'amb' -> ambiguous 포함 채점 + 재학습 없이 추론만
 # 추론 모드에서도 tau_inst 수치해는 그대로 구한다 — 체크포인트를 만든 설정을 config 에 남기기 위해서다
 # (DTW 행렬은 캐시되어 있어 비용이 작고, tau 는 학습에만 쓰이므로 결과를 바꾸지 않는다).
 # =============================================================================
@@ -209,6 +215,9 @@ if not INFER:                                                       # 추론 모
     os.makedirs(f'{OUT_DIR}/checkpoints', exist_ok=True)
 for v in VARIANTS:
     method, tau_temp = v['name'], v['tau_temp']
+    if _only and method not in _only:                                   # only= 로 지정되지 않은 변형
+        print(f'[Step 4] {method}: only={_only} 에 없어 건너뛴다', flush=True)
+        continue
     if os.path.exists(f'{OUT_DIR}/{method}_fold_metrics.csv'):          # 이미 돌린 변형은 건너뛴다
         print(f'[Step 4] {method}: 이미 결과가 있어 건너뛴다 (다시 돌리려면 해당 파일들을 먼저 지울 것)', flush=True)
         continue

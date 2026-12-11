@@ -54,6 +54,7 @@ run 길이 1,275~1,300 샘플 (약 140 s, 9.174 Hz). 입력은 단일 채널
 | **A** | 새 **장력** 설정값에 일반화되는가 | 210 run, 장력 leave-one-level-out 5-fold x seed 5 | ✅ **완료** (비교군 9개 / 변형 **24종** — 2026-11-30 SimTS 추가) |
 | **B** | 새 **속도** 설정값에 일반화되는가 | 210 run, 속도 leave-one-level-out **7-fold** x seed 5 | ✅ **완료** (2026-11-11) — 비교군 **24종** + 제안 방법 5종 (2026-12-01 SimTS 추가) |
 | **C** | **저속만 학습**해도 **미학습 고속**에 되는가 | 저속 50~125 학습+CV(7 fold) / 고속 150~200 **final test** | ✅ **완료** (같은 **24종**, 8 fold x seed 5. 2026-12-01 SimTS 추가) |
+| **E** | 외삽 **거리**가 멀어지면 성능이 어떻게 떨어지는가 | 속도 끝 블록 연속 학습 x 외삽 거리 x 양방향 — **12 fold = 42 케이스** x seed 5 | 🔄 **진행 중** (2026-12-09 착수). 범위 14종 중 **11종 완료**, **표 (2) 7행 완성** (2026-12-11) |
 
 **B 실험** (2026-11-09 시작) — 모델 자체 검증을 위한 **속도 축 leave-one-level-out**이다. A 와 같은
 내삽 CV 이고 unseen 축만 장력 -> 속도로 바꾼 것이라, `splits.py` 에 `'b'` 분할을 더한 것 외에
@@ -64,6 +65,28 @@ run 길이 1,275~1,300 샘플 (약 140 s, 9.174 Hz). 입력은 단일 채널
 `CoST-W144-noscaleshift` 재현 검증 사본 1 (`01_cost_order.py` 가 한 호출로 2종을 돌리기 때문.
 두 어댑터 값 차이는 F1 0.0035 이내).
 경과는 `docs/worklog.md` 2026-11-09·11-10·11-11·12-09 참조.
+
+**E 실험 — 외삽 사다리** (2026-12-09 시작). B 가 **7 fold 중 5개가 내삽**이라는 지적에서 나왔다.
+학습을 속도 축 **한쪽 끝에서 시작하는 연속 블록**(k=1~6수준)으로 두고 **블록 바깥 전 수준**을
+검증한다. 방향 2개(up: 저속→고속 / dn: 고속→저속). 학습이 (방향, k) 로만 정해지고 외삽 거리와
+무관하므로 **fold 12개로 케이스 42개**(up 21 + dn 21)를 덮는다. 채점 단위가 fold 가 아니라
+**(fold, 테스트 속도) = 케이스**라 전용 집계(`14_summary_tables_ladder.py`)를 쓴다.
+**같은 테스트 속도가 여러 (k, 거리) 조합에서 측정되므로 외삽 거리 효과와 테스트 속도 난이도를
+떼어낼 수 있다.** B 와 달리 `splits.py` 에 `'e'` 를 더한 것 외에 어댑터는 고치지 않았다.
+
+범위는 **논문 표 (1) 9행 ∪ 표 (2) 7행 = 14종**이고 방법당 60회(12 fold x seed 5)다. 현재
+**11종 완료** — `MovStd-Slope-fixed`·`MOMENT`·`TS2Vec`(2026-12-09) + `CoST-W144`·
+`CoST-W144-noscaleshift`·`CoST-dual-T144-S144-noord-frz`(2026-12-10) + `CoST-W144-order`·
+`CoST-dual-T144-S144-noord`·`CoST-dual-T144-S144-frz`·`CoST-dual-T144-S144`·
+`SoftCLT-ref`(2026-12-11).
+**표 (2) ablation 7행은 이것으로 완성**됐고, 표 (1) 은 9행 중 6행이다.
+남은 것은 `TS-TCC`(2.81 h)·`SimMTM`(0.86 h)·`SimTS`(4.44 h) 3종이다.
+설계·시간 산정은 `docs/hyperparameters.md` §13.11, 분석 요구사항은
+§13.11a, 경과는 `docs/worklog.md` 2026-12-09 (2)·12-10·12-11.
+
+**⚠ `01_cost_order.py`·`04_cost_dual_trunk.py` 는 `nrot=1` 을 붙여야 창 144 다** (기본값
+`N_ROT = 2` → 창 288). 2026-12-10 에 이것을 빠뜨려 창 288 로 돈 산출물 3종이 남아 있고,
+`14_summary_tables_ladder.py` 의 `EXCLUDE_METHODS` 로 집계에서 제외한다.
 
 **보조 평가 — ambiguous 포함** (2026-10-28). 위 두 실험은 `Trigger 4 == 2` (ambiguous, 6.6%)를
 채점에서 뺀다. 같은 체크포인트로 **채점만 다시 해서** ambiguous 를 포함한 2클래스 결과도 둔다 —
@@ -76,7 +99,7 @@ ambiguous 를 **시간상 가장 가까운 라벨로 흡수**한다(앞뒤가 tr
 code/01_merge.py                  원시 zip -> 병합 CSV
 code/02_eda/01_rotation_frequency.py   주기 외란 분석 -> 창 길이 규칙 1b
 code/03_baselines/
-  00_folds.py          fold 배정 (1회 생성 후 고정)
+  00_folds.py          fold 배정 (1회 생성 후 고정). 인자 `ladder` 를 주면 E 의 `folds_ladder.csv` 만 쓴다
   evaluation.py        공통 평가 — 트랙 A 후단·채점·그림. 라벨을 읽는 유일한 지점
   01_stat_ssd.py       R-test 4종 + 이동창 std/기울기 4종
   02_ts2vec.py  03_moment.py  04_cost.py  05_softclt.py  07_tstcc.py  08_simmtm.py
@@ -85,11 +108,24 @@ code/03_baselines/
   09_summary_tables.py 집계 표 4개 생성 (A·B). `EXCLUDE_STAGES` 로 **A 는 비교군만** 집계한다
   12_summary_tables_c.py  C 전용 집계 — 묶음을 가로질러 평균하지 않는다.
                        `EXCLUDE_STAGES` 로 **C 도 비교군만** 집계한다 (2026-12-09 추가)
+  14_summary_tables_ladder.py  E 전용 집계 — 채점 단위가 fold 가 아니라 **(fold, 테스트 속도)
+                       = 42 케이스**다. `EXCLUDE_METHODS` 로 창 288 산출물 3종을 뺀다 (2026-12-10)
   10_embeddings.py / 11_embedding_plots.py   임베딩 좌표 -> 그림
 ```
 
 **실험은 인자로 고른다** — `python code/03_baselines/04_cost.py` (A, 기본값) /
-`python code/03_baselines/04_cost.py c` (C). 분할 해석은 `splits.py` 한 곳에 모여 있다.
+`... 04_cost.py b` (B) / `... 04_cost.py c` (C) / `... 04_cost.py e` (E).
+분할 해석은 `splits.py` 한 곳에 모여 있다.
+
+**한 호출이 여러 종을 만든다** — 실행 계획을 세울 때 주의한다. `01_stat_ssd.py` 8종,
+`04_cost.py` 5종(창 144/160/256/306/512), `05_softclt.py` 3종, `06_cost_ablation.py` 3종,
+`01_cost_order.py` 2종(`-order` + `-noscaleshift` 재현 사본). 각 스크립트는
+`<방법>_fold_metrics.csv` 가 이미 있으면 그 종을 건너뛴다.
+
+**`05_softclt.py` 는 `only=` 로 변형을 골라 돌릴 수 있다** (2026-12-11 추가) —
+`... 05_softclt.py e only=SoftCLT-ref` (쉼표로 여러 개). **주지 않으면 3종 전부 돈다**
+(기존 호출의 동작은 바뀌지 않는다). E 범위는 표 (1) 의 `SoftCLT-ref` 한 종인데 3종을 다
+돌리면 덤 2종에 약 4시간이 더 들어서 더했다. 다른 어댑터에는 이 인자가 없다.
 
 **분할 이름 뒤에 `amb` 를 붙이면** ambiguous 포함 재추론이다 — `... 04_cost.py c amb`.
 학습을 생략하고 기존 체크포인트를 불러 쓰므로 **그 분할의 학습이 이미 끝나 있어야** 한다.
@@ -135,6 +171,16 @@ outputs/08_speed_loo_B/            B 실험 (속도 leave-one-level-out 7-fold).
   _embeddings_fold7_seed0.npz      임베딩 좌표 — fold 7 (속도 200) seed 0, 10종 (비교군 9 + final v1)
                                    C 쪽 `_embeddings_foldfinal_test_seed0.npz` 도 같은 10종
                                    (2026-12-09 재생성 — SimTS + final v1 추가)
+
+outputs/10_speed_extrap_ladder/    E 실험 (외삽 사다리). 구조는 03_baselines 와 같되 **집계 단위가 다르다**
+  folds_ladder.csv                 12 fold 역할 배정 (`role__up_k1` … `role__dn_k6`)
+  00_folds_ladder_cases.csv        **42 케이스 정의의 단일 출처** (fold x 테스트 속도 -> 방향·k·외삽거리)
+  00_folds_ladder_summary.csv      fold별 학습/테스트 run 수 + 속도 목록
+  _all_methods_by_case_seed.csv    방법 x 42 케이스 x seed — 원자료
+  _all_methods_by_case.csv         방법 x 42 케이스 (seed 평균 + 표준편차). **k 고정 비교는 이것으로**
+  _paper_table_ladder.csv          방법당 1행, (방향 x 외삽거리) 를 열로 펼친 표
+  _effect_decomposition.csv        방법 x 방향 — `r2_test_speed` / `r2_extrap_steps` / `r2_k`
+  _ladder_curve_up.png|pdf  _ladder_curve_dn.png|pdf   외삽 거리별 곡선 (현재 `table_role == 'main'` 4종)
 
 ★ outputs/07_proposed_final_v1/                    **Proposed (final v1) 모아둔 곳**
   README.md                                        final v1 정의·실행 명령·표 설명·재실험 명령
@@ -227,6 +273,21 @@ B 에서는 셋이 사실상 같다 (+.0148 / +.0147 / +.0155). **B 에서는 �
 - **어려운 조건은 속도 150 이었다.** `MovStd-Slope-fixed` 보존률이 150 에서 0.710, 175·200 에서
   0.971·0.984 인 반면 **CoST·SimMTM 은 세 속도 모두 0.98 이상**이다. 속도를 뭉뚱그려 보고했으면
   보이지 않았을 차이다.
+
+### E 실험 (외삽 거리) — **진행 중. 해석은 보류한다**
+
+1차 10종(통계 8 + `MOMENT` + `TS2Vec`)에서 `r2_test_speed` 가 up 0.856 / dn 0.820 인데
+`r2_extrap_steps` 는 0.232 / 0.152 다 — 즉 **외삽 거리보다 테스트 속도가 성능을 설명**한다
+(`R-test` 2종은 속도를 고정하면 흩어짐이 **정확히 0.000**). 같은 테스트 속도가 여러 (k, 거리)
+조합에서 측정되므로 이 분해가 가능하다.
+
+**단 이 10종은 인코더가 학습 데이터에서 거의 배우지 않는 방법들이다** — 통계량은 고정이고
+`MOMENT` 는 zero-shot 이라 학습 데이터가 쓰이는 곳이 GMM 적합뿐이다. 그래서 이것은
+**예상된 대조군(부동 기준선)** 결과이고, 진짜 질문은 CoST 계열에서 갈린다.
+**2026-12-11 에 표 (2) ablation 7행이 다 차서 A3("차수 정규화가 외삽에서 손해인가")에
+답할 재료는 갖춰졌다** — `-order` 와 `-noord` 계열, `-frz` 와 비동결이 모두 들어왔다.
+그래도 **결과 분석은 14종이 다 찬 뒤에 한다** (연구자 지시).
+요구사항은 `hyperparameters.md` §13.11a.
 
 ### ambiguous 포함 재채점 — **결론이 바뀌지 않는다**
 
