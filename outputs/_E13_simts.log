@@ -1,0 +1,757 @@
+[Step 1] rows = 268933, runs = 210 (0.1 s)
+[Step 2] 입력 배열 (210, 1300, 1), run 길이 1275~1300, 패딩 비율 0.015, max_train_length = 1300 (0.1 s)
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k1 seed 0: 학습 256 s, 전체 267 s, epoch 27 손실 0.0361 -> 0.0216, 군집별 e 평균 [-0.008 -0.082] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.928
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k1 seed 1: 학습 252 s, 전체 259 s, epoch 27 손실 -0.0570 -> -0.0957, 군집별 e 평균 [-0.008 -0.082] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.927
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k1 seed 2: 학습 258 s, 전체 265 s, epoch 27 손실 0.0676 -> 0.0011, 군집별 e 평균 [-0.082 -0.008] -> steady = 군집 1, steady 판정 비율 0.803, 오염률 0.001, 보존률 0.925
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k1 seed 3: 학습 256 s, 전체 262 s, epoch 27 손실 0.0589 -> -0.0044, 군집별 e 평균 [-0.008 -0.082] -> steady = 군집 0, steady 판정 비율 0.804, 오염률 0.001, 보존률 0.927
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k1 seed 4: 학습 266 s, 전체 273 s, epoch 27 손실 0.0649 -> 0.0152, 군집별 e 평균 [-0.083 -0.008] -> steady = 군집 1, steady 판정 비율 0.806, 오염률 0.001, 보존률 0.928
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k2 seed 0: 학습 260 s, 전체 267 s, epoch 13 손실 0.0356 -> 0.0240, 군집별 e 평균 [-0.004 -0.074] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.925
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k2 seed 1: 학습 258 s, 전체 266 s, epoch 13 손실 -0.0576 -> -0.0965, 군집별 e 평균 [-0.074 -0.004] -> steady = 군집 1, steady 판정 비율 0.804, 오염률 0.001, 보존률 0.924
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k2 seed 2: 학습 258 s, 전체 265 s, epoch 13 손실 0.0672 -> 0.0021, 군집별 e 평균 [-0.074 -0.004] -> steady = 군집 1, steady 판정 비율 0.803, 오염률 0.001, 보존률 0.923
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k2 seed 3: 학습 253 s, 전체 260 s, epoch 13 손실 0.0592 -> -0.0009, 군집별 e 평균 [-0.074 -0.004] -> steady = 군집 1, steady 판정 비율 0.804, 오염률 0.001, 보존률 0.924
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k2 seed 4: 학습 271 s, 전체 278 s, epoch 13 손실 0.0637 -> 0.0174, 군집별 e 평균 [-0.074 -0.004] -> steady = 군집 1, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.925
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k3 seed 0: 학습 304 s, 전체 312 s, epoch 8 손실 0.0351 -> 0.0279, 군집별 e 평균 [-0.002 -0.069] -> steady = 군집 0, steady 판정 비율 0.804, 오염률 0.001, 보존률 0.928
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k3 seed 1: 학습 312 s, 전체 321 s, epoch 8 손실 -0.0584 -> -0.0956, 군집별 e 평균 [-0.002 -0.069] -> steady = 군집 0, steady 판정 비율 0.803, 오염률 0.001, 보존률 0.927
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k3 seed 2: 학습 318 s, 전체 326 s, epoch 8 손실 0.0669 -> 0.0070, 군집별 e 평균 [-0.002 -0.069] -> steady = 군집 0, steady 판정 비율 0.801, 오염률 0.001, 보존률 0.925
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k3 seed 3: 학습 304 s, 전체 314 s, epoch 8 손실 0.0593 -> 0.0072, 군집별 e 평균 [-0.002 -0.069] -> steady = 군집 0, steady 판정 비율 0.803, 오염률 0.001, 보존률 0.927
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold up_k3 seed 4: 학습 304 s, 전체 314 s, epoch 8 손실 0.0627 -> 0.0235, 군집별 e 평균 [-0.069 -0.002] -> steady = 군집 1, steady 판정 비율 0.804, 오염률 0.001, 보존률 0.928
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold up_k4 seed 0: 학습 300 s, 전체 309 s, epoch 6 손실 0.0346 -> 0.0283, 군집별 e 평균 [-0.002 -0.062] -> steady = 군집 0, steady 판정 비율 0.802, 오염률 0.000, 보존률 0.929
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold up_k4 seed 1: 학습 314 s, 전체 323 s, epoch 6 손실 -0.0594 -> -0.0965, 군집별 e 평균 [-0.062 -0.002] -> steady = 군집 1, steady 판정 비율 0.802, 오염률 0.000, 보존률 0.929
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold up_k4 seed 2: 학습 306 s, 전체 315 s, epoch 6 손실 0.0664 -> 0.0069, 군집별 e 평균 [-0.002 -0.062] -> steady = 군집 0, steady 판정 비율 0.800, 오염률 0.000, 보존률 0.926
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold up_k4 seed 3: 학습 311 s, 전체 319 s, epoch 6 손실 0.0593 -> 0.0086, 군집별 e 평균 [-0.062 -0.002] -> steady = 군집 1, steady 판정 비율 0.801, 오염률 0.000, 보존률 0.928
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold up_k4 seed 4: 학습 295 s, 전체 304 s, epoch 6 손실 0.0615 -> 0.0241, 군집별 e 평균 [-0.062 -0.002] -> steady = 군집 1, steady 판정 비율 0.803, 오염률 0.000, 보존률 0.929
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold up_k5 seed 0: 학습 287 s, 전체 296 s, epoch 5 손실 0.0343 -> 0.0276, 군집별 e 평균 [-0.001 -0.059] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.000, 보존률 0.937
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold up_k5 seed 1: 학습 300 s, 전체 309 s, epoch 5 손실 -0.0603 -> -0.0982, 군집별 e 평균 [-0.001 -0.059] -> steady = 군집 0, steady 판정 비율 0.804, 오염률 0.000, 보존률 0.937
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold up_k5 seed 2: 학습 295 s, 전체 304 s, epoch 5 손실 0.0659 -> 0.0051, 군집별 e 평균 [-0.001 -0.059] -> steady = 군집 0, steady 판정 비율 0.803, 오염률 0.000, 보존률 0.935
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold up_k5 seed 3: 학습 307 s, 전체 316 s, epoch 5 손실 0.0592 -> 0.0078, 군집별 e 평균 [-0.001 -0.059] -> steady = 군집 0, steady 판정 비율 0.804, 오염률 0.000, 보존률 0.936
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold up_k5 seed 4: 학습 310 s, 전체 319 s, epoch 5 손실 0.0605 -> 0.0231, 군집별 e 평균 [-0.06  -0.001] -> steady = 군집 1, steady 판정 비율 0.805, 오염률 0.000, 보존률 0.937
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold up_k6 seed 0: 학습 307 s, 전체 316 s, epoch 4 손실 0.0340 -> 0.0291, 군집별 e 평균 [-0.001 -0.055] -> steady = 군집 0, steady 판정 비율 0.801, 오염률 0.000, 보존률 0.951
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold up_k6 seed 1: 학습 307 s, 전체 316 s, epoch 4 손실 -0.0613 -> -0.0967, 군집별 e 평균 [-0.055 -0.001] -> steady = 군집 1, steady 판정 비율 0.800, 오염률 0.000, 보존률 0.950
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold up_k6 seed 2: 학습 304 s, 전체 313 s, epoch 4 손실 0.0654 -> 0.0092, 군집별 e 평균 [-0.001 -0.055] -> steady = 군집 0, steady 판정 비율 0.799, 오염률 0.000, 보존률 0.949
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold up_k6 seed 3: 학습 303 s, 전체 312 s, epoch 4 손실 0.0588 -> 0.0115, 군집별 e 평균 [-0.055 -0.001] -> steady = 군집 1, steady 판정 비율 0.799, 오염률 0.000, 보존률 0.949
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold up_k6 seed 4: 학습 311 s, 전체 320 s, epoch 4 손실 0.0594 -> 0.0265, 군집별 e 평균 [-0.055 -0.001] -> steady = 군집 1, steady 판정 비율 0.800, 오염률 0.000, 보존률 0.951
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k1 seed 0: 학습 307 s, 전체 315 s, epoch 27 손실 0.0361 -> 0.0214, 군집별 e 평균 [ 0.    -0.023] -> steady = 군집 0, steady 판정 비율 0.804, 오염률 0.000, 보존률 0.926
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k1 seed 1: 학습 307 s, 전체 314 s, epoch 27 손실 -0.0568 -> -0.1027, 군집별 e 평균 [ 0.    -0.022] -> steady = 군집 0, steady 판정 비율 0.801, 오염률 0.000, 보존률 0.924
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k1 seed 2: 학습 304 s, 전체 311 s, epoch 27 손실 0.0670 -> -0.0033, 군집별 e 평균 [-0.022  0.   ] -> steady = 군집 1, steady 판정 비율 0.799, 오염률 0.000, 보존률 0.922
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k1 seed 3: 학습 322 s, 전체 329 s, epoch 27 손실 0.0593 -> -0.0031, 군집별 e 평균 [ 0.    -0.022] -> steady = 군집 0, steady 판정 비율 0.801, 오염률 0.000, 보존률 0.924
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k1 seed 4: 학습 313 s, 전체 320 s, epoch 27 손실 0.0652 -> 0.0139, 군집별 e 평균 [-0.023  0.   ] -> steady = 군집 1, steady 판정 비율 0.803, 오염률 0.000, 보존률 0.925
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k2 seed 0: 학습 306 s, 전체 313 s, epoch 13 손실 0.0356 -> 0.0233, 군집별 e 평균 [ 0.    -0.027] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.928
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k2 seed 1: 학습 325 s, 전체 332 s, epoch 13 손실 -0.0576 -> -0.1023, 군집별 e 평균 [-0.027  0.   ] -> steady = 군집 1, steady 판정 비율 0.802, 오염률 0.001, 보존률 0.926
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k2 seed 2: 학습 321 s, 전체 329 s, epoch 13 손실 0.0668 -> -0.0023, 군집별 e 평균 [ 0.    -0.027] -> steady = 군집 0, steady 판정 비율 0.802, 오염률 0.001, 보존률 0.926
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k2 seed 3: 학습 326 s, 전체 334 s, epoch 13 손실 0.0594 -> -0.0001, 군집별 e 평균 [-0.027  0.   ] -> steady = 군집 1, steady 판정 비율 0.803, 오염률 0.001, 보존률 0.926
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k2 seed 4: 학습 323 s, 전체 331 s, epoch 13 손실 0.0640 -> 0.0161, 군집별 e 평균 [-0.027  0.   ] -> steady = 군집 1, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.928
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k3 seed 0: 학습 323 s, 전체 331 s, epoch 8 손실 0.0352 -> 0.0274, 군집별 e 평균 [ 0.    -0.035] -> steady = 군집 0, steady 판정 비율 0.808, 오염률 0.001, 보존률 0.933
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k3 seed 1: 학습 276 s, 전체 284 s, epoch 8 손실 -0.0585 -> -0.1005, 군집별 e 평균 [ 0.    -0.034] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.931
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k3 seed 2: 학습 307 s, 전체 315 s, epoch 8 손실 0.0666 -> 0.0034, 군집별 e 평균 [ 0.    -0.034] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.001, 보존률 0.931
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k3 seed 3: 학습 309 s, 전체 317 s, epoch 8 손실 0.0595 -> 0.0076, 군집별 e 평균 [ 0.    -0.034] -> steady = 군집 0, steady 판정 비율 0.807, 오염률 0.001, 보존률 0.931
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+False
+False
+[Step 3] fold dn_k3 seed 4: 학습 311 s, 전체 318 s, epoch 8 손실 0.0628 -> 0.0227, 군집별 e 평균 [-0.034  0.   ] -> steady = 군집 1, steady 판정 비율 0.808, 오염률 0.001, 보존률 0.933
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold dn_k4 seed 0: 학습 304 s, 전체 313 s, epoch 6 손실 0.0347 -> 0.0278, 군집별 e 평균 [ 0.    -0.036] -> steady = 군집 0, steady 판정 비율 0.807, 오염률 0.000, 보존률 0.935
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold dn_k4 seed 1: 학습 300 s, 전체 308 s, epoch 6 손실 -0.0595 -> -0.1000, 군집별 e 평균 [-0.036  0.   ] -> steady = 군집 1, steady 판정 비율 0.804, 오염률 0.000, 보존률 0.933
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold dn_k4 seed 2: 학습 310 s, 전체 318 s, epoch 6 손실 0.0662 -> 0.0041, 군집별 e 평균 [ 0.    -0.036] -> steady = 군집 0, steady 판정 비율 0.804, 오염률 0.000, 보존률 0.933
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold dn_k4 seed 3: 학습 301 s, 전체 310 s, epoch 6 손실 0.0594 -> 0.0090, 군집별 e 평균 [ 0.    -0.036] -> steady = 군집 0, steady 판정 비율 0.805, 오염률 0.000, 보존률 0.933
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+False
+[Step 3] fold dn_k4 seed 4: 학습 303 s, 전체 311 s, epoch 6 손실 0.0617 -> 0.0237, 군집별 e 평균 [-0.036  0.   ] -> steady = 군집 1, steady 판정 비율 0.806, 오염률 0.000, 보존률 0.935
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold dn_k5 seed 0: 학습 310 s, 전체 318 s, epoch 5 손실 0.0344 -> 0.0275, 군집별 e 평균 [ 0.    -0.041] -> steady = 군집 0, steady 판정 비율 0.804, 오염률 0.000, 보존률 0.944
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold dn_k5 seed 1: 학습 320 s, 전체 329 s, epoch 5 손실 -0.0604 -> -0.1003, 군집별 e 평균 [ 0.   -0.04] -> steady = 군집 0, steady 판정 비율 0.801, 오염률 0.000, 보존률 0.943
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold dn_k5 seed 2: 학습 316 s, 전체 324 s, epoch 5 손실 0.0657 -> 0.0035, 군집별 e 평균 [ 0.   -0.04] -> steady = 군집 0, steady 판정 비율 0.802, 오염률 0.000, 보존률 0.942
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold dn_k5 seed 3: 학습 308 s, 전체 316 s, epoch 5 손실 0.0592 -> 0.0079, 군집별 e 평균 [ 0.   -0.04] -> steady = 군집 0, steady 판정 비율 0.803, 오염률 0.000, 보존률 0.943
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+False
+[Step 3] fold dn_k5 seed 4: 학습 320 s, 전체 328 s, epoch 5 손실 0.0607 -> 0.0228, 군집별 e 평균 [-0.041  0.   ] -> steady = 군집 1, steady 판정 비율 0.804, 오염률 0.000, 보존률 0.944
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold dn_k6 seed 0: 학습 313 s, 전체 323 s, epoch 4 손실 0.0340 -> 0.0292, 군집별 e 평균 [ 0.    -0.045] -> steady = 군집 0, steady 판정 비율 0.802, 오염률 0.001, 보존률 0.947
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold dn_k6 seed 1: 학습 316 s, 전체 325 s, epoch 4 손실 -0.0614 -> -0.0975, 군집별 e 평균 [-0.045  0.   ] -> steady = 군집 1, steady 판정 비율 0.797, 오염률 0.001, 보존률 0.946
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold dn_k6 seed 2: 학습 315 s, 전체 324 s, epoch 4 손실 0.0652 -> 0.0085, 군집별 e 평균 [ 0.    -0.044] -> steady = 군집 0, steady 판정 비율 0.798, 오염률 0.001, 보존률 0.946
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold dn_k6 seed 3: 학습 317 s, 전체 327 s, epoch 4 손실 0.0589 -> 0.0119, 군집별 e 평균 [-0.044  0.   ] -> steady = 군집 1, steady 판정 비율 0.800, 오염률 0.001, 보존률 0.947
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+False
+False
+False
+[Step 3] fold dn_k6 seed 4: 학습 317 s, 전체 326 s, epoch 4 손실 0.0596 -> 0.0264, 군집별 e 평균 [-0.045  0.   ] -> steady = 군집 1, steady 판정 비율 0.800, 오염률 0.001, 보존률 0.947
+[save] loss curve -> outputs/10_speed_extrap_ladder/13_simts/SimTS_loss.png / .pdf
+[save] run     -> outputs/10_speed_extrap_ladder/13_simts/SimTS_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/13_simts/SimTS_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/13_simts/SimTS_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/13_simts/SimTS_config.csv
