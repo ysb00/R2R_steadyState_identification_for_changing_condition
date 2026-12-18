@@ -1316,6 +1316,42 @@ B 실험(속도 leave-one-level-out 7-fold)은 **7 fold 중 5개가 내삽**이�
 **C**(학습 run 수를 30 으로 고정 — 가장 깨끗하지만 데이터 83% 를 버리고 추출 방식이
 새 임의값이 된다).
 
+**예외 — `SimMTM`·`TS-TCC` 2종에는 안 A 가 적용되지 않는다** (2026-12-15 실행으로 확인).
+두 저장소는 반복수가 아니라 **epoch 수**가 상수다 (`08_simmtm.py:346-347` 의
+`args.pretrain_epoch=10`, `07_tstcc.py:355-356` 의 `configs.num_epoch=40`). 따라서
+`n_iters = epoch × iters_per_epoch` 가 **`n_train` 에 비례**한다. 위 표와 **교란이 반대
+방향**이다.
+
+| | iters 기반 12종 | epoch 기반 2종 (`SimMTM`·`TS-TCC`) |
+|---|---|---|
+| 고정값 | `n_iters` = 600 | `n_epochs` = 10 / 40 |
+| `k`:1→6 일 때 `n_iters` | 600 고정 | **70→450** / **40→440** |
+| `k`:1→6 일 때 `data_passes` | **17.83→2.97** (반비례) | 9.29→10.0 / 21.2→39.1 (거의 일정) |
+
+**안 A 를 구현할 수단이 저장소에 없다.** 안 A 는 `model.fit(n_iters=600)` **인자**로 들어간다
+(`02_ts2vec.py:133`, `04_cost.py:172`, `13_simts.py`). SimMTM·TS-TCC 원본에는 그 인자가
+없고 생 epoch 루프뿐이라 (`08_simmtm.py:328`, `07_tstcc.py:337`) 반복수를 받을 자리가 없다.
+**두 정책이 고정하는 양이 서로 다르다** — 안 A 는 *갱신 횟수*를, 이 2종은 *통과 횟수*를
+고정한다. 어느 쪽도 틀린 것이 아니고 **섞여 있다는 사실이 기록되지 않았던 것이 문제다.**
+
+**⚠ E 에서 생긴 일이 아니다 — 2026-10-26 결정 때부터 있던 미기록 예외다** (2026-12-15 확인).
+C 실험도 fold 마다 학습 창이 960~1489 로 달라 같은 2종의 `n_iters` 가 **흔들린 채로 돌았다.**
+
+| 실험 | fold 별 학습 창 | `SimMTM` `n_iters` | `TS-TCC` `n_iters` |
+|---|---|---|---|
+| A (`03_baselines`) | 1344~1345 | 420 고정 | 400 고정 |
+| B (`08_speed_loo_B`) | 1440~1441 | 450 고정 | 440 고정 |
+| **C (`04_speed_extrap`)** | **960~1489** | **300 / 450 / 460** | **280 / 440** |
+| **E (`10_..._ladder`)** | **240~1440** | **70 → 450** | **40 → 440** |
+
+C 의 `final_test`(학습 창 960)는 `cv_T*`(1489) 대비 SimMTM 300 vs 460, TS-TCC 280 vs 440 이다.
+**두 방법 모두 C 논문 표 24행에 들어 있다.** 즉 이미 실린 C 결과에 같은 성질이 있다.
+
+어댑터는 고치지 않았다 — 고치면 A·B·C 와의 비교가 끊긴다. **E7 에서 `k` 를 가로지르는
+비교(A2·A6·`_effect_decomposition.csv`)를 할 때 이 2종은 학습량 교란의 부호가 반대이고,
+특히 `TS-TCC` 는 `up_k1`·`dn_k1` 의 `iters_per_epoch` 이 **1** 이라 총 40 iteration 뿐임을
+(12종의 600 대비 1/15) 반드시 함께 적는다.** 처리 방침은 연구자 결정 대기 (E9).
+
 #### 범위 — 14종 (연구자 결정: ③ + SimTS)
 
 논문 표 (1) 9행 ∪ 표 (2) 7행 − 중복 2종. seed 는 기존과 같이 **5개**.
@@ -1388,10 +1424,164 @@ outputs/10_speed_extrap_ladder/
 | ~~E2~~ | ~~`splits.py` `SPEC` 에 `'e'` 분할 추가~~ | **완료.** `explicit_role`, 12 fold, unused 0. 어댑터 수정 없음 |
 | ~~E3~~ | ~~`.gitignore`~~ | **완료** |
 | ~~E5a~~ | ~~1차 실행 3종~~ — `MovStd-Slope-fixed`, `MOMENT`, `TS2Vec` (+ 통계 7종 덤 = 10종) | **완료 (2026-12-09)** |
-| **E5b** | **2차 실행 11종** — 아래 표 | **부분 완료 (2026-12-14).** 순서 **1·2·3·4a·4b·6·7·8·9·11 완료 — 표 (2) ablation 7행이 완성됐고 표 (1) 은 9행 중 7행이다.** 9번은 `SoftCLT-ref` 1종만 돌렸다 (`only=` 인자, 아래 참조). **5·10 미실행** (`SimMTM` 0.86 h·`TS-TCC` 2.81 h, 합 3.7 h). 경과·실측은 `worklog.md` 2026-12-10·12-11·12-14 |
-| ~~E6~~ | ~~ladder 전용 집계 — 42 케이스 분해 + 방향별 곡선~~ | **완료.** `14_summary_tables_ladder.py` 신설. 혼동행렬 복원 오차 **4.58e-16**(기계 정밀도)로 검증됨. 2026-12-10 에 `EXCLUDE_METHODS` 추가 (창 288 산출물 3종 제외 — 연구자 결정) |
+| ~~**E5b**~~ | ~~**2차 실행 11종** — 아래 표~~ | **완료 (2026-12-15).** 순서 1~11 전부 `exit=0`. **14종 × 60회 = 840회 학습이 모두 찼다** (표 (1) 9행 + 표 (2) 7행). 9번은 `SoftCLT-ref` 1종만 돌렸다 (`only=` 인자, 아래 참조). 마지막 5·10 은 2026-12-15 에 실행 — 실측 합 **2 h 02 m** (추정 3.7 h). 경과·실측은 `worklog.md` 2026-12-10·12-11·12-14·12-15 |
+| ~~E6~~ | ~~ladder 전용 집계 — 42 케이스 분해 + 방향별 곡선~~ | **완료.** `14_summary_tables_ladder.py` 신설. 혼동행렬 복원 오차 **4.58e-16**(기계 정밀도)로 검증됨. 2026-12-10 에 `EXCLUDE_METHODS` 추가 (창 288 산출물 3종 제외 — 연구자 결정). **단, 집계 CSV 재생성이 남아 있다 (2026-12-15)** — 현재 `_all_methods_by_case.csv` 는 E5a 10종(단계 `01_stat_ssd`·`02_ts2vec`·`03_moment`)만 들어 있어 E5b 로 찬 방법이 반영돼 있지 않다. 재실행 전 `_ladder_curve_up/dn.png\|pdf` 를 비켜둘 것 (덮어쓰기 금지 assert) |
 | **E7** | **결과 분석** — 요구사항은 아래 §13.11a | **대기 (연구자 지시 2026-12-09: "다음번에 할 것")** |
 | **E8** | **`_ladder_curve_up/dn` 을 전 비교군으로 확장** — 현재 `table_role == 'main'` 필터로 **4종만** 그려진다 | **대기 (연구자 요구 2026-12-10: "전체 비교군 실험을 완료한 뒤에").** 선행 확인 3건과 제안(표 (1) 9행 기준으로 필터 교체)은 `worklog.md` 2026-12-10 §7 |
+| **E9** | **`SimMTM`·`TS-TCC` 2종을 E·C 에서 재실행** — 아래 §13.11b | **추후 할일 (연구자 지시 2026-12-15).** 약 3.5 h |
+
+### 13.11b 추후 할일 — `SimMTM`·`TS-TCC` 재실행 (연구자 지시 2026-12-15)
+
+**왜** — 이 2종에만 걸려 있는 문제 2건을 **한 번의 재실행으로 함께 고친다.** 둘 다 다른 12종
+에는 없고, 어느 쪽도 지금까지 기록돼 있지 않았다.
+
+| # | 문제 | 걸린 실험 | 근거 |
+|---|---|---|---|
+| **(가)** | **학습량이 fold 마다 다르다** — 안 A(`n_iters` 고정)를 구현할 인자가 저장소에 없어 epoch 수가 상수다. `n_iters` 가 `k` 에 비례 (`TS-TCC` 40→440 **11배**, `SimMTM` 70→450 6.4배) | **E** (12 fold 전부), **C** (`final_test` 만 다른 값) | §13.11 학습량 정책 절, `worklog.md` 12-15 §2 |
+| **(나)** | **봉인이 깨졌다** — 학습 집합을 `is_train_run` 이 아니라 `not is_val_run` 으로 만들어 **`unused` run 이 학습에 들어간다** (`08_simmtm.py:277-278`, `07_tstcc.py:285-286`) | **C 의 8 fold 중 7개.** E·A·B 는 영향 없음 | `worklog.md` 12-15 §5 |
+
+**(나) 의 영향 — 분할을 직접 불러 센 값이고 기록된 `n_train_windows` 와 일치한다**
+
+| fold | train / val / unused (run) | 올바른 학습 창 | 실제 쓴 창 | 초과 |
+|---|---|---|---|---|
+| `cv_T1`~`cv_T5` | 96 / 24 / 90 | 768 | **1489** | +721 |
+| `cv_S1` | 60 / 30 / 120 | 480 | **1441** | +961 |
+| `cv_S2` | 90 / 30 / 90 | 720 | **1441** | +721 |
+| `final_test` | 120 / 90 / 0 | 960 | 960 | **0** |
+
+`cv_S1` 이 가장 심하다 — 검증 속도가 100 인데 미사용 120 run(속도 125·150·175·200)이 학습에
+들어가 **"속도 1수준 외삽"이 외삽이 아니게 된다.** E 가 무사한 이유는 전 fold `unused = 0`
+이라 `not is_val` 과 `is_train` 이 같기 때문이고, A·B 는 `leave_one_out` 이 `~is_val` 을
+학습으로 돌려주므로 정의상 동일하다 (`splits.py:108-113`). 다른 어댑터 전부
+(`02_ts2vec`·`04_cost`·`05_softclt`·`13_simts`·`04_cost_dual_trunk`)는 `x[is_train_run]` 으로
+올바르게 쓴다 — **이 2개만 다르다.** 새는 것은 인코더 자기지도 사전학습뿐이고 GMM·채점은
+`point_role` 을 쓰므로 정상이다. 라벨이 아니라 신호가 새지만 C 의 전제가 "봉인"이라 전제 위반이다.
+
+**할 일** (상태는 2026-12-17 기준. 연구자 승인 2026-12-17 로 1~5 착수)
+
+| # | 항목 | 비용 | 상태 |
+|---|---|---|---|
+| 1 | **(나) 수정** — `08_simmtm.py`·`07_tstcc.py` 의 `x_train` 을 `not is_val_run` 에서 `is_train_run` 으로. **기존 동작을 바꾸는 수정이므로 연구자 확인 후 진행** (A·B 결과는 불변임을 확인했다) | — | **완료** |
+| 2 | **(가) 추가** — `iters=<정수>` 인자 분기. `04_proposed/01_cost_order.py:82-88` 의 `nrot=` 방식을 따른다. `splits.set_amb_mode` 가 모르는 인자에 `ValueError` 를 던지므로(`splits.py:178-180`) 넘기기 전에 걸러낸다. **인자가 없으면 현재 동작 그대로** | — | **완료** |
+| 3 | 기존 산출물 처리 | — | **완료 — 아래 "비켜두기 대신 분리 처분" 참조** |
+| 4 | **E(10) 재실행** — `08_simmtm.py e iters=450` → `07_tstcc.py e iters=440` | 실측 **2 h 18 m** | **완료** (`worklog` 12-17 §5) |
+| 5 | **C(04) 재실행** — `08_simmtm.py c iters=450` → `07_tstcc.py c iters=440` → **`12_summary_tables_c.py`**(무인자!) → `10_embeddings.py c` → `11_embedding_plots.py c` → `04_proposed/06_final_v1_tables.py c` | 어댑터 실측 1 h 30 m | **어댑터·집계·`10_embeddings` 완료 / `11`·`06` 미실행** (연구자 지시 "이것까지만") |
+| 6 | E6 집계 | — | **완료 — 방법 10종 → 27종** |
+| **7** | **아래 "교체 대기 표" 전부를 새 값으로 재생성** | — | **C(04) 집계 완료 / 논문 표 (1) C판 미완** |
+| 8 | E8 곡선 · E7 분석 | — | 대기 (E8 은 연구자 결정 2건) |
+
+**⚠ 인자 규약 — `12_summary_tables_c.py` 는 무인자다** (`argv[1:]` 이 그대로 `set_amb_mode`
+로 가므로 `'c'` 를 주면 `ValueError: 알 수 없는 인자 ['c']`). 나머지 3개(`10_embeddings.py`·
+`11_embedding_plots.py`·`06_final_v1_tables.py`)는 `c` 를 받는다. 2026-12-17 에 이걸로 한 번 멈췄다.
+
+**⚠ 리다이렉트 실행에는 `PYTHONIOENCODING=utf-8` 를 붙인다** — `14_summary_tables_ladder.py:132`
+등 기존 스크립트의 print 에 em-dash 가 있어 cp949 로 리다이렉트하면 `UnicodeEncodeError` 로 죽는다.
+
+**⚠ C(04) 재실행 중 트레이스백 없는 외부 종료가 3회 중 2회 났다** (`SimMTM` 17/40, `TS-TCC`
+33/40). 파이썬 예외·메모리·GPU·Windows Application Error 모두 배제했고 **원인 미특정**이다.
+`exit=127` 은 단서가 못 된다 — 이 머신에서는 `nvidia-smi` 도 정상 출력을 내며 127 을 돌려준다.
+대응은 **러너에 재시도 3회**이고 어댑터 코드는 건드리지 않았다. 중단된 시도는 결과를 오염시키지
+않는다 — `save_results` 가 마지막에 한 번만 `_fold_metrics.csv` 를 쓰므로 끊긴 실행은 결과 파일을
+남기지 않고, 재시도 전에 폴더를 지워 `append_progress` 누적도 막았다.
+
+**비켜두기 대신 분리 처분 (연구자 결정 2026-12-17)** — 당초 3번은 "지우지 말고 `08_simmtm (epoch-default)`
+식으로 옮겨 두 판 다 남긴다" 였다. 실제로는 둘로 갈랐다.
+
+| 실험 | 처분 | 이유 |
+|---|---|---|
+| **E** | `outputs/_superseded_epoch_default/10_speed_extrap_ladder/` 로 **이동, 보존** (241 MB) | 봉인은 무사하고(전 fold `unused=0`) 각 수치는 "저장소 기본 epoch 정책에서의" 올바른 측정값이다. 저장소 기본 정책의 유일한 기록이고, 아래 lr 스케줄 항의 "두 판 비교" 재료다 |
+| **C** | **삭제** | **전제 위반이라 어떤 표에도 실을 수 없다.** 보관해도 쓸 데가 없다. CSV·그림은 커밋 `caaac99` 에서 복구 가능하고 체크포인트는 애초에 `.gitignore` 대상이었다 |
+
+**같은 자리(`04_speed_extrap/08_simmtm (epoch-default)`)에 두면 안 되는 이유** — 집계 2종이
+`{OUT_DIR}/*/*_metrics.csv` 를 glob 하는데 (`14_summary_tables_ladder.py:140`,
+`12_summary_tables_c.py:125`) 제외 장치가 **방법 이름 기준**(`EXCLUDE_METHODS`)이거나
+**단계 폴더 이름 기준**(`EXCLUDE_STAGES`, C 전용)이다. 같은 루트에 두면 `method` 컬럼이 똑같이
+`SimMTM`·`TS-TCC` 라 **한 방법이 두 번 집계된다.** 그래서 E 보존분은 실험 루트 **바깥**에 둔다.
+`.gitignore` 에 `outputs/_superseded_epoch_default/*/*/checkpoints/` 를 더했다.
+
+### ⚠ 교체 대기 — 지금 리포에 (나) 누출판 수치가 실려 있는 표
+
+**보관만 된 것이 아니라 집계표·논문 표에 들어가 있다.** C 재실행(할 일 5)만으로는 안 지워지고
+집계를 다시 돌려야 바뀐다. 2026-12-17 에 원본 단계 폴더를 지웠으므로 **지금은 집계표만 있고
+출처 폴더가 없는 불일치 상태**다 — 재생성 전까지 이 표들의 `SimMTM`·`TS-TCC` 행을 인용하지 말 것.
+
+| 파일 | 지금 든 것 | 재생성 수단 |
+|---|---|---|
+| `outputs/04_speed_extrap/_paper_table_c.csv` | 24행 중 2행이 누출판 | `12_summary_tables_c.py c` |
+| `outputs/04_speed_extrap/_all_methods_by_fold.csv` / `_all_methods_by_fold_seed.csv` / `_all_methods_by_group.csv` | 24방법 중 2종이 누출판 | 〃 |
+| `outputs/04_speed_extrap/_final_test_by_speed.csv\|pdf\|png` | 〃 | 〃 |
+| **`outputs/06_ambiguous_included_C/_paper_table_c.csv`** 및 같은 폴더의 `_all_methods_by_*`·`_final_test_by_speed.*` | 23행 중 2행 — **누출판 체크포인트로 추론한 값** | `08_simmtm.py c amb` → `07_tstcc.py c amb` **재추론 선행** (약 1.05 h, 학습 없음) 후 `12_summary_tables_c.py c amb`. **→ 보류, 아래 참조** |
+
+**`amb` 재추론은 미루고 나중에 일괄 보완 (연구자 결정 2026-12-17)** — ambiguous 포함 루트가
+세 실험 모두 본체를 따라잡지 못했다. 2종만 먼저 고쳐도 표가 여전히 불완전하므로 함께 돌린다.
+
+| | 본체 단계 폴더 | amb 루트 | amb 에 없는 것 |
+|---|---|---|---|
+| A | 12 | `05_ambiguous_included_A` 8 | `09_proposed_…(ablation)`, `12_proposed_…(ablation)`, `12_proposed_…(final v1)`, `13_simts` |
+| C | 10 (2026-12-17 삭제 전) | `06_ambiguous_included_C` 8 | `12_proposed_…(final v1)`, `13_simts` |
+| B | 12 | **루트 자체가 없다** (`09_ambiguous_included_B`) | 전부 — 연구자 결정 2026-11-09 "B 는 ambiguous 제외만 먼저" |
+
+즉 `SimTS`(2026-11-30 추가)와 제안방법이 A·C 의 amb 판에 빠져 있다. 일괄 보완 시
+**C-amb 는 재추론이 필수**다 (누출판 체크포인트를 읽은 값이라 단순 집계로는 안 고쳐진다).
+| `outputs/04_speed_extrap/{07_tstcc,08_simmtm}/*_embedding_*.pdf\|png` | 누출판 체크포인트 산물 (C 재실행 시 폴더째 새로 생기므로 **빠진 상태**가 된다) | `10_embeddings.py c` → `11_embedding_plots.py c` |
+| **`outputs/07_proposed_final_v1/table1_model_comparison_C_final_v1.csv`** — **논문 표 (1) 의 C 판** | **9행 중 2행**(`TS-TCC (2021)`·`SimMTM (2023)`)이 누출판 | `04_proposed/06_final_v1_tables.py c` |
+
+**논문 표 (1) C 판이 걸리는 경로** — `06_final_v1_tables.py` 는 집계표를 거치지 않고
+`load(stage, method)` 로 **단계 폴더의 `_fold_metrics.csv` 를 직접 읽는다** (`:217` 이 읽는 루트를
+`04_speed_extrap` 으로 바꾼다). `TABLE1` 에 `('TS-TCC (2021)', '07_tstcc', 'TS-TCC')`·
+`('SimMTM (2023)', '08_simmtm', 'SimMTM')` 이 있어 (`:58`, `:61`) 두 행이 그대로 실렸다.
+`12_summary_tables_c.py` 의 `EXCLUDE_STAGES` 는 여기에 무효다 — 다른 스크립트다.
+같은 폴더의 `baselines_C/` 에는 제안방법 산출물만 복사돼 있어 **영향 없음**을 확인했다
+(A 판 `table1_model_comparison_final_v1.csv` 도 `03_baselines` 를 읽으므로 무관).
+
+**`06_ambiguous_included_C` 가 함께 틀어지는 이유** — `amb` 모드는 재학습하지 않고
+`splits.ckpt_dir` 로 **원래 C 루트의 체크포인트를 읽어** 추론만 한다 (`splits.py` ckpt_dir 주석,
+`08_simmtm.py` CKPT_DIR). 그 체크포인트가 바로 누출판이다. 그래서 C 를 다시 돌리면
+**C-amb 는 자동으로 낡은 값이 되고, 재추론 없이는 틀린 채로 남는다.** 당초 §13.11b 에
+이 2건(C-amb 재추론·임베딩 그림)이 빠져 있었다 — 2026-12-17 추가.
+
+**E 쪽은 샐 곳이 없다** — `outputs/10_speed_extrap_ladder/_all_methods_by_case.csv` 는 E5a 10종만
+들어 있어 이 2종이 애초에 집계된 적이 없다. E6(할 일 6)이 처음 넣는 것이 새 값이 된다.
+
+**단, E6 는 "2종 교체"가 아니라 E5a 이후 처음 돌리는 전체 집계다** (2026-12-17 실측):
+디스크에 **방법 28종**이 있는데 집계표에는 **10종**(통계 8 + `MOMENT` + `TS2Vec`)뿐이다.
+재실행 중인 2종까지 더하면 **30종**이 들어간다. 집계표에만 있고 출처가 없는 방법은 E 에 **없다**.
+`_ladder_curve_{up,dn}.{png,pdf}` 는 `14_summary_tables_ladder.py:289-290` 이 덮어쓰기를 assert 로
+막으므로 **먼저 비켜두거나 지워야 한다** (CSV 쪽에는 이 가드가 없다).
+
+C 쪽 대조 (같은 실측) — 디스크 23종 / 집계표 24종. 차이의 내역은
+**집계표에만 있는 것 = `SimMTM`·`TS-TCC`**(2026-12-17 삭제분), **디스크에만 있는 것 =
+`CoST-dual-T144-S144-frz`**(제안방법, `EXCLUDE_STAGES` 로 의도적 제외)다. C 재실행 뒤에는
+디스크 25종 / 집계표 24종이 되어야 맞다.
+
+### 실험 A·B·C·E 가 각각 무엇인지 (정의의 단일 출처는 `splits.py` 의 `SPEC`)
+
+| | 분할 이름 | 결과 루트 | 분할 규칙 | 묻는 것 |
+|---|---|---|---|---|
+| **A** | `tension` | `outputs/03_baselines/` | Film Tension 수준별 **leave-one-level-out 5-fold** (검증 42 run / 학습 168 run). 학습 = 검증 아닌 나머지 전부 | 안 본 **장력** 수준으로 넘어가는가 |
+| **B** | `b` | `outputs/08_speed_loo_B/` | Web Speed 수준별 **leave-one-level-out 7-fold** (검증 30 / 학습 180). 해석은 A 와 동일 | 안 본 **속도** 수준으로 넘어가는가 (뺀 속도의 양옆이 학습에 있으므로 **보간에 가깝다**) |
+| **C** | `c` | `outputs/04_speed_extrap/` | **저속(50~125) 학습 + CV / 고속(150~200) 최종 test.** 고속 run 은 CV fold 에서 `unused` | 저속만 보고 **고속으로 외삽**되는가 (진짜 외삽) |
+| **E** | `e` | `outputs/10_speed_extrap_ladder/` | **외삽 사다리.** 한쪽 끝에서 시작하는 연속 블록 학습(`k`=1~6 수준) × 방향(`up`/`dn`) = **12 fold**, 검증 = 블록 바깥 전 수준. `unused` 없음 (학습+검증 = 210 run). 채점을 테스트 속도별로 쪼개 **케이스 42개** | 외삽 **거리**(1~6단계)에 따라 성능이 어떻게 변하는가 |
+
+D 실험은 없다 (A·B·C·E 네 개뿐). 루트 번호 `05_`·`06_` 은 A·C 의 ambiguous 포함 재추론,
+`07_` 은 제안방법 final v1, `09_` 는 B 의 ambiguous 재추론용 예약이다 (`splits.AMB_OUT_DIR`).
+
+**목표 반복수를 600 이 아니라 각 방법의 B 값(`SimMTM` 450 / `TS-TCC` 440)으로 두는 이유** —
+E `k6`·B 전 fold·C `cv_S` 가 이미 그 값이라 **A5 재현성 대조가 그대로 유지된다.** 600 으로
+통일하면 기존 A·B·C 값과 전부 어긋나 재현성 증거를 잃는다.
+
+**정수 epoch 때문에 목표에 딱 안 맞는 양은 무시할 수준이다** — `SimMTM` 최대 −10(2.2%),
+`TS-TCC` 최대 +1(0.2%). 지금의 6.4배·11배와 비교할 값이 아니다.
+
+**시간 산정 근거** — 실측 60행에서 `fit_sec = a + b x n_iters` 회귀 (`SimMTM` R=0.964,
+`TS-TCC` R=0.999). 두 방법 다 **추론 지배**라 (학습이 총시간의 7~10%) 반복수를 6~11배 늘려도
+전체 시간은 거의 안 변한다 — E 기준 2.02 h → 2.17 h.
+
+**⚠ `SimMTM` 의 lr 스케줄** — `08_simmtm.py:325` 가 `CosineAnnealingLR(T_max=pretrain_epoch)`
+이라 epoch 수가 fold 마다 10 → 64~10 으로 달라지면 **lr 계단 수가 달라진다.** 끝에서 0 으로
+수렴하는 성질은 T_max 가 epoch 수를 따라가므로 유지된다. `TS-TCC` 는 scheduler 가
+무동작이라(`07_tstcc.py:60-62`) 영향 없다. 기본값 판과 고정 판이 lr 궤적 해상도에서도
+다르다는 것을 두 판 비교 시 함께 적는다.
 
 ### 13.11a E 실험 결과 분석 — 요구사항 (연구자 지시 2026-12-09, **다음 작업**)
 

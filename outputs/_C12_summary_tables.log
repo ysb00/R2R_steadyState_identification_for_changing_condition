@@ -1,0 +1,10 @@
+[검증] 혼동행렬 복원 오차 (pooled 재합산 vs 저장값): 최대 2.22e-16, 672건
+[제외] EXCLUDE_STAGES 로 1종을 빼고 집계했다 (C 집계표는 비교군 전용): ['12_proposed_cost_dual_trunk (final v1)/CoST-dual-T144-S144-frz']
+[save] outputs/04_speed_extrap/_all_methods_by_fold_seed.csv  896 행 x 86 컬럼
+[save] outputs/04_speed_extrap/_all_methods_by_fold.csv  192 행 x 82 컬럼
+[save] outputs/04_speed_extrap/_all_methods_by_group.csv  72 행 x 401 컬럼
+[save] outputs/04_speed_extrap/_paper_table_c.csv  24 행 x 32 컬럼
+[save] outputs/04_speed_extrap/_final_test_by_speed.csv  72 행 x 39 컬럼
+[save] outputs/04_speed_extrap/_final_test_by_speed.png / .pdf  (본문 표 후보 9종)
+[검증] 비율 지표 범위 이탈: 없음
+[done] 방법 24종, 묶음 ['cv_T', 'cv_S', 'final_test'], 속도별 표 24종 x 3수준

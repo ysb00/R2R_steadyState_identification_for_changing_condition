@@ -1,0 +1,57 @@
+[Step 1] rows = 268933, runs = 210, run 길이 1275~1300 (0.2 s)
+[Step 2] 창 144 samples (15.7 s) | conv 출력 길이 8 (config 원래값 10) -> 표현 1024 차원 | 학습 창 총 1681개 (run 당 8~9개)
+[Step 2] 사전학습: 마스킹 전용 (masking_ratio=0.5, lm=3, positive_nums=3) -> 실효 배치 128 (원본 32 + 마스킹 96)
+[Step 2] 학습량: pretrain_epoch=10, pretrain_lr=0.0001 (config.lr=3e-08 은 사전학습에 쓰이지 않는다), CosineAnnealingLR(T_max=10)
+[Step 2] 학습량 정책 안 A: 총 반복수를 iters=450 에 맞춘다. fold 마다 epoch = max(1, round(450 / iters_per_epoch)). 위 pretrain_epoch / T_max 는 저장소 기본값 표시용이고 fold 별 실제값은 fold_metrics 의 n_epochs 다
+[Step 3] SimMTM fold cv_T1 seed 0: 학습 7 s, 전체 35 s, epoch 19 손실 6.8305 -> 4.6288 (대조 6.7679 / 복원 0.0045), 군집별 e 평균 [-0.075 -0.   ] -> steady = 군집 1, steady 판정 비율 0.874, 오염률 0.011, 보존률 0.938
+[Step 3] SimMTM fold cv_T1 seed 1: 학습 4 s, 전체 21 s, epoch 19 손실 6.6915 -> 4.5573 (대조 6.6200 / 복원 0.0045), 군집별 e 평균 [-0.076 -0.   ] -> steady = 군집 1, steady 판정 비율 0.875, 오염률 0.011, 보존률 0.939
+[Step 3] SimMTM fold cv_T1 seed 2: 학습 4 s, 전체 30 s, epoch 19 손실 6.8966 -> 4.6129 (대조 6.7350 / 복원 0.0042), 군집별 e 평균 [-0.    -0.073] -> steady = 군집 0, steady 판정 비율 0.848, 오염률 0.006, 보존률 0.921
+[Step 3] SimMTM fold cv_T1 seed 3: 학습 4 s, 전체 37 s, epoch 19 손실 6.8628 -> 4.5723 (대조 6.6503 / 복원 0.0041), 군집별 e 평균 [-0.    -0.076] -> steady = 군집 0, steady 판정 비율 0.879, 오염률 0.011, 보존률 0.944
+[Step 3] SimMTM fold cv_T1 seed 4: 학습 4 s, 전체 20 s, epoch 19 손실 6.8116 -> 4.5373 (대조 6.5762 / 복원 0.0048), 군집별 e 평균 [-0.074  0.   ] -> steady = 군집 1, steady 판정 비율 0.859, 오염률 0.011, 보존률 0.924
+[Step 3] SimMTM fold cv_T2 seed 0: 학습 4 s, 전체 23 s, epoch 19 손실 6.8652 -> 4.6614 (대조 6.8364 / 복원 0.0046), 군집별 e 평균 [-0.    -0.072] -> steady = 군집 0, steady 판정 비율 0.831, 오염률 0.004, 보존률 0.942
+[Step 3] SimMTM fold cv_T2 seed 1: 학습 4 s, 전체 20 s, epoch 19 손실 6.7206 -> 4.6108 (대조 6.7324 / 복원 0.0045), 군집별 e 평균 [-0.074 -0.   ] -> steady = 군집 1, steady 판정 비율 0.835, 오염률 0.000, 보존률 0.946
+[Step 3] SimMTM fold cv_T2 seed 2: 학습 4 s, 전체 24 s, epoch 19 손실 6.9340 -> 4.6535 (대조 6.8198 / 복원 0.0043), 군집별 e 평균 [-0.073 -0.   ] -> steady = 군집 1, steady 판정 비율 0.837, 오염률 0.009, 보존률 0.943
+[Step 3] SimMTM fold cv_T2 seed 3: 학습 4 s, 전체 45 s, epoch 19 손실 6.8798 -> 4.6338 (대조 6.7796 / 복원 0.0041), 군집별 e 평균 [-0.001 -0.076] -> steady = 군집 0, steady 판정 비율 0.851, 오염률 0.006, 보존률 0.952
+[Step 3] SimMTM fold cv_T2 seed 4: 학습 4 s, 전체 26 s, epoch 19 손실 6.8522 -> 4.6029 (대조 6.7136 / 복원 0.0048), 군집별 e 평균 [-0.07  0.  ] -> steady = 군집 1, steady 판정 비율 0.823, 오염률 0.000, 보존률 0.932
+[Step 3] SimMTM fold cv_T3 seed 0: 학습 4 s, 전체 46 s, epoch 19 손실 6.8745 -> 4.6086 (대조 6.7251 / 복원 0.0047), 군집별 e 평균 [-0.    -0.068] -> steady = 군집 0, steady 판정 비율 0.792, 오염률 0.000, 보존률 0.934
+[Step 3] SimMTM fold cv_T3 seed 1: 학습 4 s, 전체 27 s, epoch 19 손실 6.7014 -> 4.5490 (대조 6.6024 / 복원 0.0045), 군집별 e 평균 [-0.066 -0.   ] -> steady = 군집 1, steady 판정 비율 0.786, 오염률 0.000, 보존률 0.929
+[Step 3] SimMTM fold cv_T3 seed 2: 학습 4 s, 전체 20 s, epoch 19 손실 6.9053 -> 4.5934 (대조 6.6941 / 복원 0.0043), 군집별 e 평균 [-0.    -0.065] -> steady = 군집 0, steady 판정 비율 0.783, 오염률 0.000, 보존률 0.926
+[Step 3] SimMTM fold cv_T3 seed 3: 학습 4 s, 전체 21 s, epoch 19 손실 6.8502 -> 4.5881 (대조 6.6835 / 복원 0.0042), 군집별 e 평균 [-0.066 -0.   ] -> steady = 군집 1, steady 판정 비율 0.785, 오염률 0.000, 보존률 0.928
+[Step 3] SimMTM fold cv_T3 seed 4: 학습 4 s, 전체 38 s, epoch 19 손실 6.8186 -> 4.5288 (대조 6.5585 / 복원 0.0048), 군집별 e 평균 [ 0.    -0.067] -> steady = 군집 0, steady 판정 비율 0.788, 오염률 0.000, 보존률 0.930
+[Step 3] SimMTM fold cv_T4 seed 0: 학습 4 s, 전체 24 s, epoch 19 손실 6.8765 -> 4.6042 (대조 6.7169 / 복원 0.0041), 군집별 e 평균 [-0.001 -0.063] -> steady = 군집 0, steady 판정 비율 0.795, 오염률 0.011, 보존률 0.938
+[Step 3] SimMTM fold cv_T4 seed 1: 학습 4 s, 전체 23 s, epoch 19 손실 6.7116 -> 4.5638 (대조 6.6335 / 복원 0.0042), 군집별 e 평균 [-0.062 -0.001] -> steady = 군집 1, steady 판정 비율 0.792, 오염률 0.011, 보존률 0.934
+[Step 3] SimMTM fold cv_T4 seed 2: 학습 4 s, 전체 32 s, epoch 19 손실 6.9272 -> 4.5951 (대조 6.6980 / 복원 0.0041), 군집별 e 평균 [-0.001 -0.059] -> steady = 군집 0, steady 판정 비율 0.782, 오염률 0.011, 보존률 0.923
+[Step 3] SimMTM fold cv_T4 seed 3: 학습 4 s, 전체 23 s, epoch 19 손실 6.8560 -> 4.5988 (대조 6.7060 / 복원 0.0040), 군집별 e 평균 [-0.001 -0.063] -> steady = 군집 0, steady 판정 비율 0.796, 오염률 0.011, 보존률 0.940
+[Step 3] SimMTM fold cv_T4 seed 4: 학습 4 s, 전체 44 s, epoch 19 손실 6.8464 -> 4.5231 (대조 6.5465 / 복원 0.0045), 군집별 e 평균 [-0.065 -0.001] -> steady = 군집 1, steady 판정 비율 0.801, 오염률 0.011, 보존률 0.944
+[Step 3] SimMTM fold cv_T5 seed 0: 학습 4 s, 전체 40 s, epoch 19 손실 6.9085 -> 4.6418 (대조 6.7953 / 복원 0.0045), 군집별 e 평균 [-0.065 -0.   ] -> steady = 군집 1, steady 판정 비율 0.782, 오염률 0.000, 보존률 0.937
+[Step 3] SimMTM fold cv_T5 seed 1: 학습 4 s, 전체 26 s, epoch 19 손실 6.7308 -> 4.6013 (대조 6.7120 / 복원 0.0045), 군집별 e 평균 [-0.064  0.   ] -> steady = 군집 1, steady 판정 비율 0.781, 오염률 0.000, 보존률 0.936
+[Step 3] SimMTM fold cv_T5 seed 2: 학습 4 s, 전체 21 s, epoch 19 손실 6.9358 -> 4.6411 (대조 6.7938 / 복원 0.0044), 군집별 e 평균 [ 0.    -0.061] -> steady = 군집 0, steady 판정 비율 0.771, 오염률 0.000, 보존률 0.925
+[Step 3] SimMTM fold cv_T5 seed 3: 학습 4 s, 전체 26 s, epoch 19 손실 6.8789 -> 4.6215 (대조 6.7536 / 복원 0.0042), 군집별 e 평균 [-0.    -0.064] -> steady = 군집 0, steady 판정 비율 0.781, 오염률 0.000, 보존률 0.936
+[Step 3] SimMTM fold cv_T5 seed 4: 학습 4 s, 전체 53 s, epoch 19 손실 6.8785 -> 4.5735 (대조 6.6519 / 복원 0.0047), 군집별 e 평균 [ 0.    -0.066] -> steady = 군집 0, steady 판정 비율 0.783, 오염률 0.000, 보존률 0.938
+[Step 3] SimMTM fold cv_S1 seed 0: 학습 4 s, 전체 27 s, epoch 30 손실 7.2222 -> 4.7923 (대조 7.1024 / 복원 0.0046), 군집별 e 평균 [-0.002 -0.078] -> steady = 군집 0, steady 판정 비율 0.874, 오염률 0.004, 보존률 0.974
+[Step 3] SimMTM fold cv_S1 seed 1: 학습 4 s, 전체 18 s, epoch 30 손실 7.0712 -> 4.6471 (대조 6.7993 / 복원 0.0049), 군집별 e 평균 [-0.066 -0.002] -> steady = 군집 1, steady 판정 비율 0.827, 오염률 0.000, 보존률 0.931
+[Step 3] SimMTM fold cv_S1 seed 2: 학습 4 s, 전체 18 s, epoch 30 손실 7.3064 -> 4.7727 (대조 7.0605 / 복원 0.0047), 군집별 e 평균 [-0.076 -0.002] -> steady = 군집 1, steady 판정 비율 0.855, 오염률 0.004, 보존률 0.958
+[Step 3] SimMTM fold cv_S1 seed 3: 학습 4 s, 전체 30 s, epoch 30 손실 7.2287 -> 4.7050 (대조 6.9197 / 복원 0.0048), 군집별 e 평균 [-0.079 -0.002] -> steady = 군집 1, steady 판정 비율 0.870, 오염률 0.004, 보존률 0.971
+[Step 3] SimMTM fold cv_S1 seed 4: 학습 4 s, 전체 23 s, epoch 30 손실 7.2256 -> 4.6737 (대조 6.8525 / 복원 0.0055), 군집별 e 평균 [-0.076 -0.001] -> steady = 군집 1, steady 판정 비율 0.877, 오염률 0.004, 보존률 0.974
+[Step 3] SimMTM fold cv_S2 seed 0: 학습 4 s, 전체 45 s, epoch 20 손실 6.9172 -> 4.7548 (대조 7.0221 / 복원 0.0045), 군집별 e 평균 [-0.001 -0.076] -> steady = 군집 0, steady 판정 비율 0.890, 오염률 0.009, 보존률 0.984
+[Step 3] SimMTM fold cv_S2 seed 1: 학습 4 s, 전체 56 s, epoch 20 손실 6.7775 -> 4.7620 (대조 7.0381 / 복원 0.0044), 군집별 e 평균 [-0.001 -0.076] -> steady = 군집 0, steady 판정 비율 0.900, 오염률 0.013, 보존률 0.988
+[Step 3] SimMTM fold cv_S2 seed 2: 학습 4 s, 전체 30 s, epoch 20 손실 7.0081 -> 4.7435 (대조 6.9980 / 복원 0.0045), 군집별 e 평균 [-0.07  -0.001] -> steady = 군집 1, steady 판정 비율 0.860, 오염률 0.006, 보존률 0.967
+[Step 3] SimMTM fold cv_S2 seed 3: 학습 4 s, 전체 44 s, epoch 20 손실 6.9644 -> 4.7304 (대조 6.9713 / 복원 0.0043), 군집별 e 평균 [-0.001 -0.076] -> steady = 군집 0, steady 판정 비율 0.895, 오염률 0.010, 보존률 0.986
+[Step 3] SimMTM fold cv_S2 seed 4: 학습 4 s, 전체 35 s, epoch 20 손실 6.9183 -> 4.6794 (대조 6.8633 / 복원 0.0052), 군집별 e 평균 [-0.075 -0.001] -> steady = 군집 1, steady 판정 비율 0.896, 오염률 0.012, 보존률 0.985
+[Step 3] SimMTM fold final_test seed 0: 학습 4 s, 전체 36 s, epoch 15 손실 6.7099 -> 4.6207 (대조 6.7507 / 복원 0.0044), 군집별 e 평균 [-0.067 -0.   ] -> steady = 군집 1, steady 판정 비율 0.889, 오염률 0.019, 보존률 0.988
+[Step 3] SimMTM fold final_test seed 1: 학습 4 s, 전체 24 s, epoch 15 손실 6.5041 -> 4.5963 (대조 6.7016 / 복원 0.0042), 군집별 e 평균 [-0.068 -0.   ] -> steady = 군집 1, steady 판정 비율 0.915, 오염률 0.037, 보존률 0.992
+[Step 3] SimMTM fold final_test seed 2: 학습 4 s, 전체 30 s, epoch 15 손실 6.7346 -> 4.6297 (대조 6.7704 / 복원 0.0041), 군집별 e 평균 [-0.067 -0.   ] -> steady = 군집 1, steady 판정 비율 0.884, 오염률 0.018, 보존률 0.985
+[Step 3] SimMTM fold final_test seed 3: 학습 4 s, 전체 45 s, epoch 15 손실 6.6644 -> 4.6210 (대조 6.7522 / 복원 0.0041), 군집별 e 평균 [-0.071 -0.   ] -> steady = 군집 1, steady 판정 비율 0.895, 오염률 0.021, 보존률 0.991
+[Step 3] SimMTM fold final_test seed 4: 학습 4 s, 전체 31 s, epoch 15 손실 6.6373 -> 4.5557 (대조 6.6146 / 복원 0.0048), 군집별 e 평균 [-0.067 -0.   ] -> steady = 군집 1, steady 판정 비율 0.881, 오염률 0.012, 보존률 0.987
+[save] loss curve -> outputs/04_speed_extrap/08_simmtm/SimMTM_loss.png / .pdf
+[save] run     -> outputs/04_speed_extrap/08_simmtm/SimMTM_run_metrics.csv
+[save] fold    -> outputs/04_speed_extrap/08_simmtm/SimMTM_fold_metrics.csv
+[save] summary -> outputs/04_speed_extrap/08_simmtm/SimMTM_summary.csv
+[save] config  -> outputs/04_speed_extrap/08_simmtm/SimMTM_config.csv
+[save] heatmap -> outputs/04_speed_extrap/08_simmtm/SimMTM_heatmap_contamination_rate_cv_S.png / .pdf
+[save] heatmap -> outputs/04_speed_extrap/08_simmtm/SimMTM_heatmap_contamination_rate_cv_T.png / .pdf
+[save] heatmap -> outputs/04_speed_extrap/08_simmtm/SimMTM_heatmap_contamination_rate_final_test.png / .pdf
+[save] heatmap -> outputs/04_speed_extrap/08_simmtm/SimMTM_heatmap_retention_rate_cv_S.png / .pdf
+[save] heatmap -> outputs/04_speed_extrap/08_simmtm/SimMTM_heatmap_retention_rate_cv_T.png / .pdf
+[save] heatmap -> outputs/04_speed_extrap/08_simmtm/SimMTM_heatmap_retention_rate_final_test.png / .pdf
+[done] SimMTM 평가 완료

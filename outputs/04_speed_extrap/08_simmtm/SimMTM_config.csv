@@ -16,14 +16,15 @@ REPR_DIMS,1024
 repr_form,h = 평탄화 conv 특징 (저장소 target_classifier 가 쓰는 형태)
 repr_dtype,float64 — 고차원 표현에서 float32 가 GMM 적합을 깨뜨린 선례가 있다 (docs/tstcc_config_choice.md §7.5). 다른 비교군은 float32
 head_override,"nn.Linear(1024, 144) — 원본은 nn.Linear(1280, 178) 로 178 을 하드코딩한다. 복원 손실이 입력 길이와 비교하므로 반드시 맞춰야 한다"
-PRETRAIN_EPOCH,10
+ITERS_TARGET,450
+PRETRAIN_EPOCH,15
 PRETRAIN_LR,0.0001
 config_lr_unused,3e-08
 BATCH_SIZE,32
 EFFECTIVE_BATCH,128
 BETAS,"(0.9, 0.99)"
 WEIGHT_DECAY,0
-SCHEDULER,CosineAnnealingLR(T_max=10)
+SCHEDULER,CosineAnnealingLR(T_max=15)
 MASKING_RATIO,0.5
 LM,3
 POSITIVE_NUMS,3
@@ -38,3 +39,4 @@ ENCODE_BATCH,512
 DEVICE,cuda
 repo,thuml/SimMTM (SimMTM_Classification)
 commit,169513bef74fb676e48d98a0e30f8823793f691c
+LABEL_MODE,ambiguous(2) 를 채점에서 제외 (기본값)

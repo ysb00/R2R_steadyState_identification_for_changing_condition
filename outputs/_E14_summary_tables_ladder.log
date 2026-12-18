@@ -1,0 +1,12 @@
+[Step 1] 케이스 42개 — 1단계 12 / 2단계 이상 30, fold 12개
+[제외] EXCLUDE_METHODS 로 3종을 빼고 집계했다: ['09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-noscaleshift', '09_proposed_cost_order_normalized_seasonal (ablation)/CoST-W288-order', '12_proposed_cost_dual_trunk (ablation)/CoST-dual-T144-S288-noord-frz']
+[Step 2] 혼동행렬 복원 오차 (pooled 재합산 vs 저장값): 최대 6.66e-16, 9493건
+[save] outputs/10_speed_extrap_ladder/_all_methods_by_case_seed.csv  5544 행 x 27 컬럼
+[save] outputs/10_speed_extrap_ladder/_all_methods_by_case.csv  1176 행 x 43 컬럼
+[save] outputs/10_speed_extrap_ladder/_paper_table_ladder.csv  27 행 x 149 컬럼
+[save] outputs/10_speed_extrap_ladder/_effect_decomposition.csv  54 행 x 11 컬럼
+[주의] A 집계 표에 없는 방법: ['CoST-W144-order', 'CoST-dual-T144-S144', 'CoST-dual-T144-S144-frz', 'CoST-dual-T144-S144-noord', 'CoST-dual-T144-S144-noord-frz']
+[save] outputs/10_speed_extrap_ladder/_ladder_curve_up.png / .pdf  (본문 표 후보 8종)
+[save] outputs/10_speed_extrap_ladder/_ladder_curve_dn.png / .pdf  (본문 표 후보 8종)
+[Step 7] 비율 지표 범위 검증: 통과
+[done] 방법 27종, 케이스 42개, 행 5544개 -> outputs/10_speed_extrap_ladder

@@ -1,0 +1,209 @@
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 1] rows = 268933, runs = 210, run 길이 1275~1300 (0.2 s)
+[Step 2] 창 144 samples (15.7 s) | 특징맵 길이 20 -> 표현 2560 차원 | 학습 창 총 1681개 (run 당 8~9개)
+[Step 2] 증강 (Epilepsy config): weak = scaling(loc=2.0, sigma=0.001), strong = jitter(permutation(max_seg=5), sigma=0.001)
+[Step 3] TS-TCC fold up_k1 seed 0: 학습 5 s, 전체 36 s, epoch 40 손실 13.6674 -> 12.6316, 군집별 e 평균 [-0.007 -0.081] -> steady = 군집 0, steady 판정 비율 0.822, 오염률 0.015, 보존률 0.919
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k1 seed 1: 학습 2 s, 전체 34 s, epoch 40 손실 13.7095 -> 12.3578, 군집별 e 평균 [-0.007 -0.081] -> steady = 군집 0, steady 판정 비율 0.910, 오염률 0.039, 보존률 0.976
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k1 seed 2: 학습 2 s, 전체 35 s, epoch 40 손실 13.6985 -> 12.3517, 군집별 e 평균 [-0.081 -0.007] -> steady = 군집 1, steady 판정 비율 0.930, 오염률 0.049, 보존률 0.984
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k1 seed 3: 학습 1 s, 전체 36 s, epoch 40 손실 13.7346 -> 12.2939, 군집별 e 평균 [-0.007 -0.077] -> steady = 군집 0, steady 판정 비율 0.871, 오염률 0.016, 보존률 0.969
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k1 seed 4: 학습 1 s, 전체 31 s, epoch 40 손실 13.9094 -> 12.9137, 군집별 e 평균 [-0.084 -0.008] -> steady = 군집 1, steady 판정 비율 0.928, 오염률 0.051, 보존률 0.980
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k2 seed 0: 학습 4 s, 전체 57 s, epoch 40 손실 13.6616 -> 11.3310, 군집별 e 평균 [-0.    -0.063] -> steady = 군집 0, steady 판정 비율 0.803, 오염률 0.004, 보존률 0.914
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k2 seed 1: 학습 4 s, 전체 47 s, epoch 40 손실 13.6829 -> 11.2007, 군집별 e 평균 [-0.065 -0.001] -> steady = 군집 1, steady 판정 비율 0.917, 오염률 0.044, 보존률 0.973
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k2 seed 2: 학습 4 s, 전체 54 s, epoch 40 손실 13.7556 -> 12.0641, 군집별 e 평균 [-0.071 -0.001] -> steady = 군집 1, steady 판정 비율 0.925, 오염률 0.054, 보존률 0.973
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k2 seed 3: 학습 5 s, 전체 55 s, epoch 40 손실 13.6108 -> 11.7394, 군집별 e 평균 [-0.064 -0.   ] -> steady = 군집 1, steady 판정 비율 0.809, 오염률 0.010, 보존률 0.915
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k2 seed 4: 학습 5 s, 전체 43 s, epoch 40 손실 13.7387 -> 11.6027, 군집별 e 평균 [-0.066 -0.001] -> steady = 군집 1, steady 판정 비율 0.849, 오염률 0.012, 보존률 0.956
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k3 seed 0: 학습 8 s, 전체 60 s, epoch 40 손실 13.6092 -> 11.2983, 군집별 e 평균 [ 0.    -0.063] -> steady = 군집 0, steady 판정 비율 0.848, 오염률 0.019, 보존률 0.951
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k3 seed 1: 학습 8 s, 전체 108 s, epoch 40 손실 13.6704 -> 10.8990, 군집별 e 평균 [-0.001 -0.055] -> steady = 군집 0, steady 판정 비율 0.525, 오염률 0.000, 보존률 0.605
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k3 seed 2: 학습 8 s, 전체 95 s, epoch 40 손실 13.7260 -> 11.0766, 군집별 e 평균 [-0.059  0.   ] -> steady = 군집 1, steady 판정 비율 0.807, 오염률 0.009, 보존률 0.918
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k3 seed 3: 학습 7 s, 전체 83 s, epoch 40 손실 13.6538 -> 11.4248, 군집별 e 평균 [ 0.    -0.064] -> steady = 군집 0, steady 판정 비율 0.835, 오염률 0.008, 보존률 0.952
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k3 seed 4: 학습 8 s, 전체 92 s, epoch 40 손실 13.7130 -> 11.1397, 군집별 e 평균 [-0.054 -0.001] -> steady = 군집 1, steady 판정 비율 0.505, 오염률 0.000, 보존률 0.583
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k4 seed 0: 학습 11 s, 전체 116 s, epoch 40 손실 13.5703 -> 10.7542, 군집별 e 평균 [-0.001 -0.049] -> steady = 군집 0, steady 판정 비율 0.396, 오염률 0.004, 보존률 0.456
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k4 seed 1: 학습 11 s, 전체 142 s, epoch 40 손실 13.5715 -> 10.7246, 군집별 e 평균 [-0.05  -0.001] -> steady = 군집 1, steady 판정 비율 0.399, 오염률 0.000, 보존률 0.463
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k4 seed 2: 학습 11 s, 전체 104 s, epoch 40 손실 13.6570 -> 10.8525, 군집별 e 평균 [-0.052 -0.   ] -> steady = 군집 1, steady 판정 비율 0.376, 오염률 0.006, 보존률 0.433
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k4 seed 3: 학습 11 s, 전체 119 s, epoch 40 손실 13.5776 -> 10.6751, 군집별 e 평균 [-0.054 -0.001] -> steady = 군집 1, steady 판정 비율 0.395, 오염률 0.000, 보존률 0.458
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k4 seed 4: 학습 11 s, 전체 104 s, epoch 40 손실 13.7181 -> 10.8130, 군집별 e 평균 [-0.057 -0.001] -> steady = 군집 1, steady 판정 비율 0.476, 오염률 0.007, 보존률 0.546
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k5 seed 0: 학습 14 s, 전체 168 s, epoch 40 손실 13.3921 -> 9.9278, 군집별 e 평균 [-0.002 -0.036] -> steady = 군집 0, steady 판정 비율 0.590, 오염률 0.000, 보존률 0.689
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k5 seed 1: 학습 14 s, 전체 83 s, epoch 40 손실 13.4974 -> 10.2963, 군집별 e 평균 [-0.    -0.064] -> steady = 군집 0, steady 판정 비율 0.855, 오염률 0.008, 보존률 0.977
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k5 seed 2: 학습 14 s, 전체 173 s, epoch 40 손실 13.4609 -> 10.3097, 군집별 e 평균 [-0.041 -0.001] -> steady = 군집 1, steady 판정 비율 0.787, 오염률 0.000, 보존률 0.917
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k5 seed 3: 학습 14 s, 전체 192 s, epoch 40 손실 13.4200 -> 9.9194, 군집별 e 평균 [-0.001 -0.037] -> steady = 군집 0, steady 판정 비율 0.643, 오염률 0.000, 보존률 0.749
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k5 seed 4: 학습 14 s, 전체 158 s, epoch 40 손실 13.5616 -> 9.9279, 군집별 e 평균 [-0.038 -0.001] -> steady = 군집 1, steady 판정 비율 0.652, 오염률 0.000, 보존률 0.760
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k6 seed 0: 학습 17 s, 전체 164 s, epoch 40 손실 13.3456 -> 10.1956, 군집별 e 평균 [-0.036 -0.001] -> steady = 군집 1, steady 판정 비율 0.788, 오염률 0.005, 보존률 0.934
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k6 seed 1: 학습 17 s, 전체 245 s, epoch 40 손실 13.4207 -> 9.8561, 군집별 e 평균 [-0.033 -0.001] -> steady = 군집 1, steady 판정 비율 0.785, 오염률 0.000, 보존률 0.934
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k6 seed 2: 학습 17 s, 전체 154 s, epoch 40 손실 13.3862 -> 10.2120, 군집별 e 평균 [-0.    -0.035] -> steady = 군집 0, steady 판정 비율 0.788, 오염률 0.000, 보존률 0.937
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k6 seed 3: 학습 17 s, 전체 111 s, epoch 40 손실 13.4249 -> 9.9665, 군집별 e 평균 [-0.043 -0.001] -> steady = 군집 1, steady 판정 비율 0.805, 오염률 0.000, 보존률 0.957
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold up_k6 seed 4: 학습 17 s, 전체 146 s, epoch 40 손실 13.4836 -> 10.0307, 군집별 e 평균 [-0.038 -0.   ] -> steady = 군집 1, steady 판정 비율 0.794, 오염률 0.000, 보존률 0.945
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k1 seed 0: 학습 2 s, 전체 19 s, epoch 40 손실 13.6950 -> 12.7426, 군집별 e 평균 [-0.005  0.015] -> steady = 군집 0, steady 판정 비율 0.999, 오염률 0.076, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k1 seed 1: 학습 2 s, 전체 19 s, epoch 40 손실 13.6685 -> 12.3255, 군집별 e 평균 [-0.007  0.425] -> steady = 군집 0, steady 판정 비율 1.000, 오염률 0.077, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k1 seed 2: 학습 2 s, 전체 26 s, epoch 40 손실 13.7279 -> 12.4418, 군집별 e 평균 [-0.023  0.   ] -> steady = 군집 1, steady 판정 비율 0.750, 오염률 0.000, 보존률 0.869
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k1 seed 3: 학습 2 s, 전체 20 s, epoch 40 손실 13.7088 -> 12.3957, 군집별 e 평균 [-0.005  0.013] -> steady = 군집 0, steady 판정 비율 0.999, 오염률 0.076, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k1 seed 4: 학습 2 s, 전체 28 s, epoch 40 손실 13.8620 -> 12.8916, 군집별 e 평균 [-0.023  0.   ] -> steady = 군집 1, steady 판정 비율 0.723, 오염률 0.000, 보존률 0.839
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k2 seed 0: 학습 5 s, 전체 48 s, epoch 40 손실 13.6984 -> 11.9575, 군집별 e 평균 [-0.028  0.   ] -> steady = 군집 1, steady 판정 비율 0.750, 오염률 0.003, 보존률 0.866
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k2 seed 1: 학습 5 s, 전체 27 s, epoch 40 손실 13.6913 -> 11.8339, 군집별 e 평균 [ 0.016 -0.005] -> steady = 군집 1, steady 판정 비율 0.999, 오염률 0.076, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k2 seed 2: 학습 5 s, 전체 46 s, epoch 40 손실 13.7717 -> 12.1249, 군집별 e 평균 [-0.026  0.   ] -> steady = 군집 1, steady 판정 비율 0.720, 오염률 0.002, 보존률 0.834
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k2 seed 3: 학습 5 s, 전체 47 s, epoch 40 손실 13.6822 -> 12.1548, 군집별 e 평균 [-0.026  0.   ] -> steady = 군집 1, steady 판정 비율 0.701, 오염률 0.000, 보존률 0.815
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k2 seed 4: 학습 5 s, 전체 47 s, epoch 40 손실 13.7890 -> 11.9828, 군집별 e 평균 [-0.026  0.   ] -> steady = 군집 1, steady 판정 비율 0.739, 오염률 0.001, 보존률 0.858
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k3 seed 0: 학습 8 s, 전체 78 s, epoch 40 손실 13.5509 -> 10.8408, 군집별 e 평균 [ 0.    -0.021] -> steady = 군집 0, steady 판정 비율 0.766, 오염률 0.000, 보존률 0.894
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k3 seed 1: 학습 8 s, 전체 70 s, epoch 40 손실 13.5824 -> 10.4472, 군집별 e 평균 [ 0.    -0.023] -> steady = 군집 0, steady 판정 비율 0.794, 오염률 0.000, 보존률 0.926
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k3 seed 2: 학습 8 s, 전체 103 s, epoch 40 손실 13.5805 -> 10.5414, 군집별 e 평균 [-0.021  0.   ] -> steady = 군집 1, steady 판정 비율 0.778, 오염률 0.000, 보존률 0.909
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k3 seed 3: 학습 8 s, 전체 46 s, epoch 40 손실 13.5912 -> 11.0577, 군집별 e 평균 [-0.006 -0.075] -> steady = 군집 0, steady 판정 비율 1.000, 오염률 0.079, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k3 seed 4: 학습 8 s, 전체 67 s, epoch 40 손실 13.7224 -> 10.7373, 군집별 e 평균 [-0.023  0.   ] -> steady = 군집 1, steady 판정 비율 0.782, 오염률 0.000, 보존률 0.913
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k4 seed 0: 학습 11 s, 전체 90 s, epoch 40 손실 13.5362 -> 10.5621, 군집별 e 평균 [ 0.    -0.025] -> steady = 군집 0, steady 판정 비율 0.771, 오염률 0.000, 보존률 0.905
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k4 seed 1: 학습 11 s, 전체 87 s, epoch 40 손실 13.5455 -> 10.2155, 군집별 e 평균 [-0.024  0.   ] -> steady = 군집 1, steady 판정 비율 0.781, 오염률 0.000, 보존률 0.916
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k4 seed 2: 학습 11 s, 전체 39 s, epoch 40 손실 13.5487 -> 10.4078, 군집별 e 평균 [-0.007  0.43 ] -> steady = 군집 0, steady 판정 비율 1.000, 오염률 0.082, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k4 seed 3: 학습 11 s, 전체 103 s, epoch 40 손실 13.5747 -> 10.2018, 군집별 e 평균 [-0.024  0.   ] -> steady = 군집 1, steady 판정 비율 0.779, 오염률 0.000, 보존률 0.914
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k4 seed 4: 학습 11 s, 전체 55 s, epoch 40 손실 13.6338 -> 10.4031, 군집별 e 평균 [-0.075 -0.006] -> steady = 군집 1, steady 판정 비율 1.000, 오염률 0.082, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k5 seed 0: 학습 14 s, 전체 100 s, epoch 40 손실 13.4396 -> 10.2904, 군집별 e 평균 [ 0.   -0.03] -> steady = 군집 0, steady 판정 비율 0.741, 오염률 0.000, 보존률 0.889
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k5 seed 1: 학습 14 s, 전체 149 s, epoch 40 손실 13.4817 -> 10.5979, 군집별 e 평균 [-0.033 -0.001] -> steady = 군집 1, steady 판정 비율 0.846, 오염률 0.001, 보존률 0.976
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k5 seed 2: 학습 14 s, 전체 47 s, epoch 40 손실 13.4982 -> 10.5159, 군집별 e 평균 [-0.008  0.43 ] -> steady = 군집 0, steady 판정 비율 1.000, 오염률 0.088, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k5 seed 3: 학습 13 s, 전체 112 s, epoch 40 손실 13.5066 -> 9.9755, 군집별 e 평균 [-0.028  0.   ] -> steady = 군집 1, steady 판정 비율 0.788, 오염률 0.000, 보존률 0.939
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k5 seed 4: 학습 14 s, 전체 140 s, epoch 40 손실 13.5884 -> 10.3642, 군집별 e 평균 [-0.028  0.   ] -> steady = 군집 1, steady 판정 비율 0.766, 오염률 0.000, 보존률 0.917
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k6 seed 0: 학습 17 s, 전체 151 s, epoch 40 손실 13.3609 -> 10.5449, 군집별 e 평균 [ 0.    -0.034] -> steady = 군집 0, steady 판정 비율 0.725, 오염률 0.000, 보존률 0.894
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k6 seed 1: 학습 17 s, 전체 168 s, epoch 40 손실 13.4399 -> 10.0390, 군집별 e 평균 [-0.031 -0.   ] -> steady = 군집 1, steady 판정 비율 0.784, 오염률 0.000, 보존률 0.950
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k6 seed 2: 학습 17 s, 전체 53 s, epoch 40 손실 13.4122 -> 10.5805, 군집별 e 평균 [-0.009  0.431] -> steady = 군집 0, steady 판정 비율 1.000, 오염률 0.092, 보존률 1.000
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k6 seed 3: 학습 17 s, 전체 175 s, epoch 40 손실 13.4295 -> 10.3076, 군집별 e 평균 [-0.031  0.   ] -> steady = 군집 1, steady 판정 비율 0.695, 오염률 0.000, 보존률 0.858
+C:\Users\KIMM\anaconda3\envs\exp-pnt\Lib\site-packages\torch\nn\modules\module.py:1779: UserWarning: Implicit dimension choice for log_softmax has been deprecated. Change the call to include dim=X as an argument.
+  return self._call_impl(*args, **kwargs)
+[Step 3] TS-TCC fold dn_k6 seed 4: 학습 17 s, 전체 129 s, epoch 40 손실 13.5220 -> 10.2968, 군집별 e 평균 [-0.033  0.   ] -> steady = 군집 1, steady 판정 비율 0.707, 오염률 0.000, 보존률 0.872
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 45716 (\N{HANGUL SYLLABLE NEUN}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 49552 (\N{HANGUL SYLLABLE SON}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 49892 (\N{HANGUL SYLLABLE SIL}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 54981 (\N{HANGUL SYLLABLE HUG}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 51060 (\N{HANGUL SYLLABLE I}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 50630 (\N{HANGUL SYLLABLE EOBS}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 45796 (\N{HANGUL SYLLABLE DA}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 52280 (\N{HANGUL SYLLABLE CAM}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+C:\Users\KIMM\research\informs-paper\code\03_baselines\evaluation.py:425: UserWarning: Glyph 51312 (\N{HANGUL SYLLABLE JO}) missing from font(s) DejaVu Sans.
+  fig.savefig(p, dpi=DPI)
+[save] loss curve -> outputs/10_speed_extrap_ladder/07_tstcc/TS-TCC_loss.png / .pdf
+[save] run     -> outputs/10_speed_extrap_ladder/07_tstcc/TS-TCC_run_metrics.csv
+[save] fold    -> outputs/10_speed_extrap_ladder/07_tstcc/TS-TCC_fold_metrics.csv
+[save] summary -> outputs/10_speed_extrap_ladder/07_tstcc/TS-TCC_summary.csv
+[save] config  -> outputs/10_speed_extrap_ladder/07_tstcc/TS-TCC_config.csv
+[save] heatmap -> outputs/10_speed_extrap_ladder/07_tstcc/TS-TCC_heatmap_contamination_rate.png / .pdf
+[save] heatmap -> outputs/10_speed_extrap_ladder/07_tstcc/TS-TCC_heatmap_retention_rate.png / .pdf
+[done] TS-TCC 평가 완료

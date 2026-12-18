@@ -11,6 +11,7 @@ outputs/03_baselines/*/checkpoints/
 outputs/04_speed_extrap/*/checkpoints/
 outputs/08_speed_loo_B/*/checkpoints/
 outputs/10_speed_extrap_ladder/*/checkpoints/
+outputs/_superseded_epoch_default/*/*/checkpoints/
 
 # 에디터 / 로컬 환경
 .vscode/

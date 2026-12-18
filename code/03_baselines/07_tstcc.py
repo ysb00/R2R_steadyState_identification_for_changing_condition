@@ -131,7 +131,15 @@ tstcc_aug.permutation = _permutation_numpy_compat                    # DataTrans
 
 
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else 'tension'   # 'tension' (A) | 'c' (C)
-INFER = splits.set_amb_mode(sys.argv[2:])   # 2번째 인자 'amb' -> ambiguous 포함 채점 + 재학습 없이 추론만
+# 학습량 정책 안 A (2026-12-17 추가, docs/hyperparameters.md §13.11b) — `iters=<정수>` 가 붙으면
+#   fold 마다 epoch 수를 조정해 **총 반복수를 그 값에 맞춘다.** 저장소에 반복수 인자가 없어
+#   epoch 수가 상수인 탓에 학습 창이 큰 fold 일수록 반복수가 늘어나던 것(E 에서 40 -> 440)을 없앤다.
+#   **인자가 없으면 기존 동작 그대로** = 저장소 기본 num_epoch 고정 (A·B 결과 불변).
+_iters_tok = [t for t in sys.argv[2:] if t.startswith('iters=')]
+ITERS_TARGET = int(_iters_tok[0].split('=', 1)[1]) if _iters_tok else None
+# set_amb_mode 는 모르는 인자에 ValueError 를 던지므로 (splits.py:178-180) 넘기기 전에 걸러낸다
+INFER = splits.set_amb_mode([t for t in sys.argv[2:] if not t.startswith('iters=')])
+#   2번째 인자 'amb' -> ambiguous 포함 채점 + 재학습 없이 추론만
 # =============================================================================
 # hyperparameter
 # =============================================================================
@@ -264,6 +272,10 @@ print(f'[Step 2] 창 {WINDOW} samples ({WINDOW * ev.DT:.1f} s) | 특징맵 길�
       f'-> 표현 {REPR_DIMS} 차원 | 학습 창 총 {n_win_total}개 (run 당 {lengths.min() // WINDOW}~{lengths.max() // WINDOW}개)')
 print(f'[Step 2] 증강 (Epilepsy config): weak = scaling(loc=2.0, sigma={configs.augmentation.jitter_scale_ratio}), '
       f'strong = jitter(permutation(max_seg={configs.augmentation.max_seg}), sigma={configs.augmentation.jitter_ratio})')
+if ITERS_TARGET is not None:
+    print(f'[Step 2] 학습량 정책 안 A: 총 반복수를 iters={ITERS_TARGET} 에 맞춘다. fold 마다 '
+          f'epoch = max(1, round({ITERS_TARGET} / iters_per_epoch)). 저장소 기본 num_epoch 은 '
+          f'{configs.num_epoch} 이고 fold 별 실제값은 fold_metrics 의 n_epochs 다')
 
 # =============================================================================
 # Step 3. fold × seed 별로 학습 fold 에서 자기지도 학습하고,
@@ -282,8 +294,16 @@ for f in sp.folds:
     is_train_run, is_val_run = sp.run_role(f)
     is_train_pt, is_val_pt = sp.point_role(f, lengths)
     # 추론 모드에서는 학습 샘플이 필요 없다 (증강 계산이 비싸므로 건너뛴다)
+    # 2026-12-17 수정 — `not is_val_run` 은 `unused` run 을 학습에 끌어들였다 (C 8 fold 중 7개에서
+    #   봉인 누출. run_role 이 (r=='train', r=='val') 을 돌려주므로 unused 는 양쪽 다 False 다).
+    #   §13.11b (나). A·B 는 `~is_val == is_train` 이라, E 는 전 fold `unused=0` 이라 결과 불변.
     x_train = None if INFER else np.concatenate([win_by_run[r]
-                                                 for r, v in zip(run_ids, is_val_run) if not v])
+                                                 for r, t in zip(run_ids, is_train_run) if t])
+    # 학습량 — iters= 가 주어지면 이 fold 의 iters_per_epoch 에 맞춰 epoch 수를 정한다
+    if ITERS_TARGET is not None and not INFER:
+        _ipe = (len(x_train) // configs.batch_size if configs.drop_last
+                else -(-len(x_train) // configs.batch_size))
+        configs.num_epoch = max(1, round(ITERS_TARGET / _ipe))
     for seed in range(SEED, SEED + N_SEEDS):
         t0 = time.time()
         # 시드 초기화 — main.py:52-58 과 동일하게 둔다 (저장소 방식)
@@ -390,6 +410,9 @@ ev.save_results(OUT_DIR, METHOD, run_m, fold_m,
                  'repr_form': '특징맵 평탄화 (TS-TCC 자신의 분류 헤드와 같은 형태)',
                  'repr_dtype': 'float64 — float32 로는 GMM 적합이 실패한다(퇴화 차원 + 2,560 차원에서의 '
                                '자리수 소실). 다른 비교군은 float32. 모델 선택이 아니라 수치 정밀도 보정',
+                 'ITERS_TARGET': ITERS_TARGET,          # None 이면 저장소 기본 epoch 고정 (§13.11b (가))
+                 # ITERS_TARGET 이 있으면 아래 NUM_EPOCH 은 **마지막 fold 값**이다 — fold 별 값은
+                 # fold_metrics 의 n_epochs / n_iters 를 볼 것
                  'NUM_EPOCH': configs.num_epoch, 'BATCH_SIZE': configs.batch_size, 'LR': configs.lr,
                  'BETAS': (configs.beta1, configs.beta2), 'WEIGHT_DECAY': 3e-4,
                  'DROP_LAST': configs.drop_last, 'DROPOUT': configs.dropout,

@@ -98,7 +98,15 @@ from trainer import model_pretrain                                       # 외�
 
 
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else 'tension'   # 'tension' (A) | 'c' (C)
-INFER = splits.set_amb_mode(sys.argv[2:])   # 2번째 인자 'amb' -> ambiguous 포함 채점 + 재학습 없이 추론만
+# 학습량 정책 안 A (2026-12-17 추가, docs/hyperparameters.md §13.11b) — `iters=<정수>` 가 붙으면
+#   fold 마다 epoch 수를 조정해 **총 반복수를 그 값에 맞춘다.** 저장소에 반복수 인자가 없어
+#   epoch 수가 상수인 탓에 학습 창이 큰 fold 일수록 반복수가 늘어나던 것(E 에서 70 -> 450)을 없앤다.
+#   **인자가 없으면 기존 동작 그대로** = 저장소 기본 pretrain_epoch 고정 (A·B 결과 불변).
+_iters_tok = [t for t in sys.argv[2:] if t.startswith('iters=')]
+ITERS_TARGET = int(_iters_tok[0].split('=', 1)[1]) if _iters_tok else None
+# set_amb_mode 는 모르는 인자에 ValueError 를 던지므로 (splits.py:178-180) 넘기기 전에 걸러낸다
+INFER = splits.set_amb_mode([t for t in sys.argv[2:] if not t.startswith('iters=')])
+#   2번째 인자 'amb' -> ambiguous 포함 채점 + 재학습 없이 추론만
 # =============================================================================
 # hyperparameter
 # =============================================================================
@@ -256,6 +264,10 @@ print(f'[Step 2] 사전학습: 마스킹 전용 (masking_ratio={args.masking_rat
       f' (원본 {configs.batch_size} + 마스킹 {configs.batch_size * args.positive_nums})')
 print(f'[Step 2] 학습량: pretrain_epoch={args.pretrain_epoch}, pretrain_lr={args.pretrain_lr} '
       f'(config.lr={SleepEEGConfig().lr} 은 사전학습에 쓰이지 않는다), CosineAnnealingLR(T_max={args.pretrain_epoch})')
+if ITERS_TARGET is not None:
+    print(f'[Step 2] 학습량 정책 안 A: 총 반복수를 iters={ITERS_TARGET} 에 맞춘다. fold 마다 '
+          f'epoch = max(1, round({ITERS_TARGET} / iters_per_epoch)). 위 pretrain_epoch / T_max 는 '
+          f'저장소 기본값 표시용이고 fold 별 실제값은 fold_metrics 의 n_epochs 다')
 
 # =============================================================================
 # Step 3. fold × seed 별로 학습 fold 에서 자기지도 사전학습하고,
@@ -274,8 +286,16 @@ for f in sp.folds:
     is_train_run, is_val_run = sp.run_role(f)
     is_train_pt, is_val_pt = sp.point_role(f, lengths)
     # 추론 모드에서는 학습 샘플이 필요 없다
+    # 2026-12-17 수정 — `not is_val_run` 은 `unused` run 을 학습에 끌어들였다 (C 8 fold 중 7개에서
+    #   봉인 누출. run_role 이 (r=='train', r=='val') 을 돌려주므로 unused 는 양쪽 다 False 다).
+    #   §13.11b (나). A·B 는 `~is_val == is_train` 이라, E 는 전 fold `unused=0` 이라 결과 불변.
     x_train = None if INFER else np.concatenate([win_by_run[r]
-                                                 for r, v in zip(run_ids, is_val_run) if not v])
+                                                 for r, t in zip(run_ids, is_train_run) if t])
+    # 학습량 — iters= 가 주어지면 이 fold 의 iters_per_epoch 에 맞춰 epoch 수를 정한다
+    if ITERS_TARGET is not None and not INFER:
+        _ipe = (len(x_train) // configs.batch_size if configs.drop_last
+                else -(-len(x_train) // configs.batch_size))
+        args.pretrain_epoch = max(1, round(ITERS_TARGET / _ipe))
     for seed in range(SEED, SEED + N_SEEDS):
         t0 = time.time()
         # 시드 초기화 — main.py:48-54 (set_seed) 와 동일하게 둔다 (저장소 방식)
@@ -388,6 +408,9 @@ ev.save_results(OUT_DIR, METHOD, run_m, fold_m,
                                '(docs/tstcc_config_choice.md §7.5). 다른 비교군은 float32',
                  'head_override': f'nn.Linear({REPR_DIMS}, {WINDOW}) — 원본은 nn.Linear(1280, 178) 로 '
                                   '178 을 하드코딩한다. 복원 손실이 입력 길이와 비교하므로 반드시 맞춰야 한다',
+                 'ITERS_TARGET': ITERS_TARGET,          # None 이면 저장소 기본 epoch 고정 (§13.11b (가))
+                 # ITERS_TARGET 이 있으면 아래 PRETRAIN_EPOCH 은 **마지막 fold 값**이다 — fold 별 값은
+                 # fold_metrics 의 n_epochs / n_iters 를 볼 것
                  'PRETRAIN_EPOCH': args.pretrain_epoch, 'PRETRAIN_LR': args.pretrain_lr,
                  'config_lr_unused': SleepEEGConfig().lr,
                  'BATCH_SIZE': configs.batch_size,
